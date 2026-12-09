@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "publication_date": "2026-12-09",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-09T21:15:45.887663+00:00",
+  "timezone": "Europe/Paris",
+  "status": "draft",
+  "universe": {
+    "source": "data/universe.csv",
+    "total": 3382,
+    "tracked": 8,
+    "scope": "quick"
+  },
+  "news": [
+    {
+      "title": "India to release bulk whisky held in trade tariff row",
+      "url": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-08T11:13:22+00:00",
+      "summary": "The row has centred over whether bulk whisky imports should be taxed at a higher rate than the levy on bottled whisky."
+    },
+    {
+      "title": "Philip R. Lane: Interview with Le Monde",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
+      "source": "BCE",
+      "published_at": "2026-12-08T08:30:00+01:00",
+      "summary": ""
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "ASML.AS",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 1223.0,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 1222.599976,
+      "change_pct": 0.03,
+      "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+      "name": "ASML HOLDING",
+      "ticker": "ASML",
+      "market": "Amsterdam",
+      "asset_class": "Action",
+      "sector": "Tech"
+    },
+    {
+      "symbol": "LDO.MI",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 55.939999,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 55.599998,
+      "change_pct": 0.61,
+      "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+      "name": "LEONARDO",
+      "ticker": "LDO",
+      "market": "Milan",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "AI.PA",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 193.860001,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 195.0,
+      "change_pct": -0.58,
+      "source_url": "https://finance.yahoo.com/quote/AI.PA/history/",
+      "name": "AIR LIQUIDE",
+      "ticker": "AI",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "BNP.PA",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 93.879997,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 94.239998,
+      "change_pct": -0.38,
+      "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+      "name": "BNP PARIBAS ACT.A",
+      "ticker": "BNP",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Finance"
+    },
+    {
+      "symbol": "HO.PA",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 262.200012,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 260.200012,
+      "change_pct": 0.77,
+      "source_url": "https://finance.yahoo.com/quote/HO.PA/history/",
+      "name": "THALES",
+      "ticker": "HO",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "OR.PA",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 464.850006,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 464.5,
+      "change_pct": 0.08,
+      "source_url": "https://finance.yahoo.com/quote/OR.PA/history/",
+      "name": "L'OREAL",
+      "ticker": "OR",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Conso"
+    },
+    {
+      "symbol": "SAN.PA",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 98.830002,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 99.019997,
+      "change_pct": -0.19,
+      "source_url": "https://finance.yahoo.com/quote/SAN.PA/history/",
+      "name": "SANOFI",
+      "ticker": "SAN",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Santé"
+    },
+    {
+      "symbol": "TTE.PA",
+      "status": "available",
+      "date": "2026-12-08",
+      "close": 80.459999,
+      "currency": "EUR",
+      "previous_date": "2026-12-07",
+      "previous_close": 81.050003,
+      "change_pct": -0.73,
+      "source_url": "https://finance.yahoo.com/quote/TTE.PA/history/",
+      "name": "TOTALENERGIES",
+      "ticker": "TTE",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ener"
+    }
+  ],
+  "feed_errors": [],
+  "text": "Le 08/12, « India to release bulk whisky held in trade… » retient notre attention [1]. Variations : HO (+0,77%) ; LDO (+0,61%). Vigilance sur les chaînes d’approvisionnement. Le lien avec l’annonce reste une hypothèse.",
+  "word_count": 35,
+  "analysis": {
+    "theme": {
+      "key": "trade",
+      "label": "le commerce international",
+      "sectors": [
+        "Ind",
+        "Tech",
+        "Conso"
+      ],
+      "watch": "les chaînes d’approvisionnement",
+      "channel": [
+        "Annonce commerciale",
+        "Flux et droits de douane",
+        "Coûts / débouchés",
+        "Résultats attendus"
+      ],
+      "hypothesis": "Une modification des échanges peut changer les coûts d’approvisionnement et l’accès aux marchés. La localisation des ventes et de la production importe davantage que la seule place de cotation. Les effets peuvent se compenser pour une entreprise présente dans plusieurs régions.",
+      "confirm": "Vérifier les zones réellement exposées, les dates d’application et la réaction d’entreprises comparables. Distinguer une annonce politique d’une mesure entrée en vigueur.",
+      "challenge": "Des exemptions, une production locale ou une évolution de change peuvent atténuer le choc. Sans données géographiques, l’exposition d’un titre reste à confirmer."
+    },
+    "focus": {
+      "title": "India to release bulk whisky held in trade tariff row",
+      "url": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-08T11:13:22+00:00",
+      "summary": "The row has centred over whether bulk whisky imports should be taxed at a higher rate than the levy on bottled whisky."
+    },
+    "featured": [
+      {
+        "symbol": "HO.PA",
+        "status": "available",
+        "date": "2026-12-08",
+        "close": 262.200012,
+        "currency": "EUR",
+        "previous_date": "2026-12-07",
+        "previous_close": 260.200012,
+        "change_pct": 0.77,
+        "source_url": "https://finance.yahoo.com/quote/HO.PA/history/",
+        "name": "THALES",
+        "ticker": "HO",
+        "market": "Paris",
+        "asset_class": "Action",
+        "sector": "Ind"
+      },
+      {
+        "symbol": "LDO.MI",
+        "status": "available",
+        "date": "2026-12-08",
+        "close": 55.939999,
+        "currency": "EUR",
+        "previous_date": "2026-12-07",
+        "previous_close": 55.599998,
+        "change_pct": 0.61,
+        "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+        "name": "LEONARDO",
+        "ticker": "LDO",
+        "market": "Milan",
+        "asset_class": "Action",
+        "sector": "Ind"
+      },
+      {
+        "symbol": "AI.PA",
+        "status": "available",
+        "date": "2026-12-08",
+        "close": 193.860001,
+        "currency": "EUR",
+        "previous_date": "2026-12-07",
+        "previous_close": 195.0,
+        "change_pct": -0.58,
+        "source_url": "https://finance.yahoo.com/quote/AI.PA/history/",
+        "name": "AIR LIQUIDE",
+        "ticker": "AI",
+        "market": "Paris",
+        "asset_class": "Action",
+        "sector": "Ind"
+      }
+    ],
+    "selection": "Exemples de variations marquées dans les secteurs associés au thème, sans pondération de portefeuille."
+  }
+}
