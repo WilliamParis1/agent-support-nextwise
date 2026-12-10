@@ -1,0 +1,244 @@
+{
+  "schema_version": 2,
+  "publication_date": "2026-12-10",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-10T22:59:14.556667+00:00",
+  "timezone": "Europe/Paris",
+  "status": "draft",
+  "universe": {
+    "source": "data/universe.csv",
+    "total": 3382,
+    "tracked": 8,
+    "scope": "quick"
+  },
+  "news": [
+    {
+      "title": "Fed raises interest rates as Trump demands a cut - here's what it means",
+      "url": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-09T21:05:59+00:00",
+      "summary": "The Federal Reserve's interest rate decisions affect everything from mortgages to car loans"
+    },
+    {
+      "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+      "url": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-09T21:02:37+00:00",
+      "summary": "It comes after Trump called higher interest rates \"very unfair\" and said lower rates would help the government pay down its debt."
+    },
+    {
+      "title": "Why the US central bank has raised interest rates despite Trump's call for cuts",
+      "url": "https://www.bbc.co.uk/news/videos/c64gn41vw8k9o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-09T19:12:42+00:00",
+      "summary": "President Trump earlier this week fumed at the Fed, demanding a \"giant\" cut as he went on to claim rates are currently \"far too high\"."
+    },
+    {
+      "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+      "source": "BCE",
+      "published_at": "2026-12-09T18:30:00+01:00",
+      "summary": ""
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "ASML.AS",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 1200.0,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 1223.0,
+      "change_pct": -1.88,
+      "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+      "name": "ASML HOLDING",
+      "ticker": "ASML",
+      "market": "Amsterdam",
+      "asset_class": "Action",
+      "sector": "Tech"
+    },
+    {
+      "symbol": "LDO.MI",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 56.279999,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 55.939999,
+      "change_pct": 0.61,
+      "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+      "name": "LEONARDO",
+      "ticker": "LDO",
+      "market": "Milan",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "AI.PA",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 192.960007,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 193.860001,
+      "change_pct": -0.46,
+      "source_url": "https://finance.yahoo.com/quote/AI.PA/history/",
+      "name": "AIR LIQUIDE",
+      "ticker": "AI",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "BNP.PA",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 94.790001,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 93.879997,
+      "change_pct": 0.97,
+      "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+      "name": "BNP PARIBAS ACT.A",
+      "ticker": "BNP",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Finance"
+    },
+    {
+      "symbol": "HO.PA",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 266.200012,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 262.200012,
+      "change_pct": 1.53,
+      "source_url": "https://finance.yahoo.com/quote/HO.PA/history/",
+      "name": "THALES",
+      "ticker": "HO",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "OR.PA",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 464.450012,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 464.850006,
+      "change_pct": -0.09,
+      "source_url": "https://finance.yahoo.com/quote/OR.PA/history/",
+      "name": "L'OREAL",
+      "ticker": "OR",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Conso"
+    },
+    {
+      "symbol": "SAN.PA",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 98.889999,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 98.830002,
+      "change_pct": 0.06,
+      "source_url": "https://finance.yahoo.com/quote/SAN.PA/history/",
+      "name": "SANOFI",
+      "ticker": "SAN",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Santé"
+    },
+    {
+      "symbol": "TTE.PA",
+      "status": "available",
+      "date": "2026-12-09",
+      "close": 80.889999,
+      "currency": "EUR",
+      "previous_date": "2026-12-08",
+      "previous_close": 80.459999,
+      "change_pct": 0.53,
+      "source_url": "https://finance.yahoo.com/quote/TTE.PA/history/",
+      "name": "TOTALENERGIES",
+      "ticker": "TTE",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ener"
+    }
+  ],
+  "feed_errors": [
+    {
+      "source": "Federal Reserve",
+      "error": "HTTPError"
+    }
+  ],
+  "text": "Le 09/12, « Fed raises interest rates as Trump demands a… » retient notre attention [1]. Variations : ASML (-1,88%) ; BNP (+0,97%). Vigilance sur le coût du financement. Le lien avec l’annonce reste une hypothèse.",
+  "word_count": 36,
+  "analysis": {
+    "theme": {
+      "key": "rates",
+      "label": "les taux et l’inflation",
+      "sectors": [
+        "Tech",
+        "Finance"
+      ],
+      "watch": "le coût du financement",
+      "channel": [
+        "Publication macro",
+        "Anticipations de taux",
+        "Coût du capital",
+        "Valorisation des actifs"
+      ],
+      "hypothesis": "Une évolution des anticipations de taux peut modifier le coût de financement et la valeur actualisée des bénéfices futurs. La sensibilité dépend de la dette, de la durée des flux et du pouvoir de fixation des prix. La réaction des banques peut différer de celle des valeurs de croissance.",
+      "confirm": "Une réaction cohérente des rendements obligataires et de plusieurs valeurs sensibles aux taux renforcerait cette piste. Comparer la direction du mouvement à la surprise contenue dans la publication.",
+      "challenge": "Une nouvelle propre à une entreprise, un mouvement de devise ou une hausse déjà anticipée peut expliquer les cours sans lien direct avec la publication macro."
+    },
+    "focus": {
+      "title": "Fed raises interest rates as Trump demands a cut - here's what it means",
+      "url": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-09T21:05:59+00:00",
+      "summary": "The Federal Reserve's interest rate decisions affect everything from mortgages to car loans"
+    },
+    "featured": [
+      {
+        "symbol": "ASML.AS",
+        "status": "available",
+        "date": "2026-12-09",
+        "close": 1200.0,
+        "currency": "EUR",
+        "previous_date": "2026-12-08",
+        "previous_close": 1223.0,
+        "change_pct": -1.88,
+        "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+        "name": "ASML HOLDING",
+        "ticker": "ASML",
+        "market": "Amsterdam",
+        "asset_class": "Action",
+        "sector": "Tech"
+      },
+      {
+        "symbol": "BNP.PA",
+        "status": "available",
+        "date": "2026-12-09",
+        "close": 94.790001,
+        "currency": "EUR",
+        "previous_date": "2026-12-08",
+        "previous_close": 93.879997,
+        "change_pct": 0.97,
+        "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+        "name": "BNP PARIBAS ACT.A",
+        "ticker": "BNP",
+        "market": "Paris",
+        "asset_class": "Action",
+        "sector": "Finance"
+      }
+    ],
+    "selection": "Exemples de variations marquées dans les secteurs associés au thème, sans pondération de portefeuille."
+  }
+}
