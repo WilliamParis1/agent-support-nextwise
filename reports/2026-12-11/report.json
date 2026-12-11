@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "publication_date": "2026-12-12",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T23:41:09.118570+00:00",
+  "timezone": "Europe/Paris",
+  "status": "draft",
+  "universe": {
+    "source": "data/universe.csv",
+    "total": 3382,
+    "tracked": 8,
+    "scope": "quick"
+  },
+  "news": [
+    {
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "source": "Federal Reserve",
+      "published_at": "2026-12-11T16:00:00+00:00",
+      "summary": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank"
+    },
+    {
+      "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+      "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-11T13:53:36+00:00",
+      "summary": "Benchmark oil prices fall after events in US and Israel prompt hopes of an easing to hostilities in the Middle East."
+    },
+    {
+      "title": "UK economy stalls in October but overall growth robust",
+      "url": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-11T10:07:51+00:00",
+      "summary": "The economy failed to grow in October, which was weaker than analysts had expected."
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "ASML.AS",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+      "name": "ASML HOLDING",
+      "ticker": "ASML",
+      "market": "Amsterdam",
+      "asset_class": "Action",
+      "sector": "Tech"
+    },
+    {
+      "symbol": "LDO.MI",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+      "name": "LEONARDO",
+      "ticker": "LDO",
+      "market": "Milan",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "AI.PA",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/AI.PA/history/",
+      "name": "AIR LIQUIDE",
+      "ticker": "AI",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "BNP.PA",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+      "name": "BNP PARIBAS ACT.A",
+      "ticker": "BNP",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Finance"
+    },
+    {
+      "symbol": "HO.PA",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/HO.PA/history/",
+      "name": "THALES",
+      "ticker": "HO",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "OR.PA",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/OR.PA/history/",
+      "name": "L'OREAL",
+      "ticker": "OR",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Conso"
+    },
+    {
+      "symbol": "SAN.PA",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/SAN.PA/history/",
+      "name": "SANOFI",
+      "ticker": "SAN",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Santé"
+    },
+    {
+      "symbol": "TTE.PA",
+      "status": "no_session",
+      "date": "2026-12-11",
+      "last_session_date": "2026-12-10",
+      "source_url": "https://finance.yahoo.com/quote/TTE.PA/history/",
+      "name": "TOTALENERGIES",
+      "ticker": "TTE",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ener"
+    }
+  ],
+  "feed_errors": [],
+  "text": "Le 11/12, « Oil price falls to lowest since August on… » retient notre attention [1]. Aucune séance disponible pour cette journée. Nous suivons cette information sans lui attribuer de mouvement antérieur.",
+  "word_count": 32,
+  "analysis": {
+    "theme": {
+      "key": "energy",
+      "label": "l’énergie et les coûts",
+      "sectors": [
+        "Ener",
+        "Ind"
+      ],
+      "watch": "les coûts et les marges",
+      "channel": [
+        "Signal sur l’énergie",
+        "Coûts de production",
+        "Transmission aux prix",
+        "Marges des entreprises"
+      ],
+      "hypothesis": "Un changement des prix de l’énergie peut affecter différemment producteurs et consommateurs industriels. Son effet sur les marges dépend des couvertures, des contrats et de la capacité à répercuter les coûts. Une hausse des prix n’implique donc pas une réaction uniforme des actions.",
+      "confirm": "Comparer producteurs d’énergie et entreprises consommatrices, puis vérifier la réaction du pétrole ou du gaz autour de la nouvelle. Les informations sur les marges éclairent la transmission.",
+      "challenge": "Les couvertures de prix, la devise de facturation ou une annonce de résultats peuvent neutraliser ou masquer ce mécanisme. Un seul mouvement de cours ne suffit pas."
+    },
+    "focus": {
+      "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+      "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-11T13:53:36+00:00",
+      "summary": "Benchmark oil prices fall after events in US and Israel prompt hopes of an easing to hostilities in the Middle East."
+    },
+    "featured": [],
+    "selection": "Exemples de variations marquées dans les secteurs associés au thème, sans pondération de portefeuille."
+  }
+}
