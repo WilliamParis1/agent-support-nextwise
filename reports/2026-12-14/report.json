@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "publication_date": "2026-12-15",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-15T02:01:38.531769+00:00",
+  "timezone": "Europe/Paris",
+  "status": "draft",
+  "universe": {
+    "source": "data/universe.csv",
+    "total": 3382,
+    "tracked": 8,
+    "scope": "quick"
+  },
+  "news": [
+    {
+      "title": "ECB selects design for new euro banknotes",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+      "source": "BCE",
+      "published_at": "2026-12-14T17:40:00+01:00",
+      "summary": ""
+    },
+    {
+      "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+      "source": "BCE",
+      "published_at": "2026-12-14T16:00:00+01:00",
+      "summary": ""
+    },
+    {
+      "title": "Trade wars, real wars and the economics of the G20",
+      "url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-14T15:44:55+00:00",
+      "summary": "From trade wars to actual wars and the risks posed by AI, the BBC's Faisal Islam unpacks the big issues on the table at the G20 summit."
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "ASML.AS",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+      "name": "ASML HOLDING",
+      "ticker": "ASML",
+      "market": "Amsterdam",
+      "asset_class": "Action",
+      "sector": "Tech"
+    },
+    {
+      "symbol": "LDO.MI",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+      "name": "LEONARDO",
+      "ticker": "LDO",
+      "market": "Milan",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "AI.PA",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/AI.PA/history/",
+      "name": "AIR LIQUIDE",
+      "ticker": "AI",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "BNP.PA",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+      "name": "BNP PARIBAS ACT.A",
+      "ticker": "BNP",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Finance"
+    },
+    {
+      "symbol": "HO.PA",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/HO.PA/history/",
+      "name": "THALES",
+      "ticker": "HO",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "OR.PA",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/OR.PA/history/",
+      "name": "L'OREAL",
+      "ticker": "OR",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Conso"
+    },
+    {
+      "symbol": "SAN.PA",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/SAN.PA/history/",
+      "name": "SANOFI",
+      "ticker": "SAN",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Santé"
+    },
+    {
+      "symbol": "TTE.PA",
+      "status": "no_session",
+      "date": "2026-12-14",
+      "last_session_date": "2026-12-11",
+      "source_url": "https://finance.yahoo.com/quote/TTE.PA/history/",
+      "name": "TOTALENERGIES",
+      "ticker": "TTE",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ener"
+    }
+  ],
+  "feed_errors": [],
+  "text": "Le 14/12, « Trade wars, real wars and the economics of… » retient notre attention [1]. Aucune séance disponible pour cette journée. Nous suivons cette information sans lui attribuer de mouvement antérieur.",
+  "word_count": 32,
+  "analysis": {
+    "theme": {
+      "key": "trade",
+      "label": "le commerce international",
+      "sectors": [
+        "Ind",
+        "Tech",
+        "Conso"
+      ],
+      "watch": "les chaînes d’approvisionnement",
+      "channel": [
+        "Annonce commerciale",
+        "Flux et droits de douane",
+        "Coûts / débouchés",
+        "Résultats attendus"
+      ],
+      "hypothesis": "Une modification des échanges peut changer les coûts d’approvisionnement et l’accès aux marchés. La localisation des ventes et de la production importe davantage que la seule place de cotation. Les effets peuvent se compenser pour une entreprise présente dans plusieurs régions.",
+      "confirm": "Vérifier les zones réellement exposées, les dates d’application et la réaction d’entreprises comparables. Distinguer une annonce politique d’une mesure entrée en vigueur.",
+      "challenge": "Des exemptions, une production locale ou une évolution de change peuvent atténuer le choc. Sans données géographiques, l’exposition d’un titre reste à confirmer."
+    },
+    "focus": {
+      "title": "Trade wars, real wars and the economics of the G20",
+      "url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-14T15:44:55+00:00",
+      "summary": "From trade wars to actual wars and the risks posed by AI, the BBC's Faisal Islam unpacks the big issues on the table at the G20 summit."
+    },
+    "featured": [],
+    "selection": "Exemples de variations marquées dans les secteurs associés au thème, sans pondération de portefeuille."
+  }
+}
