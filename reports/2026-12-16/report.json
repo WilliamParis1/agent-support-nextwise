@@ -1,0 +1,218 @@
+{
+  "schema_version": 2,
+  "publication_date": "2026-12-17",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-17T13:20:38.821939+00:00",
+  "timezone": "Europe/Paris",
+  "status": "draft",
+  "universe": {
+    "source": "data/universe.csv",
+    "total": 3382,
+    "tracked": 8,
+    "scope": "quick"
+  },
+  "news": [
+    {
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+      "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-16T09:11:30+00:00",
+      "summary": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said."
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "ASML.AS",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 1226.0,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 1197.400024,
+      "change_pct": 2.39,
+      "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+      "name": "ASML HOLDING",
+      "ticker": "ASML",
+      "market": "Amsterdam",
+      "asset_class": "Action",
+      "sector": "Tech"
+    },
+    {
+      "symbol": "LDO.MI",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 56.119999,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 57.48,
+      "change_pct": -2.37,
+      "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+      "name": "LEONARDO",
+      "ticker": "LDO",
+      "market": "Milan",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "AI.PA",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 181.639999,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 184.580002,
+      "change_pct": -1.59,
+      "source_url": "https://finance.yahoo.com/quote/AI.PA/history/",
+      "name": "AIR LIQUIDE",
+      "ticker": "AI",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "BNP.PA",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 89.339996,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 90.139999,
+      "change_pct": -0.89,
+      "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+      "name": "BNP PARIBAS ACT.A",
+      "ticker": "BNP",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Finance"
+    },
+    {
+      "symbol": "HO.PA",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 265.899994,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 271.5,
+      "change_pct": -2.06,
+      "source_url": "https://finance.yahoo.com/quote/HO.PA/history/",
+      "name": "THALES",
+      "ticker": "HO",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "OR.PA",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 454.350006,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 461.149994,
+      "change_pct": -1.47,
+      "source_url": "https://finance.yahoo.com/quote/OR.PA/history/",
+      "name": "L'OREAL",
+      "ticker": "OR",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Conso"
+    },
+    {
+      "symbol": "SAN.PA",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 97.580002,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 98.720001,
+      "change_pct": -1.15,
+      "source_url": "https://finance.yahoo.com/quote/SAN.PA/history/",
+      "name": "SANOFI",
+      "ticker": "SAN",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Santé"
+    },
+    {
+      "symbol": "TTE.PA",
+      "status": "available",
+      "date": "2026-12-16",
+      "close": 73.800003,
+      "currency": "EUR",
+      "previous_date": "2026-12-15",
+      "previous_close": 73.910004,
+      "change_pct": -0.15,
+      "source_url": "https://finance.yahoo.com/quote/TTE.PA/history/",
+      "name": "TOTALENERGIES",
+      "ticker": "TTE",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ener"
+    }
+  ],
+  "feed_errors": [],
+  "text": "Le 16/12, « UK inflation rate holds steady as cheaper fuel… » retient notre attention [1]. Variations : ASML (+2,39%) ; BNP (-0,89%). Vigilance sur le coût du financement. Le lien avec l’annonce reste une hypothèse.",
+  "word_count": 36,
+  "analysis": {
+    "theme": {
+      "key": "rates",
+      "label": "les taux et l’inflation",
+      "sectors": [
+        "Tech",
+        "Finance"
+      ],
+      "watch": "le coût du financement",
+      "channel": [
+        "Publication macro",
+        "Anticipations de taux",
+        "Coût du capital",
+        "Valorisation des actifs"
+      ],
+      "hypothesis": "Une évolution des anticipations de taux peut modifier le coût de financement et la valeur actualisée des bénéfices futurs. La sensibilité dépend de la dette, de la durée des flux et du pouvoir de fixation des prix. La réaction des banques peut différer de celle des valeurs de croissance.",
+      "confirm": "Une réaction cohérente des rendements obligataires et de plusieurs valeurs sensibles aux taux renforcerait cette piste. Comparer la direction du mouvement à la surprise contenue dans la publication.",
+      "challenge": "Une nouvelle propre à une entreprise, un mouvement de devise ou une hausse déjà anticipée peut expliquer les cours sans lien direct avec la publication macro."
+    },
+    "focus": {
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+      "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-16T09:11:30+00:00",
+      "summary": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said."
+    },
+    "featured": [
+      {
+        "symbol": "ASML.AS",
+        "status": "available",
+        "date": "2026-12-16",
+        "close": 1226.0,
+        "currency": "EUR",
+        "previous_date": "2026-12-15",
+        "previous_close": 1197.400024,
+        "change_pct": 2.39,
+        "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+        "name": "ASML HOLDING",
+        "ticker": "ASML",
+        "market": "Amsterdam",
+        "asset_class": "Action",
+        "sector": "Tech"
+      },
+      {
+        "symbol": "BNP.PA",
+        "status": "available",
+        "date": "2026-12-16",
+        "close": 89.339996,
+        "currency": "EUR",
+        "previous_date": "2026-12-15",
+        "previous_close": 90.139999,
+        "change_pct": -0.89,
+        "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+        "name": "BNP PARIBAS ACT.A",
+        "ticker": "BNP",
+        "market": "Paris",
+        "asset_class": "Action",
+        "sector": "Finance"
+      }
+    ],
+    "selection": "Exemples de variations marquées dans les secteurs associés au thème, sans pondération de portefeuille."
+  }
+}
