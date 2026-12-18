@@ -1,0 +1,291 @@
+{
+  "schema_version": 2,
+  "publication_date": "2026-12-18",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-18T12:56:54.386752+00:00",
+  "timezone": "Europe/Paris",
+  "status": "draft",
+  "universe": {
+    "source": "data/universe.csv",
+    "total": 3382,
+    "tracked": 8,
+    "scope": "quick"
+  },
+  "news": [
+    {
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "source": "Federal Reserve",
+      "published_at": "2026-12-17T20:30:00+00:00",
+      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy"
+    },
+    {
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "source": "Federal Reserve",
+      "published_at": "2026-12-17T16:00:00+00:00",
+      "summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank"
+    },
+    {
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+      "source": "Federal Reserve",
+      "published_at": "2026-12-17T16:00:00+00:00",
+      "summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank"
+    },
+    {
+      "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+      "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-17T15:34:08+00:00",
+      "summary": "The decision to hold was a surprise, as many analysts had predicted a rate rise to try to curb rising prices."
+    },
+    {
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+      "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+      "source": "BCE",
+      "published_at": "2026-12-17T15:00:00+01:00",
+      "summary": ""
+    },
+    {
+      "title": "Monetary policy decisions",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "source": "BCE",
+      "published_at": "2026-12-17T14:15:00+01:00",
+      "summary": ""
+    },
+    {
+      "title": "What's happening to UK interest rates and what does it mean for mortgages?",
+      "url": "https://www.bbc.co.uk/news/articles/c3dky111m40o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-17T13:43:08+00:00",
+      "summary": "The interest rate set by the Bank of England affects mortgage, loan and savings rates for millions."
+    },
+    {
+      "title": "Staff and customers relieved budget retailer Poundland saved",
+      "url": "https://www.bbc.co.uk/news/videos/cq2d99j3e5lxo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-17T13:35:42+00:00",
+      "summary": "The discount retailer has been bought in a last-minute deal that will save 10,500 jobs after it collapsed into administration last month, putting thousands of staff at risk."
+    },
+    {
+      "title": "How Trump's tariffs are reshaping Irish whiskey sales",
+      "url": "https://www.bbc.co.uk/news/articles/ckvg2y59w9npo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Business",
+      "published_at": "2026-12-17T00:01:02+00:00",
+      "summary": "Irish whiskey has been a global success story over the past decade but the industry is now dealing with tougher times."
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "ASML.AS",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 1299.0,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 1226.0,
+      "change_pct": 5.95,
+      "source_url": "https://finance.yahoo.com/quote/ASML.AS/history/",
+      "name": "ASML HOLDING",
+      "ticker": "ASML",
+      "market": "Amsterdam",
+      "asset_class": "Action",
+      "sector": "Tech"
+    },
+    {
+      "symbol": "LDO.MI",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 55.580002,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 56.119999,
+      "change_pct": -0.96,
+      "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+      "name": "LEONARDO",
+      "ticker": "LDO",
+      "market": "Milan",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "AI.PA",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 181.440002,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 181.639999,
+      "change_pct": -0.11,
+      "source_url": "https://finance.yahoo.com/quote/AI.PA/history/",
+      "name": "AIR LIQUIDE",
+      "ticker": "AI",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "BNP.PA",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 90.919998,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 89.339996,
+      "change_pct": 1.77,
+      "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+      "name": "BNP PARIBAS ACT.A",
+      "ticker": "BNP",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Finance"
+    },
+    {
+      "symbol": "HO.PA",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 264.700012,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 265.899994,
+      "change_pct": -0.45,
+      "source_url": "https://finance.yahoo.com/quote/HO.PA/history/",
+      "name": "THALES",
+      "ticker": "HO",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ind"
+    },
+    {
+      "symbol": "OR.PA",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 447.200012,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 454.350006,
+      "change_pct": -1.57,
+      "source_url": "https://finance.yahoo.com/quote/OR.PA/history/",
+      "name": "L'OREAL",
+      "ticker": "OR",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Conso"
+    },
+    {
+      "symbol": "SAN.PA",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 96.440002,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 97.580002,
+      "change_pct": -1.17,
+      "source_url": "https://finance.yahoo.com/quote/SAN.PA/history/",
+      "name": "SANOFI",
+      "ticker": "SAN",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Santé"
+    },
+    {
+      "symbol": "TTE.PA",
+      "status": "available",
+      "date": "2026-12-17",
+      "close": 75.309998,
+      "currency": "EUR",
+      "previous_date": "2026-12-16",
+      "previous_close": 73.800003,
+      "change_pct": 2.05,
+      "source_url": "https://finance.yahoo.com/quote/TTE.PA/history/",
+      "name": "TOTALENERGIES",
+      "ticker": "TTE",
+      "market": "Paris",
+      "asset_class": "Action",
+      "sector": "Ener"
+    }
+  ],
+  "feed_errors": [],
+  "text": "Le 17/12, « Federal Reserve Board invites comment on proposal to… » retient notre attention [1]. Variations : BNP (+1,77%) ; OR (-1,57%). Vigilance sur la demande et les bénéfices. Le lien avec l’annonce reste une hypothèse.",
+  "word_count": 37,
+  "analysis": {
+    "theme": {
+      "key": "growth",
+      "label": "la croissance et la demande",
+      "sectors": [
+        "Ind",
+        "Conso",
+        "Finance"
+      ],
+      "watch": "la demande et les bénéfices",
+      "channel": [
+        "Indicateur d’activité",
+        "Demande attendue",
+        "Chiffre d’affaires",
+        "Bénéfices et valorisation"
+      ],
+      "hypothesis": "Un indicateur d’activité peut modifier les attentes de demande et de bénéfices. Son effet dépend surtout de l’écart aux anticipations, de la composition sectorielle et du caractère provisoire ou révisé du chiffre. Une économie plus solide peut aussi modifier les attentes de taux.",
+      "confirm": "Comparer valeurs cycliques et défensives, vérifier les composantes de l’indicateur et sa surprise par rapport au consensus. Une réaction partagée par plusieurs titres serait plus informative.",
+      "challenge": "Un chiffre déjà anticipé, une révision statistique ou des annonces d’entreprises simultanées peuvent limiter cette lecture. La séance ne permet pas d’isoler ces facteurs."
+    },
+    "focus": {
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "source": "Federal Reserve",
+      "published_at": "2026-12-17T20:30:00+00:00",
+      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy"
+    },
+    "featured": [
+      {
+        "symbol": "BNP.PA",
+        "status": "available",
+        "date": "2026-12-17",
+        "close": 90.919998,
+        "currency": "EUR",
+        "previous_date": "2026-12-16",
+        "previous_close": 89.339996,
+        "change_pct": 1.77,
+        "source_url": "https://finance.yahoo.com/quote/BNP.PA/history/",
+        "name": "BNP PARIBAS ACT.A",
+        "ticker": "BNP",
+        "market": "Paris",
+        "asset_class": "Action",
+        "sector": "Finance"
+      },
+      {
+        "symbol": "OR.PA",
+        "status": "available",
+        "date": "2026-12-17",
+        "close": 447.200012,
+        "currency": "EUR",
+        "previous_date": "2026-12-16",
+        "previous_close": 454.350006,
+        "change_pct": -1.57,
+        "source_url": "https://finance.yahoo.com/quote/OR.PA/history/",
+        "name": "L'OREAL",
+        "ticker": "OR",
+        "market": "Paris",
+        "asset_class": "Action",
+        "sector": "Conso"
+      },
+      {
+        "symbol": "LDO.MI",
+        "status": "available",
+        "date": "2026-12-17",
+        "close": 55.580002,
+        "currency": "EUR",
+        "previous_date": "2026-12-16",
+        "previous_close": 56.119999,
+        "change_pct": -0.96,
+        "source_url": "https://finance.yahoo.com/quote/LDO.MI/history/",
+        "name": "LEONARDO",
+        "ticker": "LDO",
+        "market": "Milan",
+        "asset_class": "Action",
+        "sector": "Ind"
+      }
+    ],
+    "selection": "Exemples de variations marquées dans les secteurs associés au thème, sans pondération de portefeuille."
+  }
+}
