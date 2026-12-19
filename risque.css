@@ -14,3 +14,13 @@
 .risk-bar i {background:var(--purple)}
 #risque .primary-button, a[href="#risque"] {font-size:13px;padding:10px}
 a[href="#volatilite"] {font-size:13px;padding:10px;margin-bottom:6px}
+#risque{margin-top:0}
+#risque>h2{margin:28px 0 12px}
+#risque a:not(.primary-button){text-decoration:underline;text-underline-offset:3px}
+.focus,.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}
+.focus{padding:22px;align-items:center}
+.focus h2{font: bold 23px Georgia}
+.bars{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:13px}
+.bars div{grid-column:1/-1;background:#e9dfd0;border-radius:6px;margin-bottom:12px}
+.bars i{display:block;height:12px;background:var(--purple);border-radius:6px}
+.lessons p{margin-bottom:0}

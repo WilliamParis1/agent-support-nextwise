@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport APT · Synapse Capital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="menu.css?v=7">
+<script defer src="risque.js"></script>
+<link rel="stylesheet" href="risque.css?v=4">
+
+</head>
+<body>
+<header class="site-menu">
+  <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
+  <nav aria-label="Navigation principale">
+    <a href="./"><svg aria-hidden="true"><use href="assets/menu.svg#carnet"/></svg>Carnet</a>
+    <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
+    <a href="apt.html" aria-current="page"><svg aria-hidden="true"><use href="assets/apt.svg#apt"/></svg>Rapport APT</a>
+    <a href="reequilibrage.html"><svg aria-hidden="true"><use href="assets/balance.svg#balance"/></svg>Rééquilibrage</a>
+    <a href="criteres.html"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Critères</a>
+    <a href="univers.html"><svg aria-hidden="true"><use href="assets/menu.svg#univers"/></svg>Univers</a>
+    <a href="seeking-alpha.html" lang="en"><svg aria-hidden="true"><use href="assets/research.svg#research"/></svg>Seeking Alpha</a>
+  </nav>
+</header>
+<main class="workspace-layout">
+<section id="risque">
+<h1>Rapport APT</h1>
+<p>Synapse Capital · 15 décembre 2026 · Synthèse des deux rapports de risque</p>
+<section class="edition focus">
+<div><h2>Le risque se concentre dans l’industrie</h2>
+<p>Le secteur industriel contribue à la volatilité du portefeuille environ 1,6 fois plus que son poids dans le capital. Leonardo et Prysmian expliquent à elles seules 16,82 % de la volatilité pour 8,41 % du capital.</p>
+<a href="#detail">Voir les contributions des 29 positions ↓</a></div>
+<div class="bars"><b>Industrie · Part du capital</b><strong>23,18 %</strong><div><i style="width:23.18%"></i></div>
+<b>Industrie · Part du risque</b><strong>37,81 %</strong><div><i style="width:37.81%;background:#a45838"></i></div></div>
+</section>
+<h2>Trois enseignements pour le club</h2>
+<div class="lessons">
+<article class="edition"><h2>Une volatilité plus faible</h2><p>APT estime la volatilité du club à 8,5 %, soit 2,4 points de moins que la référence. Le club investit 79,1 % de son capital contre 100 % pour la référence. Les liquidités peuvent expliquer une partie de cet écart.</p></article>
+<article class="edition"><h2>Une concentration plus forte</h2><p>Le HHI du club atteint 2,3 % contre 0,8 % pour la référence. Le ratio de diversification est aussi inférieur. Avant d’ajouter une ligne, vérifier si les ETF détiennent déjà le même émetteur.</p></article>
+<article class="edition"><h2>Deux effets compensateurs</h2><p>Le produit inverse Tesla et le produit dollar à levier contribuent respectivement à −0,25 % et −0,29 % de la volatilité. Cet effet dépend des corrélations du 15 décembre et peut s’inverser.</p></article>
+</div>
+<h2>Indicateurs de risque</h2>
+<p>Ces mesures précèdent de quatre jours le <a href="portfolio.html">relevé du portefeuille</a>. Elles ne décrivent pas la <a href="reequilibrage.html">répartition proposée</a>.</p>
+<div class="risk-stats">
+<div>Volatilité anticipée<b>8,5 %</b>Référence 10,9 %</div>
+<div>Concentration HHI<b>2,3 %</b>Référence 0,8 %</div>
+<div>Ratio de diversification<b>2,19</b>Référence 2,51</div>
+<div>Bêta<b>0,68</b>Corrélation 0,88</div>
+</div>
+<p>La référence APT regroupe les actifs risqués du jeu. La perte estimée au seuil de 99 % sur 20 jours (VaR) atteint 6,8 % du portefeuille contre 8,7 % pour la référence. Dans le 1 % des scénarios les plus défavorables, la perte moyenne estimée atteint 9,2 % pour le club.</p>
+<section class="edition">
+<h2 id="detail">Quelles positions expliquent le risque ?</h2>
+
+<label for="apt-sort">Classer les 29 positions par</label>
+<select id="apt-sort">
+<option value="3">Contribution à la volatilité</option>
+<option value="2">Poids dans le portefeuille</option>
+<option value="5">Volatilité individuelle</option>
+<option value="6">Performance sur 1 mois</option>
+<option value="7">Performance sur 3 mois</option>
+<option value="8">Performance sur 6 mois</option>
+</select>
+<p>Ouvrez une ligne pour voir ses indicateurs. Une contribution négative traduit un effet compensateur dans ce portefeuille à cette date. Les performances sont celles des titres sur les périodes indiquées.</p>
+<div id="apt-list"></div>
+</section>
+<p>Sources · APT Market Risk Report et Positions &amp; Risk &amp; Perf, Synapse Capital, 15 décembre 2026. Les secteurs reprennent les libellés ICB du détail par titre. Les arrondis peuvent décaler le total de 100 %.</p>
+<a class="primary-button" href="criteres.html#diversification">Comprendre notre diversification →</a>
+</section>
+</main>
+</body></html>
