@@ -1,6 +1,12 @@
 {
   "editions": [
     {
+      "publication_date": "2026-12-19",
+      "date": "2026-12-18",
+      "path": "reports/2026-12-18",
+      "generated_at": "2026-12-19T12:25:35.940591+00:00"
+    },
+    {
       "publication_date": "2026-12-18",
       "date": "2026-12-17",
       "path": "reports/2026-12-17",
