@@ -40,7 +40,8 @@ function init() {
     ['Utilisation du Dashboard','Examiner ensemble les indicateurs du Dashboard NextWise avant la clôture mensuelle.']
   ];
   function show(next) {
-    el("scores").hidden = !next;
+    renderScores(el("scores"), next);
+    history.replaceState(null, '', next ? '#next' : '#euronext');
     el('next').setAttribute('aria-pressed',String(next));
     el('etg').setAttribute('aria-pressed',String(!next));
     const rules = next ? shared.concat(club) : shared;
@@ -63,8 +64,7 @@ function init() {
   }
   el('etg').onclick = ()=>show(false);
   el('next').onclick = ()=>show(true);
-  renderScores(el("scores"));
-  show(true);
+  show(location.hash !== '#euronext');
   const from = el('from'), to = el('to'), amount = el('amount');
   for (const select of [from,to]) names.forEach((name,i)=>select.add(new Option(name+' · '+pct(values[i]),i)));
   function update() {
@@ -89,7 +89,7 @@ function init() {
     from.value = largest;
     to.value = names.indexOf('Air Liquide');
     amount.value = Math.max(0,base.max-Math.floor(total/20))/100;
-    el('idea').textContent = 'Aucune vente imposée par les seuils actuels. Pour ramener '+names[largest]+' à 5 % ou moins, tester un transfert de '+euros(Math.round(amount.value*100))+' vers Air Liquide, une petite ligne du relevé. Vérifier les expositions sectorielles avant toute décision.';
+    el('idea').textContent = 'Exemple limité au HHI par ligne, sans estimation du score officiel. Pour ramener '+names[largest]+' à 5 % ou moins, tester un transfert de '+euros(Math.round(amount.value*100))+' vers Air Liquide, une petite ligne du relevé. Vérifier les expositions sectorielles avant toute décision.';
     update();
   }
   for(const field of [from,to,amount]) field.oninput = update;
@@ -100,7 +100,7 @@ if (typeof module !== 'undefined') module.exports = diagnostic;
 else init();
 
 // Centièmes de point, dans l’ordre des captures du classement Next Challenge.
-function renderScores(panel) {
+function renderScores(panel, next) {
   const labels = ['Performance brute','Performance ajustée du risque','Concentration (HHI)',
     'Nombre de secteurs','Ratio de diversification','Règles UCITS','Quiz','Qualitatif hors quiz'];
   const clubs = [
@@ -109,6 +109,13 @@ function renderScores(panel) {
     [541,0,300,200,100,100,200,1705], // Novera SGP
     [800,241,300,200,100,100,200,2000] // Université d’Orléans
   ];
+  if (!next) {
+    labels.length = 6;
+    clubs[0] = clubs[0].slice(0,6);
+    clubs[1] = [777,124,200,150,100,100]; // MAXIS
+    clubs[2] = [742,54,200,150,100,100]; // Nanterre
+    clubs[3] = clubs[3].slice(0,6);
+  }
   const ours = clubs[0];
   const fmt = n => (n/100).toFixed(2).replace('.',',');
   const total = a => a.reduce((x,y)=>x+y,0);
@@ -120,7 +127,7 @@ function renderScores(panel) {
   const qualitative = rows[7];
   panel.innerHTML = `
     <div class="overview">
-      <div>Synapse Capital · 22ᵉ<strong>${fmt(total(ours))} pts</strong></div>
+      <div>Synapse Capital · ${next?"22ᵉ":"31ᵉ"}<strong>${fmt(total(ours))} pts</strong></div>
       <div>Université d’Orléans<strong>${fmt(total(clubs[3]))} pts</strong></div>
       <div>Écart<strong>${fmt(gap)} pts</strong></div>
     </div>
@@ -134,10 +141,10 @@ function renderScores(panel) {
             <div>${fmt(r.score)} / « ${fmt(r.best)} » <span>${r.gap?fmt(r.gap)+' pts d’écart':'À égalité'}</span></div>
             <progress aria-label="${r.label}" value="${r.score}" max="${r.best}"></progress>
           </div>`).join('')}
-        <p>Comparaison des captures de Synapse Capital, IAESCP, Novera SGP et l’Université d’Orléans. Les valeurs entre guillemets sont les meilleures notes de ces quatre clubs. Les plafonds officiels restent inconnus, notamment pour les 2,41 points de performance ajustée.</p>
+        <p>Comparaison des captures de Synapse Capital, ${next?"IAESCP, Novera SGP":"MAXIS Asset Management, Nanterre Investment Circle"} et l’Université d’Orléans. Les valeurs entre guillemets sont les meilleures notes de ces quatre clubs. Les plafonds officiels restent inconnus, notamment pour les 2,41 points de performance ajustée.</p>
       </section>
       <section class="edition">
-        <h2>Priorité du club · Le qualitatif</h2>
+        ${next ? `<h2>Priorité du club · Le qualitatif</h2>
         <p>Le qualitatif hors quiz explique <b>${Math.round(100*qualitative.gap/gap)} % de l’écart</b> avec Orléans. Même en égalant ses six scores financiers, il resterait ${fmt(qualitative.gap+rows.find(r=>r.label==='Quiz').gap)} points à combler.</p>
         <label for="target">Simuler un score qualitatif</label>
         <select id="target">
@@ -152,9 +159,21 @@ function renderScores(panel) {
           <li>Vérifier que chaque membre a repéré les quiz ouverts. Le club est à 0,25 point du meilleur résultat observé.</li>
           <li>Avant un arbitrage, vérifier les secteurs ICB et les doublons entre ETF. Le club égale déjà les meilleurs scores UCITS et de ratio de diversification.</li>
         </ol>
-        <p>Le classement regroupe les activités qualitatives. Il ne donne pas le poids individuel des chats, des sources ou du Dashboard.</p>
+        <p>Le classement regroupe les activités qualitatives. Il ne donne pas le poids individuel des chats, des sources ou du Dashboard.</p>` : `
+        <h2>Pourquoi le podium est devant</h2>
+        <p>MAXIS (14,51 pts) et Nanterre (13,46 pts) ont les mêmes notes que Synapse sur les quatre critères de diversification et de conformité. Les écarts de 5,21 et 4,16 points viennent entièrement des deux performances.</p>
+        <p><b>Face à Orléans, 6,61 des 8,11 points d’écart</b> viennent des performances. Égaler ses notes HHI et secteurs porterait Synapse à 10,80 points, toutes choses égales par ailleurs.</p>
+        <h2>Trois contrôles avant un arbitrage</h2>
+        <ol>
+          <li><b>Liquidités · 20,66 %.</b> Reconstituer le solde moyen sur la période. Tester 15 % de liquidités en simulation, soit 11 517,65 € de plus investis. Une variation de ±5 % de cette poche modifierait le résultat de ±576 € environ.</li>
+          <li><b>Risque.</b> Vérifier le rôle du produit dollar à levier ×3 et de la position inverse Tesla. Comparer les résultats avec et sans ces couvertures, en tenant compte des devises et du rééquilibrage quotidien.</li>
+          <li><b>Concentration.</b> Dassault Aviation, Leonardo et Thales représentent 11,06 % du capital. Examiner aussi les positions communes aux ETF santé et biotech. Vérifier les secteurs ICB manquants avant tout renforcement.</li>
+        </ol>
+        <p>Le relevé du 19 décembre ne donne ni les poids moyens du mois ni la volatilité officielle. La note de 0,00 ne suffit pas à identifier une erreur ou une ligne responsable.</p>`}
+
       </section>
     </div>`;
+  if (!next) return;
   const target = panel.querySelector('#target');
   function project() {
     const gain = Number(target.value)-qualitative.score;
