@@ -1,0 +1,39 @@
+.header,.overview,.allocation,.toolbar {display:flex;align-items:center;justify-content:space-between;gap:20px}
+body {font-size:14px;font-variant-numeric:tabular-nums}
+h1 {font: bold clamp(28px,4vw,42px) Georgia;margin:20px 0 0}
+p {color:#68616b;line-height:1.55;font-size:13px}
+.overview {background:#443950;color:var(--cream);padding:30px 6%;border-radius:8px;box-shadow:0 4px #c7bba9;margin:24px 0}
+.overview strong {display:block;font-size:clamp(28px,4vw,40px);margin:7px 0 12px}
+.overview b {color:#bdeacb}
+.overview p {color:#e0d6df;margin-bottom:0}
+.allocation strong {font-size:19px}
+.allocation span:first-child {color:#dfc5ff}
+.allocation span:nth-child(3) {color:#ffdc99}
+.ring {width:112px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#dfc5ff 79.34%,#ffdc99 0);mask:radial-gradient(circle,transparent 46%,black 47%)}
+.toolbar {padding:8px 0 20px;gap:10px;flex-wrap:wrap}
+h2 {margin-right:auto;font-size:18px}
+input,select {width:210px;height:38px;font-size:13px;margin:0}
+th,td {text-align:right;padding:10px;font-size:14px}
+th {font-size:11px;color:#51495c}
+td:first-child,th:first-child {text-align:left;font-weight:bold}
+tr:hover {background:#efe8dc}
+small {display:block;font-size:12px}
+.loss {color:#a03939}
+.gain {color:#216849}
+@media(max-width:850px){
+.overview {flex-direction:column;align-items:start;padding:20px}
+.ring {width:86px}
+.allocation {border-top:1px solid #ffffff44;padding-top:20px;width:100%;justify-content:start}
+thead {display:none}
+tr {display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--border);padding:10px 0}
+td {text-align:left;border:0;padding:5px}
+td:first-child {grid-column:span 2;overflow-wrap:anywhere}
+td:before {display:block;font-size:11px;color:#68616b}
+td:nth-child(2):before {content:"Quantité"}
+td:nth-child(3):before {content:"Prix d’achat"}
+td:nth-child(4):before {content:"Cours / variation"}
+td:nth-child(5):before {content:"Valeur"}
+td:nth-child(6):before {content:"Poids total"}
+td:nth-child(7):before {content:"Performance"}
+input,select {width:100%}
+}
