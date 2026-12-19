@@ -1,9 +1,9 @@
 // Centimes pour les montants, points de base pour les poids cibles.
 const sum = list => list.reduce((a,b)=>a+b,0);
-const rows = positions.map(r=>({name:r[0],before:Math.round(r[5]*100)}));
+const rows = positions.map(r=>({name:r[0],qty:r[3],price:Math.round(r[1]*100),before:Math.round(r[5]*100)}));
 const cash = 4204967;
 const total = sum(rows.map(r=>r.before))+cash;
-const reserve = Math.round(total*.15);
+const floorCash = Math.round(total*.15);
 const targets = {
   SPIE:[350,'Première action en direct par son poids. Réduire son influence sur la concentration tout en gardant une exposition aux services industriels.'],
   LEONARDO:[350,'Leonardo contribuait à 8,55 % de la volatilité APT. Réduire le cumul avec Dassault et Thales.'],
@@ -15,17 +15,26 @@ const targets = {
 };
 for(const row of rows){
   const target=targets[row.name];
-  row.after=target?Math.round(total*target[0]/10000):row.before;
+  row.finalQty=target?Math.round(total*target[0]/10000/row.price):row.qty;
+  row.after=row.before+(row.finalQty-row.qty)*row.price;
   row.reason=target?.[1];
 }
-const available=total-reserve-sum(rows.map(r=>r.after));
-const slice=Math.floor(available/3);
+const available=total-floorCash-sum(rows.map(r=>r.after));
+// Part de l’enveloppe de nouveaux titres. Arrondi à la part inférieure, reliquat en espèces.
 const additions=[
-  ['LVMH · MC','Introduire le luxe et la consommation discrétionnaire. La demande internationale et les devises restent des risques.'],
-  ['Danone · BN','Équilibrer la consommation cyclique du luxe avec l’alimentation courante. Vérifier le chevauchement avec le fonds SPDR de consommation de base.'],
-  ['AXA · CS','Diversifier les activités financières au-delà de BNP Paribas et Euronext grâce à l’assurance. Surveiller les taux et le coût des sinistres.']
+  ['Capgemini · CAP',30,'Services informatiques. La demande d’intégration de l’IA pourrait soutenir les contrats. Surveiller la marge si les clients exigent une baisse des tarifs.'],
+  ['Wolters Kluwer · WKL',30,'Information professionnelle. Les outils IA intégrés aux bases juridiques et fiscales pourraient fidéliser les abonnés. Contrôler les renouvellements face aux assistants généralistes.'],
+  ['EssilorLuxottica · EL',25,'Optique et lunettes connectées. Une adoption croissante des fonctions IA pourrait soutenir les ventes. La baisse récente et les coûts matériels justifient un poids réduit.'],
+  ['LVMH · MC',15,'Luxe. Diversifier les moteurs de résultat au-delà des dépenses IA. Le recul du titre peut refléter une faiblesse durable de la demande. Plus petite cible en attendant une reprise.']
 ];
-additions.forEach(([name,reason],i)=>rows.push({name,reason,before:0,after:i===2?available-2*slice:slice}));
+const prices=[12790,9508,15740,36805];
+additions.forEach(([name,share,reason],i)=>{
+  const price=prices[i];
+  const finalQty=Math.floor(available*share/100/price);
+  rows.push({name,reason,price,qty:0,finalQty,before:0,after:price*finalQty});
+});
+const reserve=total-sum(rows.map(r=>r.after));
+const newBuys=sum(rows.filter(r=>!r.before).map(r=>r.after));
 const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money=n=>fmt(n/100)+' €';
 const pct=n=>fmt(100*n/total)+' %';
@@ -38,8 +47,8 @@ const hhi=key=>{
 const large=sum(rows.filter(r=>r.after*20>total).map(r=>r.after));
 const max=Math.max(...rows.map(r=>r.after));
 const el=id=>document.getElementById(id);
-el('totals').innerHTML=[['Capital',money(total)],['Positions','29 → 32'],['Liquidités','20,66 % → 15 %'],['Titres après répartition',money(total-reserve)]].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
-el('funding').innerHTML=`<b>Financement des achats · ${money(buys)}</b><br>Les allègements libèrent ${money(sold)}. Le club mobilise ${money(cash-reserve)} sur ses liquidités et conserve ${money(reserve)} en réserve.<br>Les trois renforcements absorbent ${money(buys-available)}. Le solde de ${money(available)} est réparti à parts égales entre les trois nouveaux titres pour limiter la concentration sur un seul émetteur.`;
+el('totals').innerHTML=[['Capital',money(total)],['Positions','29 → 33'],['Liquidités','20,66 % → '+pct(reserve)],['Titres après répartition',money(total-reserve)]].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
+el('funding').innerHTML=`<b>Financement des achats · ${money(buys)}</b><br>Les allègements libèrent ${money(sold)}. Le club mobilise ${money(cash-reserve)} sur ses liquidités et conserve ${money(reserve)} en réserve.<br>Les trois renforcements absorbent ${money(buys-newBuys)}. Les quatre nouveaux titres représentent ${money(newBuys)}. Avant arrondi, les poids visés dans cette enveloppe sont de 30 % pour Capgemini, 30 % pour Wolters Kluwer, 25 % pour EssilorLuxottica et 15 % pour LVMH.`;
 el('checks').textContent=`Règle 5/10/40 ${max*10<=total && large*5<=total*2?'respectée':'dépassée'} sur les valeurs cibles. La plus grande ligne pèse ${pct(max)} (limite 10 %). Les lignes de plus de 5 % totalisent ${pct(large)} (limite 40 %). Le HHI estimé par ligne passe de ${hhi('before')} à ${hhi('after')} sur 10 000.`;
 const groups = [
   ['Alléger',r=>r.before>r.after],
@@ -51,12 +60,13 @@ for(const [title,match] of groups){
   const items=rows.filter(match).sort((a,b)=>b.after-a.after);
   el('plan').insertAdjacentHTML('beforeend',`<h2>${title} · ${items.length}</h2>`);
   if(title==='Conserver') el('plan').insertAdjacentHTML('beforeend','<p>Maintenir les autres expositions pour limiter les frais. Conserver notamment les ETF diversifiés et les deux produits dont la contribution au risque était négative le 15 décembre. Cet effet peut évoluer.</p>');
-  for(const {name,before,after,reason} of items){
+  for(const {name,before,after,reason,qty,finalQty,price} of items){
     const delta=after-before;
-    el('plan').insertAdjacentHTML('beforeend',`<article><b>${name}</b>
+    el('plan').insertAdjacentHTML('beforeend',`<article><b>${name}<small>${qty} → ${finalQty} titres</small></b>
       <span><small>Relevé · ${pct(before)}</small>${money(before)}</span>
       <span><small>Cible · ${pct(after)}</small>${money(after)}</span>
       <span class="${delta>0?'gain':delta<0?'loss':''}"><small>Variation</small>${delta?(delta>0?'+':'')+money(delta):'—'}</span>
+      ${delta?`<strong class="order">${delta>0?'Acheter':'Vendre'} ${Math.abs(finalQty-qty)} × ${money(price)} = ${money(Math.abs(delta))}</strong>`:''}
       ${reason?'<p>'+reason+'</p>':''}</article>`);
   }
 }
