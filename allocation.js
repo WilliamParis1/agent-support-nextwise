@@ -3,36 +3,48 @@ const sum = list => list.reduce((a,b)=>a+b,0);
 const rows = positions.map(r=>({name:r[0],qty:r[3],price:Math.round(r[1]*100),before:Math.round(r[5]*100)}));
 const cash = 4204967;
 const total = sum(rows.map(r=>r.before))+cash;
-const floorCash = Math.round(total*.15);
+// Poids visés en points de base du capital, arrondis au titre entier.
 const targets = {
-  SPIE:[350,'Première action en direct par son poids. Réduire son influence sur la concentration tout en gardant une exposition aux services industriels.'],
-  LEONARDO:[350,'Leonardo contribuait à 8,55 % de la volatilité APT. Réduire le cumul avec Dassault et Thales.'],
-  PRYSMIAN:[300,'La contribution au risque atteignait 8,27 % pour 3,95 % du capital le 15 décembre. Retenir la cible la plus basse des quatre industriels.'],
-  'DASSAULT AVIATION':[350,'Limiter l’exposition commune à l’aéronautique et à la défense sans sortir de la valeur.'],
-  Orange:[200,'Donner plus de poids aux télécommunications, jusqu’ici proches de 1 % du portefeuille.'],
-  'Air Liquide':[200,'Renforcer les matériaux de base selon le classement ICB du rapport. Le groupe reste sensible au cycle industriel.'],
-  'VEOLIA ENVIRON.':[200,'Accroître la part des services aux collectivités en conservant une limite de 2 % sur cette ligne.']
+  SPIE:[200,'Réduire la première action directe et son exposition aux investissements industriels.'],
+  LEONARDO:[200,'Limiter le cumul avec Dassault Aviation et Thales. Leonardo contribuait à 8,55 % de la volatilité APT.'],
+  PRYSMIAN:[200,'Contribution au risque de 8,27 % pour 3,95 % du capital le 15 décembre.'],
+  'DASSAULT AVIATION':[200,'Réduire la dépendance au cycle aéronautique.'],
+  'SCHNEIDER ELECTRIC':[250,'Conserver une exposition à l’électrification des centres de données avec un poids réduit.'],
+  THALES:[150,'Alléger le troisième titre de défense pour diversifier les sources de revenus.'],
+  'AM PEA USA Value':[200,'Diminuer la poche de fonds classés Finance tout en conservant une exposition américaine.'],
+  'AMUNDI ETF W WATER':[110,'Limiter le chevauchement potentiel avec les activités de Veolia.'],
+  'iS Agri bus Acc':[250,'Ramener la première ligne sous 3 % sans abandonner le thème agricole.'],
+  'IVZ NASDAQ BIOTECH':[100,'Limiter les doublons potentiels avec UCB et Sanofi.'],
+  'L&G Cyber Security':[200,'Conserver la cybersécurité tout en finançant des éditeurs et des services numériques.'],
+  'MSCI Wld Hlth US A':[150,'Réduire ce fonds classé Finance avant de renforcer la santé en direct.'],
+  'FRAETFFOHWIVXPAR':[350,'Limiter le cumul des fonds de santé, y compris dans la catégorie Autre.'],
+  'SPDR MSCI W C STAP':[480,'Maintenir une poche de consommation de base diversifiée, en tenant compte de Danone.'],
+  Orange:[300,'Renforcer les télécommunications, classées Tech dans la feuille Main.'],
+  'VEOLIA ENVIRON.':[300,'Diversifier la catégorie énergie par les services environnementaux.'],
+  TotalEnergies:[250,'Répartir l’exposition énergétique entre production, ingénierie et services.'],
+  UCB:[300,'Renforcer la pharmacie en direct, en surveillant le risque clinique.'],
+  'L’Oréal':[250,'Compléter l’alimentaire et le luxe par les produits de beauté.']
 };
+const additions=[
+ ['Capgemini · CAP',300,12790,'Intégration de l’IA en entreprise. Surveiller la pression sur les tarifs.'],
+ ['Wolters Kluwer · WKL',100,9508,'Logiciels professionnels. Taille limitée car classé Industrie dans le catalogue.'],
+ ['EssilorLuxottica · EL',350,15740,'Diversifier la santé vers l’optique. Les lunettes connectées restent une source de croissance incertaine.'],
+ ['LVMH · MC',250,36805,'Diversifier la consommation vers le luxe. La demande internationale reste fragile.'],
+ ['Danone · BN',350,6570,'Ajouter une activité alimentaire récurrente. Vérifier la présence de Danone dans les fonds déjà détenus.'],
+ ['Sanofi · SAN',350,9692,'Élargir la pharmacie au-delà d’UCB. Contrôler les positions communes avec les ETF santé.'],
+ ['Engie · ENGI',300,2594,'Ajouter la production électrique et les réseaux. Surveiller la réglementation et les taux.'],
+ ['Dassault Systemes · DSY',300,2343,'Compléter les semi-conducteurs par les logiciels de conception. Les clients industriels restent un facteur de risque commun.']
+];
+for(const [name,bp,price,reason] of additions){
+  rows.push({name,qty:0,before:0,price});
+  targets[name]=[bp,reason];
+}
 for(const row of rows){
   const target=targets[row.name];
   row.finalQty=target?Math.round(total*target[0]/10000/row.price):row.qty;
   row.after=row.before+(row.finalQty-row.qty)*row.price;
   row.reason=target?.[1];
 }
-const available=total-floorCash-sum(rows.map(r=>r.after));
-// Part de l’enveloppe de nouveaux titres. Arrondi à la part inférieure, reliquat en espèces.
-const additions=[
-  ['Capgemini · CAP',30,'Services informatiques. La demande d’intégration de l’IA pourrait soutenir les contrats. Surveiller la marge si les clients exigent une baisse des tarifs.'],
-  ['Wolters Kluwer · WKL',30,'Information professionnelle. Les outils IA intégrés aux bases juridiques et fiscales pourraient fidéliser les abonnés. Contrôler les renouvellements face aux assistants généralistes.'],
-  ['EssilorLuxottica · EL',25,'Optique et lunettes connectées. Une adoption croissante des fonctions IA pourrait soutenir les ventes. La baisse récente et les coûts matériels justifient un poids réduit.'],
-  ['LVMH · MC',15,'Luxe. Diversifier les moteurs de résultat au-delà des dépenses IA. Le recul du titre peut refléter une faiblesse durable de la demande. Plus petite cible en attendant une reprise.']
-];
-const prices=[12790,9508,15740,36805];
-additions.forEach(([name,share,reason],i)=>{
-  const price=prices[i];
-  const finalQty=Math.floor(available*share/100/price);
-  rows.push({name,reason,price,qty:0,finalQty,before:0,after:price*finalQty});
-});
 const reserve=total-sum(rows.map(r=>r.after));
 const newBuys=sum(rows.filter(r=>!r.before).map(r=>r.after));
 const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -48,8 +60,8 @@ const hhi=key=>fmt(indexHHI(key));
 const large=sum(rows.filter(r=>r.after*20>total).map(r=>r.after));
 const max=Math.max(...rows.map(r=>r.after));
 const el=id=>document.getElementById(id);
-el('totals').innerHTML=[['Capital',money(total)],['Positions','29 → 33'],['Liquidités','20,66 % → '+pct(reserve)],['Titres après répartition',money(total-reserve)]].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
-el('funding').innerHTML=`<b>Financement des achats · ${money(buys)}</b><br>Les allègements libèrent ${money(sold)}. Le club mobilise ${money(cash-reserve)} sur ses liquidités et conserve ${money(reserve)} en réserve.<br>Les trois renforcements absorbent ${money(buys-newBuys)}. Les quatre nouveaux titres représentent ${money(newBuys)}. Avant arrondi, les poids visés dans cette enveloppe sont de 30 % pour Capgemini, 30 % pour Wolters Kluwer, 25 % pour EssilorLuxottica et 15 % pour LVMH.`;
+el('totals').innerHTML=[['Capital',money(total)],['Positions','29 → 37'],['Liquidités','20,66 % → '+pct(reserve)],['Titres après répartition',money(total-reserve)]].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
+el('funding').innerHTML=`<b>Financement des achats · ${money(buys)}</b><br>Les allègements libèrent ${money(sold)}. Le club mobilise ${money(cash-reserve)} sur ses liquidités et conserve ${money(reserve)} en réserve.<br>Les renforcements mobilisent ${money(buys-newBuys)} et les huit nouvelles lignes ${money(newBuys)}. Les ventes représentent ${pct(sold)} du capital avant frais.`;
 el('checks').textContent=`Règle 5/10/40 ${max*10<=total && large*5<=total*2?'respectée':'dépassée'} sur les valeurs cibles. La plus grande ligne pèse ${pct(max)} (limite 10 %). Les lignes de plus de 5 % totalisent ${pct(large)} (limite 40 %). Le HHI estimé par ligne passe de ${hhi('before')} à ${hhi('after')} sur 10 000.`;
 const groups = [
   ['Alléger',r=>r.before>r.after],
