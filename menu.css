@@ -6,7 +6,7 @@ header.site-menu {
 }
 .site-menu img {display:block;width:104px;height:52px}
 .site-menu nav {
-  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
   border:1px solid var(--border);border-radius:12px;background:var(--cream);
   box-shadow:0 3px #d9cfbd;padding:4px;
 }
@@ -19,13 +19,13 @@ header.site-menu {
 .site-menu nav a[aria-current] {background:var(--purple);color:white}
 .site-menu [aria-current] svg {stroke:#261f36;filter:drop-shadow(0 0 1px #fff9)}
 .site-menu [aria-current] svg use[href$="#criteres"] {stroke:#fff4d8}
-@media(max-width:1050px){
+@media(max-width:1150px){
   header.site-menu {padding:8px 12px 18px;flex-direction:column;gap:5px;font-size:12px}
   .site-menu img {width:80px;height:40px}
   .site-menu nav {width:100%;gap:2px}
   .site-menu nav a {flex-direction:column;gap:4px;padding:6px 0}
 }
-@media(max-width:520px){
- .site-menu nav{grid-template-columns:1fr 1.15fr 1.7fr 1fr 1fr}
- .site-menu nav a{font-size:clamp(9px,2.65vw,12px)}
+@media(max-width:640px){
+ .site-menu nav{grid-template-columns:repeat(3,1fr)}
+ .site-menu nav a{font-size:clamp(11px,3vw,12px)}
 }

@@ -1,0 +1,13 @@
+.research{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.research .edition{padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+.meta,.filters{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meta{width:100%;font-size:12px;color:#655374}
+.research h2{font: bold 24px Georgia;margin:14px 0}
+.research b{padding:4px 10px;border-radius:4px;color:#634d31;background:#f4dfb9;margin-bottom:8px}
+[data-view=Buy] b{color:#215546;background:#d8eadd}
+.research p{color:#494356;font-size:14px}
+.question{margin-top:auto;border-top:1px solid var(--border);padding-top:12px;width:100%}
+.question p{margin:4px 0 16px}
+.filters{margin:20px 0}
+.filters input{flex:1;min-width:min(100%,240px)}
+.research a{text-decoration:underline;text-underline-offset:3px;color:var(--purple)}
