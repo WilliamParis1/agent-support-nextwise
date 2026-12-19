@@ -232,25 +232,3 @@ const historyRows = [
   15.42
  ]
 ];
-const volNames = new Map(positions.map(([name])=>[name.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g,''),name]));
-const volSort = document.getElementById('vol-sort');
-function renderVol(){
-  const key=Number(volSort.value);
-  const number=v=>typeof v==='number'?v:-1;
-  const rows=[...historyRows].sort((a,b)=>key?number(b[key])-number(a[key]):a[0].localeCompare(b[0]));
-  document.getElementById('vol-list').replaceChildren(...rows.map(([id,symbol,...rates])=>{
-    const row=document.createElement('div');
-    const link=document.createElement('a');
-    link.href='https://finance.yahoo.com/quote/'+symbol+'/history/';
-    link.textContent=volNames.get(id)+' · '+symbol;
-    row.append(link);
-    for(const rate of rates){
-      const value=document.createElement('span');
-      value.textContent=rate===null?'—':rate==='!'?'N/D':rate.toFixed(2).replace('.',',')+' %';
-      row.append(value);
-    }
-    return row;
-  }));
-}
-volSort.onchange=renderVol;
-renderVol();

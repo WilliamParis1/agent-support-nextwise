@@ -21,3 +21,15 @@
  .holdings :is(th,td):first-child{padding-left:0;box-shadow:2px 0 3px #39354c12}
 }
 @media(max-width:359px){.holdings td{font-size:11px;padding-inline:3px}}
+.horizon{display:flex;align-items:center;gap:4px;font-size:12px;flex-wrap:wrap}
+.horizon strong{margin-right:4px}
+.horizon button{padding:8px;border:1px solid var(--border);border-radius:5px;color:var(--ink);background:var(--cream)}
+.horizon button[aria-pressed=true]{background:var(--purple);color:white}
+.method{font-size:12px;margin:10px 0;color:#655374}
+.method summary{cursor:pointer}
+.holdings td a{text-decoration:underline dotted;text-underline-offset:3px}
+@media(max-width:500px){
+ .instrument span{max-width:clamp(54px,calc(100vw - 280px),175px)}
+ .holdings td,.holdings th{padding-inline:3px}
+ .horizon button{padding-inline:5px}
+}

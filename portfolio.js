@@ -37,14 +37,33 @@ const signed = n => (n > 0 ? '+' : '') + format.format(n);
 const tone = n => n < 0 ? 'loss' : n>0 ? 'gain' : '';
 const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g, '');
 
+const histories = new Map(historyRows.map(([id,symbol,...rates])=>[id,{symbol,rates}]));
+const historyFor = name => histories.get(name.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g,''));
+const periods = document.querySelectorAll('.horizon button');
+let period = 0;
+const volRank = name => {
+  const value = historyFor(name)?.rates[period];
+  return typeof value === 'number' ? value : -1;
+};
+periods.forEach((button,index)=>button.onclick=()=>{
+  period=index;
+  periods.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  document.getElementById('vol-label').textContent='Vol. '+button.textContent;
+  render();
+});
 function render() {
   const key = Number(sort.value);
   const rows = positions.filter(([name]) => normalize(name).includes(normalize(search.value.trim())));
-  rows.sort((a,b) => key ? Math.sign(key)*(b[Math.abs(key)]-a[Math.abs(key)]) : a[0].localeCompare(b[0],'fr'));
+  if(sort.value==="vol") rows.sort((a,b)=>volRank(b[0])-volRank(a[0]));
+  else rows.sort((a,b) => key ? Math.sign(key)*(b[Math.abs(key)]-a[Math.abs(key)]) : a[0].localeCompare(b[0],'fr'));
   document.querySelector('#count').textContent = rows.length ? rows.length + (rows.length === 1 ? ' position' : ' positions') : 'Aucun résultat';
   document.querySelector('tbody').innerHTML = rows.map(([name,price,change,qty,cost,value,profit,rate]) => {
     const weight = value / 203546.82 * 100;
-    return `<tr><td><span class="instrument"><img width="24" height="24" src="assets/logos/${logos[name]}" alt=""><span title="${name}">${name}</span></span></td><td>${money(value)}</td><td class="${tone(profit)}">${signed(rate)} %</td><td class="${tone(profit)}">${signed(profit)} €</td><td>${qty}</td><td>${money(cost)}</td>
+    const series=historyFor(name);
+    const vol=series?.rates[period];
+    const label=typeof vol==='number'?format.format(vol)+' %':vol==='!'?'N/D':'—';
+    const source=series?`<a href="https://finance.yahoo.com/quote/${series.symbol}/history/" target="_blank" rel="noopener" title="Historique Yahoo Finance · ${series.symbol}">${label}</a>`:label;
+    return `<tr><td><span class="instrument"><img width="24" height="24" src="assets/logos/${logos[name]}" alt=""><span title="${name}">${name}</span></span></td><td>${money(value)}</td><td class="${tone(profit)}">${signed(rate)} %</td><td>${source}</td><td class="${tone(profit)}">${signed(profit)} €</td><td>${qty}</td><td>${money(cost)}</td>
       <td>${money(price)}</td><td class="${tone(change)}">${signed(change)} %</td><td>${format.format(weight)} %</td></tr>`;
   }).join('');
 }

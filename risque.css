@@ -13,14 +13,4 @@
 .risk-bar,.risk-bar i {display:block;height:8px;border-radius:5px;background:#ece5d9}
 .risk-bar i {background:var(--purple)}
 #risque .primary-button, a[href="#risque"] {font-size:13px;padding:10px}
-#volatilite {margin-top:32px}
-#vol-head,#vol-list>div {display:grid;grid-template-columns:2fr repeat(4,1fr);align-items:center;text-align:right;font-size:14px;padding:12px 0;border-bottom:1px solid var(--border)}
-#vol-head {position:sticky;top:0;background:var(--cream)}
-#vol-head b:first-child,#vol-list a {text-align:left}
-#vol-list a {text-decoration:underline;text-underline-offset:3px;color:var(--purple);overflow-wrap:anywhere}
 a[href="#volatilite"] {font-size:13px;padding:10px;margin-bottom:6px}
-@media(max-width:700px){
- #vol-head,#vol-list>div {grid-template-columns:repeat(4,1fr);font-size:12px;text-align:center}
- #vol-head b:first-child {display:none}
- #vol-list a {grid-column:1/-1;margin-bottom:10px}
-}
