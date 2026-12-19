@@ -35,10 +35,26 @@ main a{text-decoration:underline}
 <button aria-pressed="true" id="etg">Euronext Trading Game</button>
 <button aria-pressed="false" id="next-tab">Next Challenge</button>
 </nav>
-<p><a href="#diversification">Comment améliorer nos notes de secteurs et de concentration HHI ? ↓</a></p>
+<p><a href="#diversification">Sommes-nous assez diversifiés selon APT ? ↓</a></p>
 <section id="scores"></section>
 <section id="diversification">
-<h2 style="margin:26px 0 14px;font-size:22px">Comment améliorer nos deux notes ?</h2>
+<h2 style="margin:26px 0 14px;font-size:22px">Sommes-nous assez diversifiés selon APT ?</h2>
+<section class="edition" id="lecture-apt">
+<h2>Nous sommes diversifiés, mais l’industrie concentre une grande part du risque.</h2>
+<p>Au 15 décembre 2026, les 29 positions de Synapse Capital ne réagissent pas toutes de la même façon. En les combinant, le club réduit sa volatilité. Le ratio de diversification mesure cet effet en divisant la somme des volatilités individuelles pondérées par la volatilité du portefeuille. Il atteint <b>2,19 pour Synapse contre 2,51 pour la référence APT</b>. La diversification apporte donc un bénéfice, plus faible que celui de la référence.</p>
+<h2>Quelle place occupe l’industrie ?</h2>
+<p>Part du capital · <b>23,18 %</b></p>
+<div aria-hidden="true" style="background:#e8e1d6;border-radius:6px"><div style="width:23.18%;height:12px;background:#655374;border-radius:6px"></div></div>
+<p>Part de la volatilité · <b>37,81 %</b></p>
+<div aria-hidden="true" style="background:#e8e1d6;border-radius:6px"><div style="width:37.81%;height:12px;background:#ad633f;border-radius:6px"></div></div>
+<p>Leonardo et Prysmian illustrent ce déséquilibre. Ensemble, elles représentent 8,41 % du capital et 16,82 % de la volatilité. Détenir plusieurs entreprises du même secteur peut laisser le portefeuille sensible aux mêmes chocs.</p>
+<p><b>Le portefeuille reste moins volatil que la référence.</b> APT estime sa volatilité à 8,5 % contre 10,9 %. La référence est investie à 100 % et le club à 79,1 %. Les liquidités peuvent réduire les fluctuations sans ajouter de secteur.</p>
+<h2>Pourquoi manque-t-il des points ?</h2>
+<p>Sur les captures, Synapse et Orléans ont obtenu <b>1 point chacun pour le ratio de diversification</b>. Sur les deux autres critères, Orléans a 1 point d’avance pour le HHI et 0,50 pour les secteurs. Le HHI mesure la concentration des poids, tandis que le nombre de secteurs mesure la couverture. Le rapport compare le club à un portefeuille de référence distinct d’Orléans. Il ne donne ni les seuils du classement ni la cause exacte de ces écarts.</p>
+<p><b>Premier test à mener en club</b> · Comparer une réduction partielle de Leonardo ou Prysmian à une réallocation vers une exposition peu corrélée. Contrôler les doublons des ETF et comparer le risque global à montant investi constant. Le simulateur ci-dessous estime uniquement la concentration par ligne.</p>
+<p><a href="portfolio.html#risque">Voir les contributions par titre et les deux sources APT →</a></p>
+</section>
+<h2 style="margin:22px 0 12px">Comment lire les deux autres notes ?</h2>
 <div class="grid">
 <section class="edition">
 <h2>Secteurs · 1,50 pt contre « 2,00 »</h2>
@@ -58,7 +74,7 @@ main a{text-decoration:underline}
 <p>Alléger un ETF très diversifié pour renforcer une seule action peut augmenter la concentration réelle même si notre estimation baisse. Le seuil des 3 points reste inconnu.</p>
 </section>
 </div>
-<p><b>Pour tester les deux objectifs ensemble</b>, comparez le transfert vers Air Liquide à un transfert du même montant vers une nouvelle ligne d’un secteur absent. Le HHI estimé passerait alors à 459,65. Vérifiez ensuite les seuils 5/10/40 et le risque global.</p>
+<p><b>Pour isoler l’effet sur le HHI par ligne</b>, comparez le transfert vers Air Liquide à un transfert du même montant vers une nouvelle ligne hypothétique. Le HHI estimé passerait alors à 459,65. Ce calcul ne prédit aucun gain de points pour les secteurs.</p>
 <button id="new-sector">Tester une nouvelle ligne</button>
 </section>
 <section class="overview" id="summary"></section>
