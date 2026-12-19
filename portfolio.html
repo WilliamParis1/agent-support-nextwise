@@ -10,7 +10,8 @@
 <script defer src="portfolio.js?v=2"></script>
 <link rel="stylesheet" href="menu.css">
 <script defer src="risque.js"></script>
-<link rel="stylesheet" href="risque.css">
+<link rel="stylesheet" href="risque.css?v=2">
+<script defer src="volatilite.js"></script>
 </head>
 <body>
 <header class="site-menu">
@@ -24,7 +25,7 @@
 </header>
 <main class="workspace-layout">
 <h1>Portfolio Dashboard</h1>
-<p><a class="primary-button" href="#risque">Voir le rapport de risque APT du 15 décembre ↓</a></p>
+<p><a class="primary-button" href="#volatilite">Volatilité historique ↓</a> <a class="primary-button" href="#risque">Voir le rapport de risque APT du 15 décembre ↓</a></p>
 <p>Relevé Google Docs du 19 décembre 2026 · Cours et performances figés à la date du relevé</p>
 <section class="overview" aria-label="Valorisation">
 <div><span>Valeur totale</span><strong>203 546,82 €</strong><b>+3 546,82 € &nbsp; +1,77 %</b>
@@ -50,6 +51,15 @@
 <thead><tr><th>Titre</th><th>Quantité</th><th>Prix d’achat</th><th>Cours / variation</th><th>Valeur</th><th>Poids total</th><th>Performance</th></tr></thead>
 <tbody></tbody>
 </table>
+</section>
+<section id="volatilite" class="edition">
+<h2>Volatilité historique annualisée</h2>
+<p>29 positions · Clôtures en euros au 17 décembre 2026. Un pourcentage élevé indique des fluctuations plus fortes. Ces mesures historiques sont distinctes des estimations APT.</p>
+<select id="vol-sort" aria-label="Trier la volatilité"><option value="0">Ordre alphabétique</option><option value="2">Volatilité sur 1 an ↓</option><option value="3">Volatilité sur 3 ans ↓</option><option value="4">Volatilité sur 5 ans ↓</option><option value="5">Volatilité sur 10 ans ↓</option></select>
+<p>— Historique insuffisant sur cette place. N/D · Ruptures de cours non expliquées pour STSL.AS. Les cours souvent inchangés de FOHW.PA et EUS3.AS rendent leurs estimations moins fiables.</p>
+<div id="vol-head"><b>Valeur · Source</b><b>1 an</b><b>3 ans</b><b>5 ans</b><b>10 ans</b></div>
+<div id="vol-list"></div>
+<p>Source · Yahoo Finance, historique accessible via chaque titre. Écart-type des rendements logarithmiques entre clôtures ajustées disponibles, multiplié par √252. Chaque période commence à la première séance disponible à partir de la date anniversaire, avec quatre jours de tolérance et au moins 240 observations par an en moyenne. Aucun historique plus court n’est extrapolé.</p>
 </section>
 <section id="risque">
 <p><a href="criteres.html#diversification" style="text-decoration:underline">Pourquoi l’industrie concentre-t-elle 37,81 % du risque ? →</a></p>
