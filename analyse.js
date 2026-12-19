@@ -40,11 +40,12 @@ function init() {
     ['Utilisation du Dashboard','Examiner ensemble les indicateurs du Dashboard NextWise avant la clôture mensuelle.']
   ];
   function show(next) {
+    el("scores").hidden = !next;
     el('next').setAttribute('aria-pressed',String(next));
     el('etg').setAttribute('aria-pressed',String(!next));
     const rules = next ? shared.concat(club) : shared;
-    el('heading').textContent = rules.length+' critères · '+el(next?'next':'etg').textContent;
-    el('summary').innerHTML = [['Critères',next?'7 quantitatifs + 5 qualitatifs':'6 quantitatifs'],['Plus grande ligne',pct(base.max)],['Cumul au-dessus de 5 %',pct(base.large)],['5/10/40',base.ok?'Respectée':'À corriger']].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('');
+    el('heading').textContent = rules.length+' repères · '+el(next?'next':'etg').textContent;
+    el('summary').innerHTML = [['Critères',next?'8 catégories de points':'6 quantitatifs'],['Plus grande ligne',pct(base.max)],['Cumul au-dessus de 5 %',pct(base.large)],['5/10/40',base.ok?'Respectée':'À corriger']].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('');
     el('rules').innerHTML = rules.map(([title,status,action],i)=>{
       const key = 'synapse-2026-12-'+i;
       return `<article class="edition"><h2>${i+1}. ${title}</h2>${action?'<b>'+status+'</b>':''}<p>${action||status}</p>
@@ -62,7 +63,8 @@ function init() {
   }
   el('etg').onclick = ()=>show(false);
   el('next').onclick = ()=>show(true);
-  show(false);
+  renderScores(el("scores"));
+  show(true);
   const from = el('from'), to = el('to'), amount = el('amount');
   for (const select of [from,to]) names.forEach((name,i)=>select.add(new Option(name+' · '+pct(values[i]),i)));
   function update() {
@@ -96,3 +98,68 @@ function init() {
 }
 if (typeof module !== 'undefined') module.exports = diagnostic;
 else init();
+
+// Centièmes de point, dans l’ordre des captures du classement Next Challenge.
+function renderScores(panel) {
+  const labels = ['Performance brute','Performance ajustée du risque','Concentration (HHI)',
+    'Nombre de secteurs','Ratio de diversification','Règles UCITS','Quiz','Qualitatif hors quiz'];
+  const clubs = [
+    [380,0,200,150,100,100,175,277], // Synapse Capital
+    [413,0,200,200,100,100,200,1661], // IAESCP
+    [541,0,300,200,100,100,200,1705], // Novera SGP
+    [800,241,300,200,100,100,200,2000] // Université d’Orléans
+  ];
+  const ours = clubs[0];
+  const fmt = n => (n/100).toFixed(2).replace('.',',');
+  const total = a => a.reduce((x,y)=>x+y,0);
+  const rows = labels.map((label,i)=>{
+    const best = Math.max(...clubs.map(c=>c[i]));
+    return {label,best,score:ours[i],gap:best-ours[i]};
+  });
+  const gap = total(rows.map(r=>r.gap));
+  const qualitative = rows[7];
+  panel.innerHTML = `
+    <div class="overview">
+      <div>Synapse Capital · 22ᵉ<strong>${fmt(total(ours))} pts</strong></div>
+      <div>Université d’Orléans<strong>${fmt(total(clubs[3]))} pts</strong></div>
+      <div>Écart<strong>${fmt(gap)} pts</strong></div>
+    </div>
+    <div class="grid">
+      <section class="edition">
+        <h2>Points par catégorie</h2>
+        <p>Synapse Capital / « meilleur score observé » · Écart à droite</p>
+        ${rows.sort((a,b)=>b.gap-a.gap).map(r=>`
+          <div class="scoreline">
+            <b>${r.label}</b>
+            <div>${fmt(r.score)} / « ${fmt(r.best)} » <span>${r.gap?fmt(r.gap)+' pts d’écart':'À égalité'}</span></div>
+            <progress aria-label="${r.label}" value="${r.score}" max="${r.best}"></progress>
+          </div>`).join('')}
+        <p>Comparaison des captures de Synapse Capital, IAESCP, Novera SGP et l’Université d’Orléans. Les valeurs entre guillemets sont les meilleures notes de ces quatre clubs. Les plafonds officiels restent inconnus, notamment pour les 2,41 points de performance ajustée.</p>
+      </section>
+      <section class="edition">
+        <h2>Priorité du club · Le qualitatif</h2>
+        <p>Le qualitatif hors quiz explique <b>${Math.round(100*qualitative.gap/gap)} % de l’écart</b> avec Orléans. Même en égalant ses six scores financiers, il resterait ${fmt(qualitative.gap+rows.find(r=>r.label==='Quiz').gap)} points à combler.</p>
+        <label for="target">Simuler un score qualitatif</label>
+        <select id="target">
+          ${clubs.map((c,i)=>`<option value="${c[7]}" ${i===1?'selected':''}>${['Synapse Capital','IAESCP','Novera SGP','Orléans'][i]} · ${fmt(c[7])} pts</option>`).join('')}
+        </select>
+        <output id="projection" aria-live="polite"></output>
+        <p>Les sept autres notes restent identiques. Ce scénario ne prédit pas le prochain classement.</p>
+        <h2>Actions pour la prochaine période</h2>
+        <ol>
+          <li>Faire tourner les rôles dans le chat privé. Un membre présente une analyse sourcée, un autre examine les risques et un troisième résume la décision.</li>
+          <li>Publier une décision argumentée sur le chat public et répondre aux questions. Examiner ensemble les sources et le Dashboard NextWise.</li>
+          <li>Vérifier que chaque membre a repéré les quiz ouverts. Le club est à 0,25 point du meilleur résultat observé.</li>
+          <li>Avant un arbitrage, vérifier les secteurs ICB et les doublons entre ETF. Le club égale déjà les meilleurs scores UCITS et de ratio de diversification.</li>
+        </ol>
+        <p>Le classement regroupe les activités qualitatives. Il ne donne pas le poids individuel des chats, des sources ou du Dashboard.</p>
+      </section>
+    </div>`;
+  const target = panel.querySelector('#target');
+  function project() {
+    const gain = Number(target.value)-qualitative.score;
+    panel.querySelector('output').textContent = fmt(total(ours)+gain)+' pts au total (+'+fmt(gain)+' pts)';
+  }
+  target.onchange = project;
+  project();
+}
