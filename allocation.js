@@ -103,7 +103,7 @@ function compareSectors(catalogue){
   const sectors=[...groups].sort((a,b)=>b[1][0]-a[1][0]);
   const maxWeight=Math.max(...sectors.flatMap(r=>r[1]));
   const before=indexHHI('before'), after=indexHHI('after');
-  el('charts').innerHTML=`<div><div class="keys"><span>Avant · 29 lignes</span><span>Après · 33 lignes</span></div>
+  el('charts').innerHTML=`<div><div class="keys"><span>Avant · 29 lignes</span><span>Après · ${rows.length} lignes</span></div>
     ${sectors.map(([name,[a,b]])=>`<div class="pair"><strong>${labels[name]||name}</strong>${bar(a,maxWeight,pct(a))}${bar(b,maxWeight,pct(b))}</div>`).join('')}</div>
     <div class="concentration"><h2>Concentration HHI</h2><strong>${fmt(100*(after/before-1))} %</strong>
     <p>Variation estimée de la concentration par ligne</p>
