@@ -14,7 +14,7 @@ ol{padding-left:26px}
 main a{text-decoration:underline}
 </style>
 <script defer src="positions.js"></script>
-<script defer src="analyse.js?v=7"></script>
+<script defer src="analyse.js?v=8"></script>
 <link rel="stylesheet" href="analyse.css?v=3">
 <link rel="stylesheet" href="menu.css">
 </head>
@@ -36,6 +36,7 @@ main a{text-decoration:underline}
 <button aria-pressed="false" id="next-tab">Next Challenge</button>
 </nav>
 <p><a href="#diversification">Sommes-nous assez diversifiés selon APT ? ↓</a></p>
+<p><a href="#hhi">HHI · Quelles lignes revoir en premier ? ↓</a></p>
 <section id="scores"></section>
 <section id="diversification">
 <h2 style="margin:26px 0 14px;font-size:22px">Sommes-nous assez diversifiés selon APT ?</h2>
@@ -51,7 +52,7 @@ main a{text-decoration:underline}
 <p><b>Le portefeuille reste moins volatil que la référence.</b> APT estime sa volatilité à 8,5 % contre 10,9 %. La référence est investie à 100 % et le club à 79,1 %. Les liquidités peuvent réduire les fluctuations sans ajouter de secteur.</p>
 <h2>Pourquoi manque-t-il des points ?</h2>
 <p>Sur les captures, Synapse et Orléans ont obtenu <b>1 point chacun pour le ratio de diversification</b>. Sur les deux autres critères, Orléans a 1 point d’avance pour le HHI et 0,50 pour les secteurs. Le HHI mesure la concentration des poids, tandis que le nombre de secteurs mesure la couverture. Le rapport compare le club à un portefeuille de référence distinct d’Orléans. Il ne donne ni les seuils du classement ni la cause exacte de ces écarts.</p>
-<p><b>Premier test à mener en club</b> · Comparer une réduction partielle de Leonardo ou Prysmian à une réallocation vers une exposition peu corrélée. Contrôler les doublons des ETF et comparer le risque global à montant investi constant. Le simulateur ci-dessous estime uniquement la concentration par ligne.</p>
+<p><b>Priorité pour le risque</b> · Examiner Leonardo et Prysmian en raison de leur contribution à la volatilité. Pour le HHI, commencer par les poids des émetteurs.</p>
 <p><a href="portfolio.html#risque">Voir les contributions par titre et les deux sources APT →</a></p>
 </section>
 <h2 style="margin:22px 0 12px">Comment lire les deux autres notes ?</h2>
@@ -66,30 +67,19 @@ main a{text-decoration:underline}
 <p>Le demi-point d’écart avec Orléans ne révèle ni le nombre de secteurs manquants ni le poids minimal éventuel d’une ligne.</p>
 </section>
 <section class="edition">
+<a id="hhi"></a>
 <h2>Concentration HHI · 2,00 pts contre « 3,00 »</h2>
 <p>Le HHI mesure la concentration. On additionne les carrés des poids en pourcentage. Une ligne de 10 % contribue pour 100 à l’indice. Deux lignes distinctes de 5 % contribuent ensemble pour 50. Plus les poids sont équilibrés, plus le HHI baisse.</p>
-<p><b>HHI APT du 15 décembre · 2,3 %</b>, soit environ 230 sur 10 000. APT indique 43,1 titres effectifs. Les dates et les méthodes diffèrent du simulateur par ligne. On ne peut donc pas en déduire une évolution du HHI.</p>
-<p><b>Sur nos 29 lignes</b>, le simulateur estime le HHI à 489,91 en excluant les liquidités. Transférer 3 878,08 € d’iS Agri bus Acc vers Air Liquide le ramène à 466,15. Comme Air Liquide est déjà en portefeuille, ce transfert ne crée aucun secteur.</p>
-<p><b>Attention aux ETF.</b> NextWise estime les titres détenus par les fonds. Si deux ETF détiennent la même entreprise, leurs expositions se cumulent. Comparer les principales participations de MSCI World Health et d’Invesco Nasdaq Biotech, puis vérifier si UCB y apparaît déjà.</p>
-<p>Alléger un ETF très diversifié pour renforcer une seule action peut augmenter la concentration réelle même si notre estimation baisse. Le seuil des 3 points reste inconnu.</p>
+<p><b>Le 15 décembre, APT mesure un HHI de 2,3 % contre 0,8 % pour la référence.</b> La référence est plus répartie. Son HHI ne constitue pas un seuil pour gagner le troisième point.</p>
+<h2>Quelles lignes revoir en premier ?</h2>
+<p><b>1. Éviter de renforcer les trois plus grosses actions directes.</b> Au 19 décembre, SPIE (4,69 %), Leonardo (4,36 %) et Dassault Aviation (4,32 %) représentent ensemble 13,37 % du capital. À montant égal, renforcer une grosse position augmente davantage sa contribution au HHI.</p>
+<p><b>2. Vérifier les doublons avant de vendre un fonds.</b> Relever les participations des ETF MSCI World Health et Invesco Nasdaq Biotech. Pour chaque entreprise, additionner son poids direct et son poids dans chaque ETF multiplié par le poids du fonds. Vérifier notamment UCB. Un doublon reste à confirmer.</p>
+<p><b>3. Répartir les prochains achats.</b> Si SPIE reste la plus grosse exposition directe après vérification, privilégier un allègement partiel de cette ligne plutôt que la vente automatique du principal ETF agricole. Répartir le montant entre plusieurs émetteurs faiblement représentés. Orange (1,00 %) et Montea (0,78 %) sont deux pistes à examiner si leur risque et leur valorisation conviennent au club.</p>
+<p>Conserver les petites lignes évite de concentrer le capital sur les grandes. Une baisse du HHI ne garantit ni une hausse de la note ni une baisse de la volatilité.</p>
 </section>
 </div>
-<p><b>Pour isoler l’effet sur le HHI par ligne</b>, comparez le transfert vers Air Liquide à un transfert du même montant vers une nouvelle ligne hypothétique. Le HHI estimé passerait alors à 459,65. Ce calcul ne prédit aucun gain de points pour les secteurs.</p>
-<button id="new-sector">Tester une nouvelle ligne</button>
 </section>
 <section class="overview" id="summary"></section>
-<div class="grid">
-<section class="edition">
-<h2>Simuler un rééquilibrage</h2>
-<p id="idea"></p>
-<label>Alléger<select id="from"></select></label>
-<label>Renforcer<select id="to"></select></label>
-<label>Montant transféré en euros<input id="amount" type="number" min="0" step="0.01"></label>
-<button id="reset">Reprendre la suggestion</button>
-<p>Simulation en valeur, à capital constant, hors frais et arrondis en parts entières. Aucun ordre envoyé.</p>
-</section>
-<section class="edition" aria-live="polite" id="result"></section>
-</div>
 <h2 id="heading"></h2>
 <p>Le classement mensuel repart de zéro. Les points se cumulent au général. Le règlement public ne précise pas les plafonds par critère. Les indicateurs ci-dessous ne donnent donc pas de note officielle.</p>
 <section class="grid" id="rules"></section>

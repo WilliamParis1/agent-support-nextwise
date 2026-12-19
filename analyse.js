@@ -14,16 +14,14 @@ function diagnostic(values, total) {
 function init() {
   const el = id => document.getElementById(id);
   const num = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const euros = v => num(v/100)+' €';
   const names = positions.map(row => row[0]);
   const values = positions.map(row => Math.round(row[5]*100));
   const total = values.reduce((a,b)=>a+b,4204967);
   const pct = v => num(100*v/total)+' %';
   const base = diagnostic(values,total);
-  const largest = values.indexOf(base.max);
   const largeNames = names.filter((_,i)=>values[i]*20>total);
   const shared = [
-    ['Performance brute','Mois à renseigner','Comparer la valeur de début de période au relevé, hors flux. Le rendement depuis l’apport initial ne mesure pas le mois.'],
+    ['Performance brute','Performance mensuelle non disponible','Comparer la valeur de début de période au relevé, hors flux. Le rendement depuis l’apport initial ne mesure pas le mois.'],
     ['Performance ajustée du risque','Volatilité APT au 15 décembre · 8,5 %','Comparer la performance à la volatilité ex ante estimée sur 180 semaines. Vérifier si une ligne plus volatile améliore ce rapport.'],
     ['Concentration HHI',num(base.hhi)+' / 10 000 · estimation','Somme des poids au carré sur les titres investis. Une baisse traduit une moindre concentration par ligne. Le calcul officiel tient compte des sous-jacents des ETF.'],
     ['Secteurs représentés','11 secteurs libellés dans le détail APT du 15 décembre','Recenser les secteurs ICB des titres. Avant de renforcer une ligne, comparer son secteur aux expositions déjà présentes dans les ETF.'],
@@ -48,62 +46,13 @@ function init() {
     el('heading').textContent = rules.length+' repères · '+el(next?'next-tab':'etg').textContent;
     el('summary').innerHTML = [['Critères',next?'8 catégories de points':'6 quantitatifs'],['Plus grande ligne',pct(base.max)],['Cumul au-dessus de 5 %',pct(base.large)],['5/10/40',base.ok?'Respectée':'À corriger']].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('');
     el('rules').innerHTML = rules.map(([title,status,action],i)=>{
-      const key = 'synapse-2026-12-'+i;
       return `<article class="edition"><h2>${i+1}. ${title}</h2>${action?'<b>'+status+'</b>':''}<p>${action||status}</p>
-        ${i===0?'<label>Valeur initiale du mois (€)<input type="number" min="0.01" step="0.01" id="start"></label><output id="monthly"></output>':''}
-        ${!action?'<label><input type="checkbox" id="'+key+'">Action réalisée en décembre</label>':''}</article>`;
+        </article>`;
     }).join('');
-    el('start').oninput = e => {
-      const start = e.target.valueAsNumber;
-      el('monthly').textContent = start>0 ? 'Au 19 décembre, sans flux intermédiaire — '+num(total/start-100)+' %' : '';
-    };
-    document.querySelectorAll('#rules input[type=checkbox]').forEach(box=>{
-      box.checked = localStorage.getItem(box.id)==='true';
-      box.onchange = ()=>localStorage.setItem(box.id,String(box.checked));
-    });
   }
   el('etg').onclick = ()=>show(false);
   el('next-tab').onclick = ()=>show(true);
   show(location.hash !== '#euronext', true);
-  const from = el('from'), to = el('to'), amount = el('amount');
-  for (const select of [from,to]) names.forEach((name,i)=>select.add(new Option(name+' · '+pct(values[i]),i)));
-  to.add(new Option('Nouvelle ligne hypothétique', values.length));
-  names.push('Nouvelle ligne');
-  values.push(0);
-  function update() {
-    const a = +from.value, b = +to.value, v = Math.round(amount.valueAsNumber*100);
-    const out = el('result');
-    if(a===b || !amount.validity.valid || !(v>=0 && v<=values[a])) {
-      out.textContent = a===b?'Choisir deux lignes différentes.':'Saisir un montant entre 0 et '+euros(values[a])+'.';
-      return;
-    }
-    const after = values.slice();
-    after[a]-=v;
-    after[b]+=v;
-    const sim = diagnostic(after,total);
-    const rows = [[names[a],pct(values[a]),pct(after[a])],[names[b],pct(values[b]),pct(after[b])],
-      ['Plus grande ligne',pct(base.max),pct(sim.max)],['Cumul au-dessus de 5 %',pct(base.large),pct(sim.large)],
-      ['HHI estimé',num(base.hhi),num(sim.hhi)],['Lignes',base.lines,sim.lines]];
-    out.innerHTML = '<h2>Relevé → Simulation</h2>'+rows.map(([k,x,y])=>`<div><span>${k}</span><strong>${x} → ${y}</strong></div>`).join('')+
-      '<p class="'+(sim.ok?'gain':'loss')+'">'+(sim.ok?'Seuils 5/10/40 respectés.':(sim.max*10>total?'Une ligne dépasse 10 %. ':'')+(sim.large*5>total*2?'Le cumul dépasse 40 %.':''))+'</p>'+
-      '<p>'+(sim.hhi<base.hhi?'Concentration par ligne en baisse.':sim.hhi>base.hhi?'Concentration en hausse. Réduire le transfert ou choisir une ligne moins pondérée.':'Concentration inchangée.')+' Le risque global et les points gagnés restent inconnus.</p>';
-  }
-  function suggest() {
-    from.value = largest;
-    to.value = names.indexOf('Air Liquide');
-    amount.value = Math.max(0,base.max-Math.floor(total/20))/100;
-    el('idea').textContent = 'Exemple limité au HHI par ligne, sans estimation du score officiel. Pour ramener '+names[largest]+' à 5 % ou moins, tester un transfert de '+euros(Math.round(amount.value*100))+' vers Air Liquide, une petite ligne du relevé. Vérifier les expositions sectorielles avant toute décision.';
-    update();
-  }
-  for(const field of [from,to,amount]) field.oninput = update;
-  el('reset').onclick = suggest;
-  suggest();
-  el("new-sector").onclick = () => {
-    suggest();
-    to.value = values.length - 1;
-    update();
-    el("summary").scrollIntoView();
-  };
 }
 if (typeof module !== 'undefined') module.exports = diagnostic;
 else init();
@@ -155,12 +104,6 @@ function renderScores(panel, next) {
       <section class="edition">
         ${next ? `<h2>Priorité du club · Le qualitatif</h2>
         <p>Le qualitatif hors quiz explique <b>${Math.round(100*qualitative.gap/gap)} % de l’écart</b> avec Orléans. Même en égalant ses six scores financiers, il resterait ${fmt(qualitative.gap+rows.find(r=>r.label==='Quiz').gap)} points à combler.</p>
-        <label for="target">Simuler un score qualitatif</label>
-        <select id="target">
-          ${clubs.map((c,i)=>`<option value="${c[7]}" ${i===1?'selected':''}>${['Synapse Capital','IAESCP','Novera SGP','Orléans'][i]} · ${fmt(c[7])} pts</option>`).join('')}
-        </select>
-        <output id="projection" aria-live="polite"></output>
-        <p>Les sept autres notes restent identiques. Ce scénario ne prédit pas le prochain classement.</p>
         <h2>Actions pour la prochaine période</h2>
         <ol>
           <li>Faire tourner les rôles dans le chat privé. Un membre présente une analyse sourcée, un autre examine les risques et un troisième résume la décision.</li>
@@ -174,7 +117,7 @@ function renderScores(panel, next) {
         <p><b>Face à Orléans, 6,61 des 8,11 points d’écart</b> viennent des performances. Égaler ses notes HHI et secteurs porterait Synapse à 10,80 points, toutes choses égales par ailleurs.</p>
         <h2>Trois contrôles avant un arbitrage</h2>
         <ol>
-          <li><b>Liquidités · 20,66 %.</b> Reconstituer le solde moyen sur la période. Tester 15 % de liquidités en simulation, soit 11 517,65 € de plus investis. Une variation de ±5 % de cette poche modifierait le résultat de ±576 € environ.</li>
+          <li><b>Liquidités · 20,66 %.</b> Reconstituer le solde moyen sur la période pour mesurer son effet sur la performance.</li>
           <li><b>Risque.</b> Examiner d’abord Leonardo et Prysmian (16,82 % de la volatilité à eux deux). Le 15 décembre, les contributions de LS -1X Tesla et WT 3 L USD S EUR étaient négatives (−0,25 % et −0,29 %). Les retirer pourrait donc accroître la volatilité. <a href="portfolio.html#risque">Voir le détail APT</a>.</li>
           <li><b>Concentration.</b> Dassault Aviation, Leonardo et Thales représentent 11,06 % du capital. Examiner aussi les positions communes aux ETF santé et biotech. Vérifier les secteurs ICB manquants avant tout renforcement.</li>
         </ol>
@@ -182,12 +125,4 @@ function renderScores(panel, next) {
 
       </section>
     </div>`;
-  if (!next) return;
-  const target = panel.querySelector('#target');
-  function project() {
-    const gain = Number(target.value)-qualitative.score;
-    panel.querySelector('output').textContent = fmt(total(ours)+gain)+' pts au total (+'+fmt(gain)+' pts)';
-  }
-  target.onchange = project;
-  project();
 }
