@@ -1,0 +1,17 @@
+main h2 {margin:24px 0 8px}
+.edition h2 {margin-top:4px}
+#totals {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));padding:24px}
+#totals strong {font-size:22px;margin:6px 0}
+#funding {line-height:1.9}
+#plan {margin-bottom:20px}
+#plan article {display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:10px;padding:14px;border-bottom:1px solid var(--border);background:var(--cream)}
+#plan p {grid-column:1/-1;margin:0}
+#plan span {text-align:right}
+#plan small {color:#625970;margin-bottom:4px}
+main a {text-decoration:underline}
+@media(max-width:700px){
+ #plan article {grid-template-columns:repeat(3,1fr);font-size:clamp(11px,3vw,14px);gap:6px;padding:12px 6px}
+ #plan b {grid-column:1/-1;font-size:14px}
+ #plan span {text-align:left}
+ #plan small {font-size:11px}
+}

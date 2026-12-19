@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rééquilibrage · Synapse Capital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="menu.css?v=5">
+<link rel="stylesheet" href="allocation.css">
+</head>
+<body>
+<header class="site-menu">
+  <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
+  <nav aria-label="Navigation principale">
+    <a href="./"><svg aria-hidden="true"><use href="assets/menu.svg#carnet"/></svg>Carnet</a>
+    <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
+    <a href="reequilibrage.html" aria-current="page"><svg aria-hidden="true"><use href="assets/balance.svg#balance"/></svg>Rééquilibrage</a>
+    <a href="criteres.html"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Critères</a>
+    <a href="univers.html"><svg aria-hidden="true"><use href="assets/menu.svg#univers"/></svg>Univers</a>
+  </nav>
+</header>
+<main class="workspace-layout">
+<h1>Portefeuille rééquilibré</h1>
+<p>Proposition du club · Relevé du 19 décembre 2026 · Aucun ordre exécuté</p>
+<div id="totals" class="overview"></div>
+<h2>Réduire le poids de quatre industriels</h2>
+<p>Le 15 décembre, l’industrie représentait 23,18 % du capital et 37,81 % de la volatilité selon APT. La proposition réduit quatre lignes industrielles, renforce trois petites positions et introduit trois entreprises de Paris. Les autres positions restent inchangées.</p>
+<div class="edition" id="funding"></div>
+<h2>Les 32 lignes proposées</h2>
+<p>Les poids incluent les liquidités dans le capital total. Les montants indiquent la valeur visée, avant frais et arrondi en titres entiers.</p>
+<div id="plan"></div>
+<section class="edition">
+<h2>Contrôles avant décision</h2>
+<p id="checks"></p>
+<p>Le HHI ci-dessus utilise les poids des lignes dans le capital investi, hors liquidités. Le calcul NextWise tient compte des titres détenus par les ETF. Vérifier les doublons avant de renforcer une entreprise. Les trois ajouts ne garantissent aucun secteur ICB ni point supplémentaire.</p>
+<p>Les nouveaux titres figurent au <a href="univers.html">catalogue du 17 octobre</a>. Confirmer leur disponibilité, les cours et les frais dans NextWise. Passer de 20,66 % à 15 % de liquidités augmente l’exposition aux baisses. Les contributions au risque du <a href="portfolio.html#risque">rapport APT</a> concernent uniquement le portefeuille du 15 décembre.</p>
+<a href="portfolio.html">Retour au portefeuille détenu →</a>
+</section>
+</main>
+<script src="positions.js"></script>
+<script src="allocation.js"></script>
+</body></html>
