@@ -14,7 +14,7 @@ ol{padding-left:26px}
 main a{text-decoration:underline}
 </style>
 <script defer src="positions.js"></script>
-<script defer src="analyse.js?v=4"></script>
+<script defer src="analyse.js?v=5"></script>
 <link rel="stylesheet" href="analyse.css?v=3">
 </head>
 <body>
@@ -29,7 +29,32 @@ main a{text-decoration:underline}
 <button aria-pressed="true" id="etg">Euronext Trading Game</button>
 <button aria-pressed="false" id="next">Next Challenge</button>
 </nav>
+<p><a href="#diversification">Comment améliorer nos notes de secteurs et de concentration HHI ? ↓</a></p>
 <section id="scores"></section>
+<section id="diversification">
+<h2 style="margin:26px 0 14px;font-size:22px">Comment améliorer nos deux notes ?</h2>
+<div class="grid">
+<section class="edition">
+<h2>Secteurs · 1,50 pt contre « 2,00 »</h2>
+<p>NextWise compte les secteurs distincts selon la classification ICB. Renforcer Orange augmente notre exposition aux télécommunications sans ajouter de secteur si NextWise le compte déjà.</p>
+<ol>
+<li>Dans NextWise, relever le secteur ICB de chaque position à la date du classement. Regrouper les lignes portant le même libellé et vérifier le traitement des ETF.</li>
+<li>Contrôler en particulier Montea (immobilier), Orange (télécommunications) et Veolia (services aux collectivités). Vérifier ensuite si la consommation discrétionnaire figure dans la liste. C’est une piste à vérifier, pas une absence établie.</li>
+<li>Si un secteur manque, étudier une valeur éligible de ce secteur. Pour la financer, éviter de supprimer la seule ligne d’un autre secteur. Sinon, le nombre de secteurs peut rester identique.</li>
+</ol>
+<p>Le demi-point d’écart avec Orléans ne révèle ni le nombre de secteurs manquants ni le poids minimal éventuel d’une ligne.</p>
+</section>
+<section class="edition">
+<h2>Concentration HHI · 2,00 pts contre « 3,00 »</h2>
+<p>Le HHI mesure la concentration. On additionne les carrés des poids en pourcentage. Une ligne de 10 % contribue pour 100 à l’indice. Deux lignes distinctes de 5 % contribuent ensemble pour 50. Plus les poids sont équilibrés, plus le HHI baisse.</p>
+<p><b>Sur nos 29 lignes</b>, le simulateur estime le HHI à 489,91 en excluant les liquidités. Transférer 3 878,08 € d’iS Agri bus Acc vers Air Liquide le ramène à 466,15. Comme Air Liquide est déjà en portefeuille, ce transfert ne crée aucun secteur.</p>
+<p><b>Attention aux ETF.</b> NextWise estime les titres détenus par les fonds. Si deux ETF détiennent la même entreprise, leurs expositions se cumulent. Comparer les principales participations de MSCI World Health et d’Invesco Nasdaq Biotech, puis vérifier si UCB y apparaît déjà.</p>
+<p>Alléger un ETF très diversifié pour renforcer une seule action peut augmenter la concentration réelle même si notre estimation baisse. Le seuil des 3 points reste inconnu.</p>
+</section>
+</div>
+<p><b>Pour tester les deux objectifs ensemble</b>, comparez le transfert vers Air Liquide à un transfert du même montant vers une nouvelle ligne d’un secteur absent. Le HHI estimé passerait alors à 459,65. Vérifiez ensuite les seuils 5/10/40 et le risque global.</p>
+<button id="new-sector">Tester une nouvelle ligne</button>
+</section>
 <section class="overview" id="summary"></section>
 <div class="grid">
 <section class="edition">

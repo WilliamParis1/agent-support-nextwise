@@ -39,9 +39,9 @@ function init() {
     ['Communication et marketing','Partager dans le chat public une décision argumentée, puis répondre aux questions reçues.'],
     ['Utilisation du Dashboard','Examiner ensemble les indicateurs du Dashboard NextWise avant la clôture mensuelle.']
   ];
-  function show(next) {
+  function show(next, initial = false) {
     renderScores(el("scores"), next);
-    history.replaceState(null, '', next ? '#next' : '#euronext');
+    if (!initial || location.hash !== '#diversification') history.replaceState(null, '', next ? '#next' : '#euronext');
     el('next').setAttribute('aria-pressed',String(next));
     el('etg').setAttribute('aria-pressed',String(!next));
     const rules = next ? shared.concat(club) : shared;
@@ -64,9 +64,12 @@ function init() {
   }
   el('etg').onclick = ()=>show(false);
   el('next').onclick = ()=>show(true);
-  show(location.hash !== '#euronext');
+  show(location.hash !== '#euronext', true);
   const from = el('from'), to = el('to'), amount = el('amount');
   for (const select of [from,to]) names.forEach((name,i)=>select.add(new Option(name+' · '+pct(values[i]),i)));
+  to.add(new Option('Nouvelle ligne hypothétique', values.length));
+  names.push('Nouvelle ligne');
+  values.push(0);
   function update() {
     const a = +from.value, b = +to.value, v = Math.round(amount.valueAsNumber*100);
     const out = el('result');
@@ -95,6 +98,12 @@ function init() {
   for(const field of [from,to,amount]) field.oninput = update;
   el('reset').onclick = suggest;
   suggest();
+  el("new-sector").onclick = () => {
+    suggest();
+    to.value = values.length - 1;
+    update();
+    el("summary").scrollIntoView();
+  };
 }
 if (typeof module !== 'undefined') module.exports = diagnostic;
 else init();
