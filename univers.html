@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Univers des actifs · Synapse Capital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="positions.js"></script>
+<script defer src="univers.js"></script>
+<style>
+.filters,.pager,#sectors{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters>*{flex:1 1 155px;min-width:0}
+.filters input{flex:2 1 240px}
+button{color:var(--ink);background:var(--cream);border:1px solid var(--border);padding:10px;border-radius:5px}
+button[aria-pressed=true],button:hover:enabled{color:white;background:var(--purple)}
+button:disabled{opacity:.5;cursor:default}
+#sectors{margin:12px 0}
+#sectors button{flex:auto}
+#sectors small{margin-top:4px}
+#results{margin:14px 0}
+.asset{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;align-items:center;padding:15px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.asset small{color:#695f70;margin-bottom:4px}
+.asset details{grid-column:1/-1;color:var(--purple);font-size:13px}
+summary{cursor:pointer}
+.asset em{display:block;color:#216849;font: bold 12px Arial;margin-top:5px}
+.pager{justify-content:center;margin:15px auto 4px}
+@media(max-width:680px){.asset{grid-template-columns:1fr 1fr}.asset b{grid-column:1/-1}.overview{gap:15px;flex-direction:row;flex-wrap:wrap}.overview strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="header">
+<a href="./"><img class="logo" src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
+<a href="./">Carnet</a><a href="portfolio.html">Portfolio</a><a href="criteres.html">Critères</a>
+</header>
+<main class="workspace-layout">
+<h1>Univers des actifs</h1>
+<p>NextWise · Liste du 17 octobre 2026 · Import de la feuille « Main »</p>
+<section class="overview" id="stats" aria-label="Univers complet"></section>
+<h2>Secteurs NextWise</h2>
+<p>Chaque bouton indique le nombre de positions du club dans le secteur et le nombre de lignes disponibles dans la feuille. Ces catégories ne permettent pas de déduire la note ICB.</p>
+<div id="sectors"></div>
+<section class="edition">
+<div class="filters">
+<input id="query" type="search" aria-label="Recherche" placeholder="Nom, ticker ou description">
+<select id="market" aria-label="Bourse"><option value="">Toutes les bourses</option></select>
+<select id="kind" aria-label="Classe d’actif"><option value="">Actions et ETF</option></select>
+<select id="holding" aria-label="Portefeuille"><option value="">Tout l’univers</option><option value="yes">En portefeuille</option><option value="no">Hors portefeuille</option></select>
+<button id="clear">Réinitialiser</button>
+</div>
+<h2 id="results" role="status">Chargement…</h2>
+<div id="list"></div>
+<div class="pager"><button id="prev">Précédent</button><span id="page"></span><button id="next">Suivant</button></div>
+</section>
+<p>Les positions proviennent du relevé du 19 décembre 2026. Le rapprochement utilise le nom des titres. Les descriptions sont celles de la feuille lorsqu’elles sont disponibles.</p>
+</main></body></html>
