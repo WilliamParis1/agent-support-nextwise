@@ -27,11 +27,17 @@ summary{cursor:pointer}
 .pager{justify-content:center;margin:15px auto 4px}
 @media(max-width:680px){.asset{grid-template-columns:1fr 1fr}.asset b{grid-column:1/-1}.overview{gap:15px;flex-direction:row;flex-wrap:wrap}.overview strong{font-size:22px}}
 </style>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
-<header class="header">
-<a href="./"><img class="logo" src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
-<a href="./">Carnet</a><a href="portfolio.html">Portfolio</a><a href="criteres.html">Critères</a>
+<header class="site-menu">
+  <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
+  <nav aria-label="Navigation principale">
+    <a href="./"><svg aria-hidden="true"><use href="assets/menu.svg#carnet"/></svg>Carnet</a>
+    <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
+    <a href="criteres.html"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Critères</a>
+    <a href="univers.html" aria-current="page"><svg aria-hidden="true"><use href="assets/menu.svg#univers"/></svg>Univers</a>
+  </nav>
 </header>
 <main class="workspace-layout">
 <h1>Univers des actifs</h1>

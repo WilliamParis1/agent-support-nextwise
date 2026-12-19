@@ -9,15 +9,18 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <script src="character.js" defer></script>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
-  <header class="header">
-    <a href="./" aria-label="Synapse Capital, accueil"><img class="logo" src="assets/synapse-capital.svg" width="142" height="71" alt="Synapse Capital"></a>
-
-    <a class="primary-button" style="margin-left:auto;font-size:13px;padding:9px 16px" href="portfolio.html">Portfolio ↗</a>
-    <a class="secondary-button" style="margin-left:8px;font-size:12px" href="criteres.html">Critères</a>
-    <a class="secondary-button" style="margin-left:6px;font-size:12px" href="univers.html">Univers</a>
-  </header>
+  <header class="site-menu">
+  <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
+  <nav aria-label="Navigation principale">
+    <a href="./" aria-current="page"><svg aria-hidden="true"><use href="assets/menu.svg#carnet"/></svg>Carnet</a>
+    <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
+    <a href="criteres.html"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Critères</a>
+    <a href="univers.html"><svg aria-hidden="true"><use href="assets/menu.svg#univers"/></svg>Univers</a>
+  </nav>
+</header>
   <div class="workspace-layout">
   <main class="home">
     <section class="daily-section" id="daily-content" aria-labelledby="daily-heading">

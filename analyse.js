@@ -41,11 +41,11 @@ function init() {
   ];
   function show(next, initial = false) {
     renderScores(el("scores"), next);
-    if (!initial || location.hash !== '#diversification') history.replaceState(null, '', next ? '#next' : '#euronext');
-    el('next').setAttribute('aria-pressed',String(next));
+    if (!initial) history.replaceState(null, '', next ? '#next' : '#euronext');
+    el('next-tab').setAttribute('aria-pressed',String(next));
     el('etg').setAttribute('aria-pressed',String(!next));
     const rules = next ? shared.concat(club) : shared;
-    el('heading').textContent = rules.length+' repères · '+el(next?'next':'etg').textContent;
+    el('heading').textContent = rules.length+' repères · '+el(next?'next-tab':'etg').textContent;
     el('summary').innerHTML = [['Critères',next?'8 catégories de points':'6 quantitatifs'],['Plus grande ligne',pct(base.max)],['Cumul au-dessus de 5 %',pct(base.large)],['5/10/40',base.ok?'Respectée':'À corriger']].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('');
     el('rules').innerHTML = rules.map(([title,status,action],i)=>{
       const key = 'synapse-2026-12-'+i;
@@ -63,7 +63,7 @@ function init() {
     });
   }
   el('etg').onclick = ()=>show(false);
-  el('next').onclick = ()=>show(true);
+  el('next-tab').onclick = ()=>show(true);
   show(location.hash !== '#euronext', true);
   const from = el('from'), to = el('to'), amount = el('amount');
   for (const select of [from,to]) names.forEach((name,i)=>select.add(new Option(name+' · '+pct(values[i]),i)));

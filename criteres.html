@@ -14,21 +14,26 @@ ol{padding-left:26px}
 main a{text-decoration:underline}
 </style>
 <script defer src="positions.js"></script>
-<script defer src="analyse.js?v=5"></script>
+<script defer src="analyse.js?v=6"></script>
 <link rel="stylesheet" href="analyse.css?v=3">
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
-<header class="header">
-<a href="./"><img class="logo" src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
-<a href="./">Carnet</a><a href="portfolio.html">Portfolio</a>
-<a href="univers.html">Univers</a>
+<header class="site-menu">
+  <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
+  <nav aria-label="Navigation principale">
+    <a href="./"><svg aria-hidden="true"><use href="assets/menu.svg#carnet"/></svg>Carnet</a>
+    <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
+    <a href="criteres.html" aria-current="page"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Critères</a>
+    <a href="univers.html"><svg aria-hidden="true"><use href="assets/menu.svg#univers"/></svg>Univers</a>
+  </nav>
 </header>
 <main class="workspace-layout">
 <h1>Diagnostic du portefeuille</h1>
 <p>Synapse Capital · Clubs 2026–2027 · Relevé Google Docs du 19 décembre 2026</p>
 <nav aria-label="Compétition">
 <button aria-pressed="true" id="etg">Euronext Trading Game</button>
-<button aria-pressed="false" id="next">Next Challenge</button>
+<button aria-pressed="false" id="next-tab">Next Challenge</button>
 </nav>
 <p><a href="#diversification">Comment améliorer nos notes de secteurs et de concentration HHI ? ↓</a></p>
 <section id="scores"></section>

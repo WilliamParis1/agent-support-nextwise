@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="carnet" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="18" rx="2" fill="#bcb0d8"/><path d="M9 3v18M3 8h4m-4 4h4m-4 4h4M12 8h6m-6 4h4"/></symbol>
+<symbol id="portfolio" viewBox="0 0 24 24"><path fill="#94c6af" d="M10 3a9 9 0 1 0 11 11H10Z"/><path fill="#f3c878" d="M14 2v8h8a9 9 0 0 0-8-8Z"/></symbol>
+<symbol id="criteres" viewBox="0 0 24 24"><path d="M6 5H2q0 7 6 7m10-7h4q0 7-6 7M12 15v5m-5 1h10"/><path fill="#f1c373" d="M6 3h12v5q0 7-6 7T6 8Z"/><path d="m9 8 2 2 4-4"/></symbol>
+<symbol id="univers" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#a9cadd"/><path d="M3 12h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></symbol>
+</svg>

@@ -1,0 +1,27 @@
+html {scrollbar-gutter:stable}
+header.site-menu {
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1220px;margin:auto;padding:14px 24px;min-height:88px;gap:12px;
+  font:600 14px/1.2 Arial,Helvetica,sans-serif;
+}
+.site-menu img {display:block;width:104px;height:52px}
+.site-menu nav {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  border:1px solid var(--border);border-radius:12px;background:var(--cream);
+  box-shadow:0 3px #d9cfbd;padding:4px;
+}
+.site-menu nav a {
+  display:flex;justify-content:center;align-items:center;gap:8px;
+  border-radius:8px;padding:0 15px;min-height:44px;
+}
+.site-menu svg {width:23px;height:23px;stroke:#39354c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.site-menu nav a:hover {background:#ede6f1}
+.site-menu nav a[aria-current] {background:var(--purple);color:white}
+.site-menu [aria-current] svg {stroke:#261f36;filter:drop-shadow(0 0 1px #fff9)}
+.site-menu [aria-current] svg use[href$="#criteres"] {stroke:#fff4d8}
+@media(max-width:740px){
+  header.site-menu {padding:8px 12px 18px;flex-direction:column;gap:5px;font-size:12px}
+  .site-menu img {width:80px;height:40px}
+  .site-menu nav {width:100%;gap:2px}
+  .site-menu nav a {flex-direction:column;gap:4px;padding:6px 0}
+}
