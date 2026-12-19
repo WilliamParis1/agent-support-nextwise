@@ -1,0 +1,15 @@
+#risque {margin-top:42px}
+#risque>h2 {font: bold 26px Georgia}
+.risk-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.risk-stats div {background:#443950;color:var(--cream);padding:18px;border-radius:8px;font-size:13px}
+.risk-stats b {display:block;font-size:26px;margin:10px 0;color:#ffdc99}
+#apt-sort {width:100%;max-width:320px;margin-top:6px}
+#apt-list details {border-top:1px solid var(--border)}
+#apt-list summary {display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 76px;align-items:center;gap:8px;cursor:pointer;padding:12px 0;text-align:right}
+#apt-list b {text-align:left;overflow-wrap:anywhere}
+#apt-list b:before {content:'＋ ';color:var(--purple)}
+#apt-list details[open] b:before {content:'− '}
+#apt-list small {font-weight:normal;color:#68616b;margin-top:4px}
+.risk-bar,.risk-bar i {display:block;height:8px;border-radius:5px;background:#ece5d9}
+.risk-bar i {background:var(--purple)}
+#risque .primary-button, a[href="#risque"] {font-size:13px;padding:10px}

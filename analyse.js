@@ -24,10 +24,10 @@ function init() {
   const largeNames = names.filter((_,i)=>values[i]*20>total);
   const shared = [
     ['Performance brute','Mois à renseigner','Comparer la valeur de début de période au relevé, hors flux. Le rendement depuis l’apport initial ne mesure pas le mois.'],
-    ['Performance ajustée du risque','Volatilité manquante','Comparer la performance à la volatilité ex ante estimée sur 180 semaines. Vérifier si une ligne plus volatile améliore ce rapport.'],
+    ['Performance ajustée du risque','Volatilité APT au 15 décembre · 8,5 %','Comparer la performance à la volatilité ex ante estimée sur 180 semaines. Vérifier si une ligne plus volatile améliore ce rapport.'],
     ['Concentration HHI',num(base.hhi)+' / 10 000 · estimation','Somme des poids au carré sur les titres investis. Une baisse traduit une moindre concentration par ligne. Le calcul officiel tient compte des sous-jacents des ETF.'],
-    ['Secteurs représentés','Classification ICB à vérifier','Recenser les secteurs ICB des titres. Avant de renforcer une ligne, comparer son secteur aux expositions déjà présentes dans les ETF.'],
-    ['Ratio de diversification','Historique de risque manquant','Diviser la somme des volatilités pondérées par celle du portefeuille. Comparer les corrélations avant de choisir un titre complémentaire.'],
+    ['Secteurs représentés','11 secteurs libellés dans le détail APT du 15 décembre','Recenser les secteurs ICB des titres. Avant de renforcer une ligne, comparer son secteur aux expositions déjà présentes dans les ETF.'],
+    ['Ratio de diversification','APT au 15 décembre · 2,19 contre 2,51 pour la référence','Diviser la somme des volatilités pondérées par celle du portefeuille. Comparer les corrélations avant de choisir un titre complémentaire.'],
     ['Règle UCITS 5/10/40',base.ok?'Seuils respectés sur le relevé':'Dépassement à corriger',
       'Maximum de 10 % par valeur. Les lignes au-dessus de 5 % doivent peser ensemble au plus 40 %. Lignes concernées — '+(largeNames.join(', ')||'aucune')+'.']
   ];
@@ -175,7 +175,7 @@ function renderScores(panel, next) {
         <h2>Trois contrôles avant un arbitrage</h2>
         <ol>
           <li><b>Liquidités · 20,66 %.</b> Reconstituer le solde moyen sur la période. Tester 15 % de liquidités en simulation, soit 11 517,65 € de plus investis. Une variation de ±5 % de cette poche modifierait le résultat de ±576 € environ.</li>
-          <li><b>Risque.</b> Vérifier le rôle du produit dollar à levier ×3 et de la position inverse Tesla. Comparer les résultats avec et sans ces couvertures, en tenant compte des devises et du rééquilibrage quotidien.</li>
+          <li><b>Risque.</b> Examiner d’abord Leonardo et Prysmian (16,82 % de la volatilité à eux deux). Le 15 décembre, les contributions de LS -1X Tesla et WT 3 L USD S EUR étaient négatives (−0,25 % et −0,29 %). Les retirer pourrait donc accroître la volatilité. <a href="portfolio.html#risque">Voir le détail APT</a>.</li>
           <li><b>Concentration.</b> Dassault Aviation, Leonardo et Thales représentent 11,06 % du capital. Examiner aussi les positions communes aux ETF santé et biotech. Vérifier les secteurs ICB manquants avant tout renforcement.</li>
         </ol>
         <p>Le relevé du 19 décembre ne donne ni les poids moyens du mois ni la volatilité officielle. La note de 0,00 ne suffit pas à identifier une erreur ou une ligne responsable.</p>`}

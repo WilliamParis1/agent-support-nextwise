@@ -9,6 +9,8 @@
 <script defer src="positions.js"></script>
 <script defer src="portfolio.js?v=2"></script>
 <link rel="stylesheet" href="menu.css">
+<script defer src="risque.js"></script>
+<link rel="stylesheet" href="risque.css">
 </head>
 <body>
 <header class="site-menu">
@@ -22,6 +24,7 @@
 </header>
 <main class="workspace-layout">
 <h1>Portfolio Dashboard</h1>
+<p><a class="primary-button" href="#risque">Voir le rapport de risque APT du 15 décembre ↓</a></p>
 <p>Relevé Google Docs du 19 décembre 2026 · Cours et performances figés à la date du relevé</p>
 <section class="overview" aria-label="Valorisation">
 <div><span>Valeur totale</span><strong>203 546,82 €</strong><b>+3 546,82 € &nbsp; +1,77 %</b>
@@ -47,6 +50,34 @@
 <thead><tr><th>Titre</th><th>Quantité</th><th>Prix d’achat</th><th>Cours / variation</th><th>Valeur</th><th>Poids total</th><th>Performance</th></tr></thead>
 <tbody></tbody>
 </table>
+</section>
+<section id="risque">
+<h2>Risque du portefeuille · 15 décembre 2026</h2>
+<p>Les deux rapports APT décrivent le portefeuille quatre jours avant le relevé du 19 décembre. Les chiffres ci-dessous restent ceux du 15 décembre.</p>
+<div class="risk-stats">
+<div>Volatilité anticipée<b>8,5 %</b>Référence 10,9 %</div>
+<div>Concentration HHI<b>2,3 %</b>Référence 0,8 %</div>
+<div>Ratio de diversification<b>2,19</b>Référence 2,51</div>
+<div>Bêta<b>0,68</b>Corrélation 0,88</div>
+</div>
+<p>La référence APT regroupe les actifs risqués du jeu. La perte estimée au seuil de 99 % sur 20 jours (VaR) atteint 6,8 % du portefeuille contre 8,7 % pour la référence. Dans le 1 % des scénarios les plus défavorables, la perte moyenne estimée atteint 9,2 % pour le club.</p>
+<section class="edition">
+<h2>Quelles positions expliquent le risque ?</h2>
+<p>Leonardo et Prysmian pèsent ensemble 8,41 % du portefeuille et contribuent à 16,82 % de sa volatilité. Le secteur industriel concentre 37,81 % du risque pour 23,18 % du capital dans le tableau agrégé.</p>
+<label for="apt-sort">Classer les 29 positions par</label>
+<select id="apt-sort">
+<option value="3">Contribution à la volatilité</option>
+<option value="2">Poids dans le portefeuille</option>
+<option value="5">Volatilité individuelle</option>
+<option value="6">Performance sur 1 mois</option>
+<option value="7">Performance sur 3 mois</option>
+<option value="8">Performance sur 6 mois</option>
+</select>
+<p>Ouvrez une ligne pour voir ses indicateurs. Une contribution négative traduit un effet compensateur dans ce portefeuille à cette date. Les performances sont celles des titres sur les périodes indiquées.</p>
+<div id="apt-list"></div>
+</section>
+<p>Sources · APT Market Risk Report et Positions &amp; Risk &amp; Perf, Synapse Capital, 15 décembre 2026. Les secteurs reprennent les libellés ICB du détail par titre. Les arrondis peuvent décaler le total de 100 %.</p>
+<a class="primary-button" href="criteres.html#diversification">Examiner les secteurs et le HHI →</a>
 </section>
 </main>
 </body></html>
