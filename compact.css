@@ -1,0 +1,23 @@
+.holdings{overflow-x:auto;max-width:100%;isolation:isolate}
+.holdings thead{display:table-header-group}
+.holdings tr{display:table-row;border:0}
+.holdings :is(th,td){white-space:nowrap;text-align:right;font-size:13px;padding:8px;line-height:1.3;border-bottom:1px solid var(--border)}
+.holdings th{font-size:11px}
+.holdings td::before{display:none}
+.holdings :is(th,td):first-child{position:sticky;left:0;text-align:left;background:var(--cream);z-index:1}
+.holdings th:first-child{background:#e7e7dc}
+.instrument{display:flex;align-items:center;gap:8px}
+.instrument img{object-fit:contain;background:white;border-radius:5px;flex:none}
+.holdings .gain{color:#11673f;font-weight:bold}
+.holdings .loss{color:#af2936;font-weight:bold}
+.swipe{display:none}
+@media(max-width:1050px){
+ .swipe{display:block;font-size:11px}
+ .holdings :is(th,td){font-size:12px;padding:7px 5px}
+ .holdings th{font-size:10px}
+ .instrument{gap:5px}
+ .instrument span{max-width:clamp(72px,calc(100vw - 245px),185px);overflow:hidden;text-overflow:ellipsis}
+ .instrument img{width:20px;height:20px}
+ .holdings :is(th,td):first-child{padding-left:0;box-shadow:2px 0 3px #39354c12}
+}
+@media(max-width:359px){.holdings td{font-size:11px;padding-inline:3px}}

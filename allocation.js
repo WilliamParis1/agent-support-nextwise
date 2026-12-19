@@ -40,10 +40,11 @@ const money=n=>fmt(n/100)+' €';
 const pct=n=>fmt(100*n/total)+' %';
 const sold=sum(rows.map(r=>Math.max(0,r.before-r.after)));
 const buys=sum(rows.map(r=>Math.max(0,r.after-r.before)));
-const hhi=key=>{
+const indexHHI=key=>{
   const invested=sum(rows.map(r=>r[key]));
-  return fmt(sum(rows.map(r=>10000*(r[key]/invested)**2)));
+  return sum(rows.map(r=>10000*(r[key]/invested)**2));
 };
+const hhi=key=>fmt(indexHHI(key));
 const large=sum(rows.filter(r=>r.after*20>total).map(r=>r.after));
 const max=Math.max(...rows.map(r=>r.after));
 const el=id=>document.getElementById(id);
@@ -70,3 +71,35 @@ for(const [title,match] of groups){
       ${reason?'<p>'+reason+'</p>':''}</article>`);
   }
 }
+
+function compareSectors(catalogue){
+  const norm=s=>s.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const groups=new Map();
+  for(const row of rows){
+    const [name,ticker]=row.name.split(' · ');
+    const matches=catalogue.filter(r=>norm(r[0])===norm(name)&&(!ticker||ticker===r[1]));
+    if(matches.length!==1) throw Error(name);
+    const sector=matches[0][4];
+    const group=groups.get(sector)||[0,0];
+    group[0]+=row.before;
+    group[1]+=row.after;
+    groups.set(sector,group);
+  }
+  groups.set('Liquidités',[cash,reserve]);
+  const labels={Ind:'Industrie',Conso:'Consommation',Tech:'Technologie',Ener:'Énergie'};
+  const bar=(val,scale,label)=>`<div class="track"><i style="width:${100*val/scale}%"></i></div><b>${label}</b>`;
+  const sectors=[...groups].sort((a,b)=>b[1][0]-a[1][0]);
+  const maxWeight=Math.max(...sectors.flatMap(r=>r[1]));
+  const before=indexHHI('before'), after=indexHHI('after');
+  el('charts').innerHTML=`<div><div class="keys"><span>Avant · 29 lignes</span><span>Après · 33 lignes</span></div>
+    ${sectors.map(([name,[a,b]])=>`<div class="pair"><strong>${labels[name]||name}</strong>${bar(a,maxWeight,pct(a))}${bar(b,maxWeight,pct(b))}</div>`).join('')}</div>
+    <div class="concentration"><h2>Concentration HHI</h2><strong>${fmt(100*(after/before-1))} %</strong>
+    <p>Variation estimée de la concentration par ligne</p>
+    <div class="pair"><strong>Avant / après</strong>${bar(before,500,fmt(before))}${bar(after,500,fmt(after))}</div>
+    <p>Indice sur 10 000, hors liquidités. Une valeur plus basse indique une répartition plus équilibrée entre les lignes. Les sept catégories restent représentées.</p>
+    <p>Le score officiel dépend aussi des titres détenus par les ETF.</p></div>`;
+}
+fetch('data/main.json').then(r=>r.json()).then(compareSectors).catch(e=>{
+  console.error(e);
+  el('charts').textContent='Répartition indisponible. Les montants détaillés figurent ci-dessous.';
+});

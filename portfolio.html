@@ -7,11 +7,12 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="portfolio.css">
 <script defer src="positions.js"></script>
-<script defer src="portfolio.js?v=2"></script>
+<script defer src="portfolio.js?v=3"></script>
 <link rel="stylesheet" href="menu.css?v=5">
 <script defer src="risque.js"></script>
 <link rel="stylesheet" href="risque.css?v=2">
 <script defer src="volatilite.js"></script>
+<link rel="stylesheet" href="compact.css">
 </head>
 <body>
 <header class="site-menu">
@@ -48,10 +49,13 @@
 <option value="0">Ordre alphabétique</option>
 </select>
 </div>
+<p class="swipe">Faites défiler vers la droite pour voir les autres chiffres →</p>
+<div class="holdings" tabindex="0" role="region" aria-label="Positions du portefeuille">
 <table aria-label="Positions du portefeuille">
-<thead><tr><th>Titre</th><th>Quantité</th><th>Prix d’achat</th><th>Cours / variation</th><th>Valeur</th><th>Poids total</th><th>Performance</th></tr></thead>
+<thead><tr><th>Titre</th><th>Valeur</th><th>Perf.</th><th>Gain / perte</th><th>Qté</th><th>Achat</th><th>Cours</th><th>Variation</th><th>Poids</th></tr></thead>
 <tbody></tbody>
 </table>
+</div>
 </section>
 <section id="volatilite" class="edition">
 <h2>Volatilité historique annualisée</h2>

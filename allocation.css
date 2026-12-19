@@ -17,3 +17,17 @@ main a {text-decoration:underline}
 }
 .signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.signals h2{font-size:16px}.signals article{padding:16px}
 #plan .order{grid-column:1/-1;color:var(--purple);padding:9px 10px;background:#eee7f2;border-radius:4px}#plan b small{margin-top:5px;font-weight:400}
+#charts{display:grid;grid-template-columns:1.7fr 1fr;gap:24px}
+.keys{display:flex;flex-wrap:wrap;gap:14px;font-size:12px}
+.keys span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:#76638c}
+.keys span+span:before,.track:nth-of-type(2) i{background:#217966}
+.pair{display:grid;grid-template-columns:115px 1fr 62px;align-items:center;gap:3px 8px;padding:7px 0;font-size:12px}
+.pair strong{grid-row:span 2}
+.pair b{text-align:right}
+.track,.track i{display:block;background:#eae5da;height:9px;border-radius:4px}
+.track i{background:#76638c}
+.concentration{background:#eee9f2;padding:18px;border-radius:8px;align-self:start}
+.concentration>strong{font-size:32px;color:#216849}
+.concentration .pair strong{grid-column:1/-1}
+.concentration .pair{grid-template-columns:1fr 62px}
+@media(max-width:850px){#charts{grid-template-columns:1fr}.pair{grid-template-columns:1fr 62px}.pair strong{grid-column:1/-1}}
