@@ -12,3 +12,9 @@
   .header .primary-button,.header .secondary-button {margin-left:0!important;padding:7px!important;font-size:11px!important}
   .header a:first-child {margin-right:auto}
 }
+
+.nextwise-access{display:flex;justify-content:flex-end;margin:6px 0 14px}
+.nextwise-access a{display:flex;align-items:center;gap:12px;padding:5px 16px;background:var(--cream);border:1px solid var(--border);border-radius:8px;box-shadow:0 3px #d9cfbd;font-size:14px;font-weight:600}
+.nextwise-access a:hover{border-color:var(--purple);background:#fff}
+.nextwise-access+.home{min-height:calc(100svh - 221px)}
+@media(max-width:700px){.nextwise-access a{width:100%;justify-content:center}.nextwise-access+.home{min-height:0}}
