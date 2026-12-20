@@ -1,34 +1,3 @@
-const logos = {
-  "Air Liquide": "airliquide.com.png",
-  "AM PEA USA Value": "amundi.com.png",
-  "AMUNDI ETF W WATER": "amundi.com.png",
-  "ASM INTERNATIONAL": "asm.com.png",
-  "ASML HOLDING": "asml.com.png",
-  "BNP PARIBAS ACT.A": "group.bnpparibas.jpg",
-  "DASSAULT AVIATION": "dassault-aviation.com.png",
-  "Euronext": "euronext.com.png",
-  "FRAETFFOHWIVXPAR": "franklintempleton.com.png",
-  "GLANBIA PLC": "glanbia.com.png",
-  "iS Agri bus Acc": "ishares.com.png",
-  "IVZ NASDAQ BIOTECH": "invesco.com.png",
-  "L’Oréal": "loreal.com.png",
-  "L&G Cyber Security": "legalandgeneral.com.png",
-  "LEONARDO": "leonardo.com.png",
-  "LS -1X TESLA": "leverageshares.com.png",
-  "MONTEA": "montea.com.png",
-  "MSCI Wld Hlth US A": "ishares.com.png",
-  "Orange": "orange.com.png",
-  "PRYSMIAN": "prysmian.com.png",
-  "SCHNEIDER ELECTRIC": "se.com.png",
-  "SPDR MSCI W C STAP": "ssga.com.png",
-  "SPIE": "spie.com.png",
-  "TECHNIP ENERGIES": "ten.com.png",
-  "THALES": "thalesgroup.com.png",
-  "TotalEnergies": "totalenergies.com.png",
-  "UCB": "ucb.com.png",
-  "VEOLIA ENVIRON.": "veolia.com.png",
-  "WT 3 L USD S EUR": "wisdomtree.com.png"
-};
 const search = document.querySelector('input');
 const sort = document.querySelector('select');
 const format = new Intl.NumberFormat('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2});

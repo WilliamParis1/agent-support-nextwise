@@ -101,6 +101,7 @@ function compareSectors(catalogue){
   const labels={Ind:'Industrie',Conso:'Consommation',Tech:'Technologie',Ener:'Énergie'};
   const bar=(val,scale,label)=>`<div class="track"><i style="width:${100*val/scale}%"></i></div><b>${label}</b>`;
   const sectors=[...groups].sort((a,b)=>b[1][0]-a[1][0]);
+  drawPies(sectors,labels);
   const maxWeight=Math.max(...sectors.flatMap(r=>r[1]));
   const before=indexHHI('before'), after=indexHHI('after');
   el('charts').innerHTML=`<div><div class="keys"><span>Avant · 29 lignes</span><span>Après · ${rows.length} lignes</span></div>
@@ -115,3 +116,4 @@ fetch('data/main.json').then(r=>r.json()).then(compareSectors).catch(e=>{
   console.error(e);
   el('charts').textContent='Répartition indisponible. Les montants détaillés figurent ci-dessous.';
 });
+renderTargetPortfolio();

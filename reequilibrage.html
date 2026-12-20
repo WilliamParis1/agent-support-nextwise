@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="portfolio.css">
 <link rel="stylesheet" href="menu.css?v=7">
 <link rel="stylesheet" href="allocation.css?v=4">
+<link rel="stylesheet" href="compact.css?v=2">
+<link rel="stylesheet" href="projection.css">
 </head>
 <body>
 <header class="site-menu">
@@ -25,9 +27,23 @@
 <main class="workspace-layout">
 <h1>Portefeuille rééquilibré</h1>
 <p>Proposition du club · Relevé du 19 décembre 2026 · Aucun ordre exécuté</p>
-<p><a href="#ordres">Voir les quantités à acheter et à vendre ↓</a></p>
+<p><a href="#cible">Portefeuille cible ↓</a> · <a href="#comparaison">Secteurs ↓</a> · <a href="#ordres">Voir les quantités à acheter et à vendre ↓</a></p>
 <div id="totals" class="overview"></div>
-<section id="comparaison" class="edition"><h2>Avant et après rééquilibrage</h2><p>Répartition du capital total selon les catégories de la feuille Main, liquidités incluses. Les fonds conservent le secteur du catalogue.</p><div id="charts"></div></section>
+<section id="comparaison" class="edition"><h2>Avant et après rééquilibrage</h2><p>Répartition du capital total selon les catégories de la feuille Main, liquidités incluses. Les fonds conservent le secteur du catalogue.</p><div id="pies"></div><div id="charts"></div></section>
+<section class="edition" id="cible">
+<div class="toolbar">
+<h2 id="target-count" aria-live="polite">37 positions cibles</h2>
+<input type="search" id="target-search" placeholder="Rechercher un titre" aria-label="Rechercher un titre">
+<select id="target-sort" aria-label="Trier les positions proposées">
+<option value="after">Valeur décroissante</option><option value="name">Ordre alphabétique</option><option value="new">Nouvelles lignes en premier</option><option value="change">Plus grands mouvements</option>
+</select>
+</div>
+<p id="target-cash"></p>
+<p class="swipe">Faites défiler vers la droite pour voir les mouvements →</p>
+<div class="holdings" tabindex="0" role="region" aria-label="Portefeuille après rééquilibrage">
+<table><thead><tr><th>Titre</th><th>Valeur</th><th>Poids</th><th>Qté</th><th>Cours</th><th>Variation de quantité</th><th>Décision</th></tr></thead><tbody id="target-body"></tbody></table>
+</div>
+</section>
 <h2>Objectif proposé · moins de 15 % par catégorie</h2>
 <p>Finance et Industrie passent ensemble de 51,61 % du capital détenu à 28,80 %, contre 50,66 % dans la première proposition. La limite de 15 % est un choix de construction du portefeuille. NextWise ne fixe pas ce seuil sectoriel.</p>
 <p><b>Industrie.</b> Alléger six actions, notamment Leonardo et Prysmian. Le 15 décembre, ces deux titres représentaient ensemble 16,82 % du risque selon APT.</p>
@@ -58,5 +74,7 @@
 </section>
 </main>
 <script src="positions.js"></script>
-<script src="allocation.js?v=5"></script>
+<script src="logos.js"></script>
+<script src="projection.js"></script>
+<script src="allocation.js?v=6"></script>
 </body></html>
