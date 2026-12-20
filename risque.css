@@ -24,3 +24,10 @@ a[href="#volatilite"] {font-size:13px;padding:10px;margin-bottom:6px}
 .bars div{grid-column:1/-1;background:#e9dfd0;border-radius:6px;margin-bottom:12px}
 .bars i{display:block;height:12px;background:var(--purple);border-radius:6px}
 .lessons p{margin-bottom:0}
+#bilan {margin-top:22px}
+#bilan article {border-top:4px solid var(--accent);padding:18px}
+#bilan article:first-child {--accent:#216849}
+#bilan article:last-child {--accent:#993e32}
+#bilan h2 {color:var(--accent);font-size:21px}
+#bilan p {color:var(--ink);font-size:14px}
+#bilan p+p {border-top:1px solid var(--border);padding-top:12px}
