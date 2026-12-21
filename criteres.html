@@ -15,6 +15,9 @@ main a{text-decoration:underline}
 .score-comparison{border-top:1px solid var(--border);padding:10px 0}
 .qualitative-guidance{margin-top:16px}
 .score-grid-stacked{grid-template-columns:minmax(0,1fr)}
+.score-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 18px;align-items:start}
+.score-comparison .score-tip{background:#f2eee5;border-radius:6px;padding:8px 10px;margin:0}
+.score-tip strong{display:block;margin-bottom:3px}
 .score-comparison:first-child{border-top:0}
 .score-comparison h3,.score-comparison p{margin:0 0 6px}
 .score-comparison p,.club-score{font-size:.85rem}
@@ -25,7 +28,7 @@ main a{text-decoration:underline}
 .club-score span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <script defer src="positions.js?v=2"></script>
-<script defer src="analyse.js?v=13"></script>
+<script defer src="analyse.js?v=14"></script>
 <link rel="stylesheet" href="analyse.css?v=3">
 <link rel="stylesheet" href="menu.css?v=8">
 </head>
@@ -93,7 +96,5 @@ main a{text-decoration:underline}
 </div>
 </section>
 <section class="overview" id="summary"></section>
-<h2 id="heading"></h2>
-<section class="grid" id="rules"></section>
 <p><a href="https://www.nextwise.fr/le-reglement">Règlement NextWise (art. 6.1–6.2)</a> · <a href="https://www.nextwise.fr/criteres-de-selection-profil-club">Fiche club</a></p>
 </main></body></html>

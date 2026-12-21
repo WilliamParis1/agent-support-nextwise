@@ -19,36 +19,13 @@ function init() {
   const total = values.reduce((a,b)=>a+b,5271715);
   const pct = v => num(100*v/total)+' %';
   const base = diagnostic(values,total);
-  const largeNames = names.filter((_,i)=>values[i]*20>total);
-  const shared = [
-    ['Performance brute','Performance mensuelle non disponible','Comparer la valeur de début de période au relevé, hors flux. Le rendement depuis l’apport initial ne mesure pas le mois.'],
-    ['Performance ajustée du risque','Volatilité APT au 18 décembre · 8,6 %','Comparer la performance à la volatilité ex ante estimée sur 180 semaines. Vérifier si une ligne plus volatile améliore ce rapport.'],
-    ['Concentration HHI',num(base.hhi)+' / 10 000 · estimation','Somme des poids au carré sur les titres investis. Une baisse traduit une moindre concentration par ligne. Le calcul officiel tient compte des sous-jacents des ETF.'],
-    ['Secteurs représentés','11 secteurs libellés dans le détail APT du 18 décembre','Recenser les secteurs ICB des titres. Avant de renforcer une ligne, comparer son secteur aux expositions déjà présentes dans les ETF.'],
-    ['Ratio de diversification','APT au 18 décembre · 2,19 contre 2,47 pour la référence','Diviser la somme des volatilités pondérées par celle du portefeuille. Comparer les corrélations avant de choisir un titre complémentaire.'],
-    ['Règle UCITS 5/10/40',base.ok?'Seuils respectés sur le relevé':'Dépassement à corriger',
-      'Maximum de 10 % par valeur. Les lignes au-dessus de 5 % doivent peser ensemble au plus 40 %. Lignes concernées — '+(largeNames.join(', ')||'aucune')+'.']
-  ];
-  const club = [
-    ['Diversification par ligne',base.lines+' lignes','Le règlement cite 16 titres comme repère pour les clubs. Vérifier les doublons entre fonds avant d’ajouter une ligne.'],
-    ['Sources et outils','Comparer une publication d’entreprise aux données de NextWise avant le vote.'],
-    ['Quiz','Vérifier les quiz ouverts et revoir les réponses incorrectes en équipe.'],
-    ['Travail d’équipe','Dans le chat privé, faire tourner la présentation des analyses et solliciter les objections des autres membres.'],
-    ['Communication et marketing','Partager dans le chat public une décision argumentée, puis répondre aux questions reçues.'],
-    ['Utilisation du Dashboard','Examiner ensemble les indicateurs du Dashboard NextWise avant la clôture mensuelle.']
-  ];
   function show(next, initial = false) {
     renderScores(el("scores"), next);
     if (!initial) history.replaceState(null, '', next ? '#next' : '#euronext');
     el('next-tab').setAttribute('aria-pressed',String(next));
     el('etg').setAttribute('aria-pressed',String(!next));
-    const rules = next ? shared.concat(club) : shared;
-    el('heading').textContent = rules.length+' repères · '+el(next?'next-tab':'etg').textContent;
     el('summary').innerHTML = [['Critères',next?'8 catégories de points':'6 quantitatifs'],['Plus grande ligne',pct(base.max)],['Cumul au-dessus de 5 %',pct(base.large)],['5/10/40',base.ok?'Respectée':'À corriger']].map(([k,v])=>`<div>${k}<strong>${v}</strong></div>`).join('');
-    el('rules').innerHTML = rules.map(([title,status,action],i)=>{
-      return `<article class="edition"><h2>${i+1}. ${title}</h2>${action?'<b>'+status+'</b>':''}<p>${action||status}</p>
-        </article>`;
-    }).join('');
+
   }
   el('etg').onclick = ()=>show(false);
   el('next-tab').onclick = ()=>show(true);
@@ -61,6 +38,17 @@ else init();
 function renderScores(panel, next) {
   const labels = ['Performance brute','Performance ajustée du risque','Concentration (HHI)',
     'Nombre de secteurs','Ratio de diversification','Règles UCITS','Quiz','Qualitatif hors quiz'];
+  // Critères du règlement NextWise et de la fiche club.
+  const tips = [
+    'Le rendement de la période est comparé à la meilleure performance admissible. Un rendement négatif rapporte zéro point.',
+    'NextWise divise la performance par la volatilité estimée sur un historique de 180 semaines.',
+    'Le HHI mesure la concentration sur tout le portefeuille. Les titres sous-jacents des ETF sont estimés et pris en compte.',
+    'NextWise compte les secteurs représentés selon la classification ICB.',
+    'Le ratio compare la somme des volatilités pondérées à la volatilité du portefeuille. Un ratio plus élevé indique un meilleur effet de diversification. Les titres sous-jacents des ETF sont pris en compte.',
+    'Aucune valeur au-dessus de 10 %. Les positions qui dépassent individuellement 5 % ne doivent pas dépasser 40 % au total.',
+    'La participation aux quiz de la plateforme est évaluée.',
+    'NextWise regarde l’utilisation des sources, des outils et du Dashboard, la participation des membres au chat privé et les réactions aux publications du chat public.'
+  ];
   const clubs = [
     [380,0,200,150,100,100,175,277], // Synapse Capital
     [413,0,200,200,100,100,200,1661], // IAESCP
@@ -80,7 +68,7 @@ function renderScores(panel, next) {
   const total = a => a.reduce((x,y)=>x+y,0);
   const rows = labels.map((label,i)=>{
     const best = Math.max(...clubs.map(c=>c[i]));
-    return {label,best,scores:clubs.map(club=>club[i]),gap:best-ours[i]};
+    return {label,best,tip:tips[i],scores:clubs.map(club=>club[i]),gap:best-ours[i]};
   });
   const gap = total(rows.map(r=>r.gap));
   const qualitative = rows[7];
@@ -94,6 +82,7 @@ function renderScores(panel, next) {
       <section class="edition">
         ${[...rows].sort((a,b)=>b.gap-a.gap).map(row=>`
           <div class="score-comparison">
+            <div class="score-bars">
             <h3>${row.label}</h3>
             <p>Max. observé <b>${fmt(row.best)} pts</b> · ${row.gap?'Écart Synapse '+fmt(row.gap)+' pts':'Synapse à égalité en tête'}</p>
             ${row.scores.map((score,i)=>`
@@ -102,6 +91,8 @@ function renderScores(panel, next) {
                 <progress aria-label="${clubNames[i]} · ${row.label} · ${fmt(score)} points" value="${score}" max="${row.best || 1}"></progress>
                 <span>${fmt(score)}</span>
               </div>`).join('')}
+            </div>
+            <p class="score-tip"><strong>Notation NextWise</strong> ${row.tip}</p>
           </div>`).join('')}
         <p>Source · Captures des classements.</p>
       </section>
