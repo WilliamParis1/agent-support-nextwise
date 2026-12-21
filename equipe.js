@@ -1,5 +1,5 @@
 const priorities = [
-  ['Organiser les rôles tournants', 'Faire tourner chaque semaine les rôles entre membres : recherche des sources, rédaction du post, examen des risques et synthèse des réponses. Noter qui prend chaque rôle.'],
+  ['Publier une analyse et la relayer sur NextWise', 'Chaque membre publie un commentaire accompagné d’une pièce jointe sur une information récente qui a influencé les cours de Bourse en Europe. Ensuite, chaque membre repartage une information dans « Mes Infos », depuis « Actus », « En Savoir Plus » ou « Apprendre », puis ajoute son opinion sur son impact possible sur les marchés financiers, dans un ton d’étudiant.'],
   ['Vérifier et sourcer les faits', 'Avant de publier, vérifier les informations dans une source fiable, ajouter le lien et la date, puis distinguer explicitement le fait de l’interprétation.'],
   ['Publier une analyse argumentée', 'Publier dans le chat public une analyse compréhensible avec une question précise ou une conclusion argumentée. Publier à nouveau quand un nouvel élément utile le justifie, sans quota artificiel.'],
   ['Répondre aux échanges publics', 'Après chaque publication du club, suivre les réactions et répondre aux questions avec une source ou un raisonnement complémentaire.'],
