@@ -65,3 +65,5 @@ input,select {width:100%}
 .portfolio-key{background:#3a648c}.cac-key{background:#d18a37}
 .chart-note{color:var(--muted)}
 .overview>div:first-child>b{display:block;color:#e1eaf5;font-size:12px;font-weight:500;margin-top:3px}
+.overview b .gain{color:#b9f1cb}
+.overview b .loss{color:#ffb5ad}
