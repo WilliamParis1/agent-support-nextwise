@@ -37,3 +37,21 @@ td:nth-child(6):before {content:"Poids total"}
 td:nth-child(7):before {content:"Performance"}
 input,select {width:100%}
 }
+.updated {margin:5px 0 15px;color:var(--muted);font-size:12px}
+.overview {background:#12345a;color:#fff;padding:16px 22px;border-radius:8px;box-shadow:0 3px #aab8c5;margin:10px 0}
+.overview strong {font-size:clamp(22px,3vw,30px);margin:4px 0 0;color:#fff}
+.overview>div>span,.overview .allocation span {color:#e1eaf5}
+.overview b {color:#c4f1d5}
+.overview p {color:#e1eaf5;margin:4px 0 0;font-size:12px}
+.allocation {gap:14px}
+.allocation strong {font-size:16px}
+.ring {width:76px}
+.portfolio-metrics {display:flex;justify-content:flex-end;gap:22px;margin:0 4px 20px;flex-wrap:wrap}
+.portfolio-metrics div {display:flex;align-items:baseline;gap:7px;font-size:11px;color:var(--muted)}
+.portfolio-metrics strong {font-size:12px;color:var(--ink)}
+.portfolio-metrics .gain {color:#11673f}
+@media(max-width:850px) {
+ .overview {padding:14px}
+ .ring {width:64px}
+ .portfolio-metrics {justify-content:flex-start;gap:8px 16px}
+}
