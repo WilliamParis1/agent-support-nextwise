@@ -1,30 +1,49 @@
+const icons = {
+  research: '<svg viewBox="0 0 48 48"><rect x="9" y="5" width="26" height="36" rx="4" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="M15 15h14M15 22h14M15 29h8" stroke="#315dce" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="34" r="8" fill="#fff" stroke="#e9a323" stroke-width="3"/><path d="m40 40 5 5" stroke="#e9a323" stroke-width="3" stroke-linecap="round"/></svg>',
+  share: '<svg viewBox="0 0 48 48"><path d="M12 24a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM36 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM36 46a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="m17 16 13-6M17 21l13 15" stroke="#e9a323" stroke-width="3" stroke-linecap="round"/></svg>',
+  conversation: '<svg viewBox="0 0 48 48"><path d="M6 9a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H19l-9 7v-7a5 5 0 0 1-4-5Z" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="M14 15h16M14 21h11" stroke="#315dce" stroke-width="2.5" stroke-linecap="round"/><path d="M26 34h8l7 6v-8a5 5 0 0 0 2-4v-3" fill="#fff4da" stroke="#e9a323" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+  dashboard: '<svg viewBox="0 0 48 48"><rect x="5" y="6" width="38" height="36" rx="5" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="M10 33h6V22h-6ZM21 33h6V14h-6ZM32 33h6V19h-6Z" fill="#e9a323"/><path d="M10 37h28" stroke="#315dce" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  portfolio: '<svg viewBox="0 0 48 48"><circle cx="23" cy="24" r="17" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="M23 7v17h17A17 17 0 0 0 23 7Z" fill="#e9a323" stroke="#315dce" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 24 11 36" stroke="#315dce" stroke-width="2.5"/></svg>',
+  message: '<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="28" rx="7" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="m9 13 15 12 15-12" fill="none" stroke="#e9a323" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 34 10-10M40 34 30 24" stroke="#315dce" stroke-width="2.5" stroke-linecap="round"/></svg>'
+};
+
 const priorities = [
-  ['Publier l’analyse dans le chat public', 'Chaque membre choisit une information récente ayant influencé les cours de Bourse en Europe, vérifie la source et sa date, rédige une analyse dans un ton d’étudiant, ajoute une pièce jointe pertinente, puis publie le commentaire dans le chat public du club.'],
-  ['Repartager une information avec son opinion', 'Ouvrir « Mes Infos », choisir une information dans « Actus », « En Savoir Plus » ou « Apprendre », puis utiliser l’action de republication. Ajouter une opinion personnelle qui explique, avec un raisonnement ou un exemple, comment l’information pourrait influencer les marchés financiers.'],
-  ['Commenter chaque publication du club', 'Ouvrir chaque publication dans les chats public et privé, lire son contenu, puis ajouter un commentaire spécifique : poser une question, apporter une source, relever un risque ou expliquer son accord. Répondre aux commentaires déjà présents quand une réponse peut faire avancer la discussion.'],
-  ['Explorer tous les outils du Dashboard', 'Ouvrir chaque outil accessible depuis le Dashboard NextWise. Pour chacun, parcourir les fonctions disponibles, consulter l’aide ou les exemples affichés, puis noter dans le chat privé à quoi il sert et comment il peut aider le club.'],
-  ['Poser une question sur les titres du portefeuille', 'Dans le chat privé du club, publier une question qui demande aux autres membres quels nouveaux titres ils proposent d’intégrer ou quels titres actuels ils envisagent d’éliminer. Pour chaque proposition, demander le motif, le secteur concerné, les risques et les éléments qui permettraient de vérifier l’idée.'],
-  ['Écrire aux membres dans la messagerie privée', 'Dans la messagerie privée NextWise, envoyer à chaque autre membre un message personnel pour lui demander son avis sur la prochaine contribution ou question du club. Inclure le lien ou le sujet concerné, préciser la réponse attendue et reprendre les réponses dans la discussion collective.'],
-  ['Épingler tous les posts du chat public', 'Ouvrir chaque publication du chat public du groupe et utiliser l’action « Épingler » lorsqu’elle est disponible. Parcourir ensuite le fil pour vérifier qu’aucun post du groupe n’a été oublié.'],
+  ['Publier une analyse sourcée', 'Choisir une information récente qui a influencé les cours en Europe, vérifier sa source et sa date, rédiger une analyse dans un ton d’étudiant, joindre un visuel ou un document utile, puis la publier dans le chat public du club.'],
+  ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une information de « Actus », « En Savoir Plus » ou « Apprendre », puis la republier avec une opinion personnelle expliquant comment elle pourrait influencer les marchés.'],
+  ['Faire vivre les discussions du club', 'Lire chaque publication dans les chats public et privé, puis commenter avec une question, une source, un risque ou un argument précis. Répondre aux commentaires qui peuvent faire avancer l’échange.'],
+  ['Explorer les outils du Dashboard', 'Ouvrir chaque outil disponible dans le Dashboard NextWise, parcourir ses fonctions et son aide, puis partager dans le chat privé ce qu’il peut apporter au club.'],
+  ['Questionner les choix du portefeuille', 'Dans le chat privé, demander aux membres quels titres ils proposent d’ajouter ou de retirer. Pour chaque idée, demander le motif, le secteur, les risques et les éléments qui permettraient de la vérifier.'],
+  ['Échanger avec les membres en privé', 'Envoyer un message NextWise à chaque autre membre pour solliciter son avis sur une contribution ou une question du club. Donner le lien ou le sujet, préciser le retour attendu et partager les réponses utiles dans la discussion collective.']
 ];
+
 const followerTasks = [
-  ['Vérifier le post et sa source', 'Lire le post et ouvrir sa source pour vérifier le contexte et la date.'],
-  ['Liker si le contenu est utile', 'Liker le post si son contenu vous paraît utile ou pertinent.'],
-  ['Ajouter un commentaire pertinent', 'Poser une question précise, apporter un exemple, une source fiable ou une nuance directement liée au post.'],
-  ['Répondre avec des éléments concrets', 'Répondre aux échanges sur votre commentaire avec des éléments concrets et respectueux.'],
-  ['Partager avec son réseau', 'Partager une publication si elle peut intéresser votre réseau, dans les limites prévues sur NextWise.'],
-  ['Signaler une erreur ou un lien cassé', 'Indiquer au club l’erreur factuelle ou la source inaccessible, en précisant le passage concerné.']
+  ['Publier une analyse sourcée', 'Choisir une information récente qui a influencé les cours en Europe, vérifier sa source et sa date, rédiger une analyse dans un ton d’étudiant, joindre un visuel ou un document utile, puis la publier en commentaire sous une publication du club dans le chat public, si votre accès le permet.'],
+  ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une information de « Actus », « En Savoir Plus » ou « Apprendre », puis la republier avec une opinion personnelle expliquant comment elle pourrait influencer les marchés.'],
+  ['Commenter et relayer les publications du club', 'Lire chaque publication du club dans le chat public et ajouter un commentaire précis. Liker les publications utiles, les épingler et les repartager lorsque ces actions sont proposées par NextWise et autorisées pour votre compte.'],
+  ['Explorer les outils du Dashboard', 'Ouvrir chaque outil auquel votre compte donne accès dans le Dashboard NextWise. Parcourir ses fonctions et son aide, puis transmettre à un membre du club une observation utile ou une question.'],
+  ['Interroger le club sur le portefeuille', 'Contacter un membre du club par messagerie NextWise pour demander quels titres il serait pertinent d’ajouter ou de retirer. Demander le raisonnement, le secteur concerné, les risques et une source permettant d’examiner la proposition.'],
+  ['Échanger en privé avec les membres', 'Envoyer aux membres du club un message personnel au sujet d’une publication ou d’une analyse : inclure le lien, poser une question précise et demander un avis argumenté. Partager ensuite les retours utiles avec le club, en respectant la confidentialité des échanges.']
 ];
+
 function populateList(root, items) {
-  items.forEach(([title, detail]) => {
-    const item=document.createElement('li');
-    const heading=document.createElement('strong');
-    const description=document.createElement('p');
-    heading.textContent=title;
-    description.textContent=detail;
-    item.append(heading, description);
+  if (!root) return;
+  items.forEach(([title, detail], index) => {
+    const item = document.createElement('li');
+    const illustration = document.createElement('span');
+    const content = document.createElement('div');
+    const heading = document.createElement('strong');
+    const description = document.createElement('p');
+    illustration.className = 'task-illustration';
+    illustration.setAttribute('aria-hidden', 'true');
+    illustration.innerHTML = icons[['research', 'share', 'conversation', 'dashboard', 'portfolio', 'message'][index]];
+    content.className = 'task-content';
+    heading.textContent = title;
+    description.textContent = detail;
+    content.append(heading, description);
+    item.append(illustration, content);
     root.append(item);
   });
 }
+
 populateList(document.getElementById('member-lists'), priorities);
 populateList(document.getElementById('follower-tasks'), followerTasks);
