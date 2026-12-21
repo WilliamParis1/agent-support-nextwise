@@ -9,7 +9,7 @@ const icons = {
 
 const priorities = [
   ['Publier une analyse sourcée', 'Choisir une information récente qui a influencé les cours en Europe, vérifier sa source et sa date, rédiger une analyse dans un ton d’étudiant, joindre un visuel ou un document utile, puis la publier dans le chat public du club.'],
-  ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une information de « Actus », « En Savoir Plus » ou « Apprendre », puis la republier avec une opinion personnelle expliquant comment elle pourrait influencer les marchés.'],
+  ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une publication dans « Actus », « En Savoir Plus » ou « Apprendre », cliquer sur « Repartager », puis choisir le mur du club. Au moment du repartage, ajouter une opinion générale qui va dans le même sens que la publication. Il n’est pas nécessaire d’ouvrir un autre site ni de faire des recherches approfondies : une réaction personnelle et cohérente suffit.'],
   ['Faire vivre les discussions du club', 'Lire chaque publication dans les chats public et privé, puis commenter avec une question, une source, un risque ou un argument précis. Répondre aux commentaires qui peuvent faire avancer l’échange.'],
   ['Explorer les outils du Dashboard', 'Commencer dans l’onglet « Mon Club » et ouvrir le Dashboard du club, pas celui du profil individuel. Dans ce Dashboard, ouvrir APTimum, cliquer sur « Perf VS Risk Map », puis quitter l’outil pour revenir au Dashboard du club. Ouvrir ensuite les deux derniers PDF proposés dans APTimum, puis quitter l’outil. Revenir au Dashboard du club, ouvrir StarQube puis quitter sa page. Enfin, ouvrir Waldata, cliquer sur « Divergence », puis revenir en arrière pour quitter cette page.', 'https://m-nextwise.symex.be/club-dashboard'],
   ['Questionner les choix du portefeuille', 'Dans le chat privé, demander aux membres quels titres ils proposent d’ajouter ou de retirer. Pour chaque idée, demander le motif, le secteur, les risques et les éléments qui permettraient de la vérifier.'],
@@ -17,7 +17,7 @@ const priorities = [
 ];
 
 const followerTasks = [
-  ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une information de « Actus », « En Savoir Plus » ou « Apprendre », puis la republier avec une opinion personnelle expliquant comment elle pourrait influencer les marchés.'],
+  ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une publication dans « Actus », « En Savoir Plus » ou « Apprendre », cliquer sur « Repartager », puis choisir le mur du club. Au moment du repartage, ajouter une opinion générale qui va dans le même sens que la publication. Il n’est pas nécessaire d’ouvrir un autre site ni de faire des recherches approfondies : une réaction personnelle et cohérente suffit.'],
   ['Commenter et relayer les publications du club', 'Pour chaque publication publique du club, cliquer sur « J’aime », l’épingler et ajouter un commentaire pertinent. Repartager toutes les publications dans la limite autorisée par NextWise et, à chaque repartage, ajouter votre opinion sur le sujet.'],
   ['Écrire aux membres du club', 'Envoyer un message privé NextWise à chaque membre du club en faisant référence à une publication publique précise. Ajouter une réaction personnelle ou un élément de contexte utile, puis poursuivre l’échange si le membre répond. Ne pas solliciter de décision sur les titres du portefeuille.']
 ];
