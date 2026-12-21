@@ -56,7 +56,7 @@ function renderPositionPie(){
   const sectorColors={Finance:['#4879aa','#6ca9e2'],Industrie:['#c67745','#ff9f60'],Autre:['#887d96','#af9fc5'],Technologie:['#7963b5','#a98aff'],Santé:['#b85383','#ed7baa'],Consommation:['#b58b2f','#f3c052'],Énergie:['#378c83','#58c5b7'],'Non classé':['#8a8a82','#b6b6ae']};
   const absoluteProfit = data.reduce((sum, row) => sum + Math.abs(row[6]), 0);
   const sliceValue = row => mode === 'performance' ? Math.abs(row[6]) : row[5];
-  const signedMoney = value => signed(value) + ' €';
+  const performanceLabel = row => signed(row[6]) + ' € · ' + signed(row[7]) + ' %';
   let mode='title',groups=[],members=[],chartButtons=[],keyButtons=[],pinned=null,hovered=null,focused=null;
   const readout=document.createElement('div');readout.className='pie-readout';readout.hidden=true;readout.setAttribute('aria-hidden','true');
   const readName=document.createElement('b'), readWeight=document.createElement('strong'), readLabel=document.createElement('small'),readDetail=document.createElement('small');
@@ -64,8 +64,8 @@ function renderPositionPie(){
   const activeSelection=()=>hovered||focused||pinned;
   const equal=(a,b)=>a===b||Boolean(a&&b&&a.group===b.group&&a.member===b.member);
   const weight=v=>format.format(v/portfolioTotal*100)+' %';
-  const groupLabel=g=>mode==='performance'?g.name+' · '+signedMoney(g.rows[0][6]):g.name+' · '+weight(g.value)+' du portefeuille total';
-  const memberLabel=m=>mode==='performance'?m.row[0]+' · '+signedMoney(m.row[6]):m.row[0]+' · '+weight(m.row[5])+' du portefeuille total';
+  const groupLabel=g=>mode==='performance'?g.name+' · '+performanceLabel(g.rows[0]):g.name+' · '+weight(g.value)+' du portefeuille total';
+  const memberLabel=m=>mode==='performance'?m.row[0]+' · '+performanceLabel(m.row):m.row[0]+' · '+weight(m.row[5])+' du portefeuille total';
   const makeLogo=m=>{
     const img=document.createElement('img');img.src='assets/logos/'+logos[m.row[0]];img.alt='';return img;
   };
@@ -97,7 +97,7 @@ function renderPositionPie(){
     caption.textContent=mode==='performance'?(g?groupLabel(g):absoluteProfit?'Total des gains et pertes en valeur absolue · '+money(absoluteProfit):'Aucun gain ni perte') : !g?'Total des titres investis : '+money(total):groupLabel(g)+' · '+money(g.value)+(m&&mode!=='title'?' · '+memberLabel(m):'');
     readout.hidden=!g;
     if(g){
-      readName.textContent=g.name;readWeight.textContent=mode==='performance'?signedMoney(g.rows[0][6]):weight(g.value);
+      readName.textContent=g.name;readWeight.textContent=mode==='performance'?performanceLabel(g.rows[0]):weight(g.value);
       readLabel.textContent=mode==='performance'?'depuis l’achat':'du portefeuille total';
       readDetail.textContent=mode!=='sector'?'':g.rows.length+(g.rows.length===1?' titre':' titres')+' · '+format.format(g.share)+' % des titres investis'+(m?'\n'+m.row[0]+' · '+weight(m.row[5])+' du portefeuille':'');
     }
@@ -118,7 +118,7 @@ function renderPositionPie(){
   const build=nextMode=>{
     mode=nextMode;pinned=hovered=focused=null;chartButtons=[];keyButtons=[];members=[];
     modeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
-    keys.replaceChildren();root.replaceChildren(readout);keys.hidden=mode==='title';
+    keys.replaceChildren();root.replaceChildren(readout);keys.hidden=mode!=='sector';
     explanation.textContent=mode==='sector'?'Secteurs du catalogue NextWise (feuille Main) : les ETF sont classés en tant qu’instruments, sans transparisation. Les surfaces et la légende sont calculées hors liquidités ; au survol ou au clic, le poids affiché inclut les liquidités.':mode==='performance'?'Chaque part est proportionnelle au montant gagné ou perdu depuis l’achat. Vert pour les gains, rouge pour les pertes.':'Survolez ou cliquez sur une part ou son logo pour afficher son poids dans le portefeuille total (liquidités comprises). Les surfaces représentent les titres investis.';
     groups=makeGroups();let start=0;
     const chartTotal=mode==='performance'?absoluteProfit:total;
@@ -143,10 +143,10 @@ function renderPositionPie(){
         root.append(badge);chartButtons.push(badge);
       }
       start=g.to;
-      if(mode!=='title'){
+      if(mode==='sector'){
         const button=document.createElement('button'),swatch=document.createElement('i'),label=document.createElement('span'),count=document.createElement('small'),selection={group:gi,member:-1};
         button.type='button';button.className='pie-group-key';button.setAttribute('aria-label',groupLabel(g));
-        swatch.style.background=g.color;label.textContent=mode==='performance'?groupLabel(g):g.name+' '+format.format(g.share)+' %';count.textContent=mode==='performance'?'':'('+g.rows.length+')';
+        swatch.style.background=g.color;label.textContent=g.name+' '+format.format(g.share)+' %';count.textContent='('+g.rows.length+')';
         button.append(swatch,label,count);button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setHover(selection);});button.addEventListener('pointerleave',()=>setHover(null));
         button.addEventListener('focus',e=>{if(e.currentTarget.matches(':focus-visible'))setFocus(selection);});button.addEventListener('blur',()=>setFocus(null));button.addEventListener('click',()=>toggle(selection));
         keys.append(button);keyButtons.push(button);
