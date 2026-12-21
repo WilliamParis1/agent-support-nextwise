@@ -52,16 +52,49 @@ else init();
 function renderScores(panel, next, ranking) {
   const labels = ['Performance brute','Performance ajustée du risque','Concentration (HHI)',
     'Nombre de secteurs','Ratio de diversification','Règles UCITS','Quiz','Qualitatif hors quiz'];
-  const scoringSource = 'https://www.nextwise.fr/le-reglement';
-  const tips = [
-    'La performance brute est appréciée relativement à la meilleure performance admissible de la période',
-    'rapport entre la performance du portefeuille et sa volatilité ex ante, estimée sur un historique de 180 semaines',
-    'Le HHI est calculé sur l’ensemble du portefeuille, et non sur les seules premières positions.',
-    'La diversification sectorielle repose sur le nombre de secteurs représentés, selon la classification ICB.',
-    'Le ratio de diversification compare la somme des volatilités individuelles pondérées des actifs à la volatilité globale du portefeuille',
-    'aucune valeur ne doit représenter plus de 10 % du portefeuille, et la somme des positions représentant individuellement plus de 5 % ne doit pas excéder 40 % du portefeuille.',
-    'Participation aux quiz proposés sur la plateforme.',
-    'Travail d’équipe au sein du club, apprécié notamment à travers les actions et réactions dans son chat privé et la répartition de la participation entre ses membres'
+  const regulation = 'https://www.nextwise.fr/le-reglement';
+  const clubCriteria = 'https://www.nextwise.fr/criteres-de-selection-profil-club';
+  const criteria = [
+    [
+      ['Période et comparaison', 'meilleure performance admissible de la période', 'Le rendement brut est comparé au meilleur rendement admissible du même mois. Le règlement écarte une conversion automatique de 1 % de rendement en 1 point.'],
+      ['Rendement négatif', 'Une performance négative rapporte zéro point', 'Le règlement prévoit zéro point sur ce critère si le rendement est négatif.'],
+      ['Filtre des performances', 'aberrantes ou excessivement spéculatives', 'NextWise peut exclure ou plafonner les performances de ce type avant d’attribuer les points.']
+    ],
+    [
+      ['Calcul', 'rapport entre la performance du portefeuille et sa volatilité ex ante', 'On rapporte la performance au risque estimé du portefeuille. Une même performance donne un meilleur rapport avec une volatilité estimée plus faible.'],
+      ['Historique', 'un historique de 180 semaines', 'Cette fenêtre sert à estimer la volatilité prospective utilisée par NextWise.'],
+      ['Libellé de la fiche club', 'Ratio de Sharpe', 'La fiche club emploie ce terme. Le règlement décrit le rapport performance sur volatilité.', clubCriteria]
+    ],
+    [
+      ['Périmètre', 'sur l’ensemble du portefeuille', 'Le HHI mesure la concentration en additionnant les carrés des poids. À exposition totale égale, répartir le poids entre plusieurs émetteurs réduit leur contribution au HHI.'],
+      ['ETF', 'd’une estimation de leurs titres sous-jacents', 'NextWise tient compte des titres détenus à travers les ETF. Un même émetteur peut cumuler une exposition directe et indirecte.'],
+      ['Diversification par ligne', 'Diversification du portefeuille – Ligne', 'La fiche club cite aussi la diversification par ligne. Le détail des scores fourni au club ne montre pas de ligne de points distincte pour ce repère.', clubCriteria]
+    ],
+    [
+      ['Mesure', 'le nombre de secteurs représentés, selon la classification ICB', 'La notation repose sur la couverture des secteurs ICB. Les grandes catégories de l’univers Excel ne suffisent pas à reconstituer ce décompte.'],
+      ['Barème', 'Diversification du portefeuille par secteurs', 'Le règlement public cite le critère sans préciser de poids sectoriel minimum ni de seuil de secteurs associé à chaque nombre de points.']
+    ],
+    [
+      ['Calcul', 'la somme des volatilités individuelles pondérées des actifs', 'Cette somme est divisée par la volatilité globale du portefeuille. Le ratio augmente lorsque la combinaison des actifs réduit davantage le risque global.'],
+      ['Lecture du résultat', 'plus ce ratio est élevé', 'Un ratio plus élevé correspond à un bénéfice de diversification plus important.'],
+      ['ETF', 'd’une estimation de leurs titres sous-jacents', 'Comme pour le HHI, NextWise estime les expositions détenues à travers les ETF.']
+    ],
+    [
+      ['Limite individuelle', 'aucune valeur ne doit représenter plus de 10 % du portefeuille', 'Chaque valeur doit rester à 10 % maximum.'],
+      ['Limite cumulée', 'les positions représentant individuellement plus de 5 %', 'Additionner uniquement les positions qui dépassent strictement 5 %. Leur cumul ne doit pas dépasser 40 % du portefeuille.'],
+      ['Repère pour les clubs', 'un minimum de 16 titres', 'Le règlement présente les 16 titres comme un repère associé à la règle 5/10/40. Le nombre de lignes seul ne permet pas de vérifier les limites de poids.']
+    ],
+    [
+      ['Participation', 'Participation aux quiz proposés sur la plateforme', 'La participation aux quiz NextWise est évaluée. Le règlement public ne détaille pas la conversion des réponses ou de la participation en points.']
+    ],
+    [
+      ['Sources et outils', 'Utilisation des sources d’information et des outils', 'La notation prend en compte l’usage des ressources mises à disposition sur NextWise.'],
+      ['Chat privé et travail d’équipe', 'les actions et réactions dans son chat privé', 'NextWise examine les contributions et les réactions, ainsi que la répartition de la participation entre les membres.'],
+      ['Chat public et communication', 'les actions et réactions suscitées par les publications dans son chat public', 'L’implication des membres du club dans les publications et les échanges entre dans l’évaluation.'],
+      ['Intérêt des contributions', 'les consultations, commentaires, partages et épinglages', 'Ces signaux sont pris en compte. Le règlement ne fixe pas de nombre minimal de publications.'],
+      ['Participation collective', 'au regard de la taille de l’équipe', 'L’activité est appréciée en fonction de la taille du club pour valoriser la participation collective.'],
+      ['Dashboard', 'Utilisation du Dashboard', 'L’utilisation du tableau de bord fait partie des critères qualitatifs de la fiche club.', clubCriteria]
+    ]
   ];
   const {rank, clubs, commentary} = ranking;
   if (!next) labels.length = 6;
@@ -71,7 +104,7 @@ function renderScores(panel, next, ranking) {
   const total = a => a.reduce((x,y)=>x+y,0);
   const rows = labels.map((label,i)=>{
     const best = Math.max(...clubs.map(c=>c[i]));
-    return {label,best,tip:tips[i],scores:clubs.map(club=>club[i]),gap:best-ours[i]};
+    return {label,best,criteria:criteria[i],scores:clubs.map(club=>club[i]),gap:best-ours[i]};
   });
   const gap = total(rows.map(r=>r.gap));
   const qualitative = rows[7];
@@ -95,9 +128,17 @@ function renderScores(panel, next, ranking) {
                 <span>${fmt(score)}</span>
               </div>`).join('')}
             </div>
-            <p class="score-tip"><strong>Notation NextWise</strong> <span>« ${row.tip} »</span><br><a href="${scoringSource}">Règlement NextWise (art. 6.1–6.2)</a></p>
+            <div class="score-tip">
+              <strong>Notation NextWise</strong>
+              <ul>
+                ${row.criteria.map(([title, quote, detail, source = regulation]) => `
+                  <li><b>${title}</b><br>« ${quote} »<br>${detail}
+                  <a href="${source}">${source === regulation ? 'Règlement NextWise' : 'Fiche club NextWise'}</a></li>`).join('')}
+              </ul>
+            </div>
           </div>`).join('')}
-        <p>Source · Captures des classements.</p>
+        <p>Scores issus des captures de classement. Le maximum affiché est le meilleur score observé dans la comparaison. Les sources publiques ci-dessus ne détaillent pas tous les plafonds ni la conversion de chaque indicateur en points.</p>
+        ${next ? '' : `<p>Le règlement NextWise retient six critères quantitatifs pour le classement des portefeuilles de l’Euronext Trading Game. La finale européenne est évaluée séparément. <a href="${regulation}">NextWise, art. 6.2</a></p>`}
       </section>
       ${next || !commentary ? '' : `<section class="edition">
         <h2>Pourquoi le podium est devant</h2>
