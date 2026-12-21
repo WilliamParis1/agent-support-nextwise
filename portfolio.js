@@ -54,7 +54,9 @@ function renderPositionPie(){
   const sectorMap={"AIRLIQUIDE":"Ind","AMPEAUSAVALUE":"Finance","AMUNDIETFWWATER":"Finance","BNPPARIBASACTA":"Finance","CAPGEMINI":"Tech","DANONE":"Conso","DASSAULTAVIATION":"Ind","DASSAULTSYSTEMES":"Tech","ESSILORLUXOTTICA":"Santé","EURONEXT":"Finance","FRAETFFOHWIVXPAR":"Autre","GLANBIAPLC":"Conso","ISAGRIBUSACC":"Finance","IVZNASDAQBIOTECH":"Finance","LOREAL":"Conso","LGCYBERSECURITY":"Finance","LEONARDO":"Ind","LS1XTESLA":"Autre","MONTEA":"Finance","MSCIWLDHLTHUSA":"Finance","ORANGE":"Tech","PRYSMIAN":"Ind","SANOFI":"Santé","SCHNEIDERELECTRIC":"Ind","SPDRMSCIWCSTAP":"Autre","SPIE":"Ind","TECHNIPENERGIES":"Ener","THALES":"Ind","TOTALENERGIES":"Ener","UCB":"Santé","VEOLIAENVIRON":"Ener","WT3LUSDSEUR":"Finance"};
   const sectorLabels={Ind:'Industrie',Conso:'Consommation',Tech:'Technologie',Ener:'Énergie',Finance:'Finance',Santé:'Santé',Autre:'Autre'};
   const sectorColors={Finance:['#4879aa','#6ca9e2'],Industrie:['#c67745','#ff9f60'],Autre:['#887d96','#af9fc5'],Technologie:['#7963b5','#a98aff'],Santé:['#b85383','#ed7baa'],Consommation:['#b58b2f','#f3c052'],Énergie:['#378c83','#58c5b7'],'Non classé':['#8a8a82','#b6b6ae']};
-  const performanceColors={'Performance positive':['#218b53','#26b969'],'Performance négative':['#c14848','#ef6262'],'Performance nulle':['#92958c','#babdb5']};
+  const absoluteProfit = data.reduce((sum, row) => sum + Math.abs(row[6]), 0);
+  const sliceValue = row => mode === 'performance' ? Math.abs(row[6]) : row[5];
+  const signedMoney = value => signed(value) + ' €';
   let mode='title',groups=[],members=[],chartButtons=[],keyButtons=[],pinned=null,hovered=null,focused=null;
   const readout=document.createElement('div');readout.className='pie-readout';readout.hidden=true;readout.setAttribute('aria-hidden','true');
   const readName=document.createElement('b'), readWeight=document.createElement('strong'), readLabel=document.createElement('small'),readDetail=document.createElement('small');
@@ -62,8 +64,8 @@ function renderPositionPie(){
   const activeSelection=()=>hovered||focused||pinned;
   const equal=(a,b)=>a===b||Boolean(a&&b&&a.group===b.group&&a.member===b.member);
   const weight=v=>format.format(v/portfolioTotal*100)+' %';
-  const groupLabel=g=>g.name+' · '+weight(g.value)+' du portefeuille total';
-  const memberLabel=m=>m.row[0]+' · '+weight(m.row[5])+' du portefeuille total';
+  const groupLabel=g=>mode==='performance'?g.name+' · '+signedMoney(g.rows[0][6]):g.name+' · '+weight(g.value)+' du portefeuille total';
+  const memberLabel=m=>mode==='performance'?m.row[0]+' · '+signedMoney(m.row[6]):m.row[0]+' · '+weight(m.row[5])+' du portefeuille total';
   const makeLogo=m=>{
     const img=document.createElement('img');img.src='assets/logos/'+logos[m.row[0]];img.alt='';return img;
   };
@@ -72,26 +74,32 @@ function renderPositionPie(){
       const hue=(i*137.508)%360;
       return {name:row[0],rows:[row],value:row[5],color:'hsl('+hue.toFixed(1)+' 61% '+(i%3===0?43:i%3===1?52:63)+'%)',glow:'hsl('+hue.toFixed(1)+' 90% 56%)'};
     });
+    if(mode==='performance')return data.filter(row=>row[6]!==0)
+      .sort((a,b)=>b[6]-a[6]).map((row,i)=>{
+        const hue=row[6]>0?135+i%4*11:i%4*7;
+        return {name:row[0],rows:[row],value:Math.abs(row[6]),
+          color:'hsl('+hue+' 64% '+(34+i%3*12)+'%)',glow:'hsl('+hue+' 85% 50%)'};
+      });
     const byName=new Map();
     for(const row of data){
-      const name=mode==='sector'?(sectorLabels[sectorMap[norm(row[0])]]||sectorMap[norm(row[0])]||'Non classé'):row[7]>0?'Performance positive':row[7]<0?'Performance négative':'Performance nulle';
+      const name=(sectorLabels[sectorMap[norm(row[0])]]||sectorMap[norm(row[0])]||'Non classé');
       if(!byName.has(name))byName.set(name,{name,rows:[],value:0});
       const g=byName.get(name);g.rows.push(row);g.value+=row[5];
     }
     const result=[...byName.values()];
-    if(mode==='sector')result.sort((a,b)=>b.value-a.value);
-    else{const order=Object.keys(performanceColors);result.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));}
-    return result.map(g=>{const [color,glow]=(mode==='sector'?sectorColors:performanceColors)[g.name]||['#8a8a82','#b6b6ae'];return {...g,color,glow};});
+    result.sort((a,b)=>b.value-a.value);
+    return result.map(g=>{const [color,glow]=sectorColors[g.name]||['#8a8a82','#b6b6ae'];return {...g,color,glow};});
   };
   const draw=()=>{
     const active=activeSelection(),index=active?.group??-1,g=groups[index],m=active?.member>=0?members[active.member]:null;
-    root.style.background='conic-gradient('+groups.map((s,i)=>(index<0?s.color:index===i?s.glow:'#d8dee8')+' '+s.from.toFixed(6)+'% '+s.to.toFixed(6)+'%').join(',')+')';
+    root.style.background=groups.length?'conic-gradient('+groups.map((s,i)=>(index<0?s.color:index===i?s.glow:'#d8dee8')+' '+s.from.toFixed(6)+'% '+s.to.toFixed(6)+'%').join(',')+')':'#e6e9ed';
     root.classList.toggle('has-active',index>=0);
-    caption.textContent=!g?'Total des titres investis : '+money(total):groupLabel(g)+' · '+money(g.value)+(m&&mode!=='title'?' · '+memberLabel(m):'');
+    caption.textContent=mode==='performance'?(g?groupLabel(g):absoluteProfit?'Total des gains et pertes en valeur absolue · '+money(absoluteProfit):'Aucun gain ni perte') : !g?'Total des titres investis : '+money(total):groupLabel(g)+' · '+money(g.value)+(m&&mode!=='title'?' · '+memberLabel(m):'');
     readout.hidden=!g;
     if(g){
-      readName.textContent=g.name;readWeight.textContent=weight(g.value);
-      readDetail.textContent=mode==='title'?'':g.rows.length+(g.rows.length===1?' titre':' titres')+' · '+format.format(g.share)+' % des titres investis'+(m?'\n'+m.row[0]+' · '+weight(m.row[5])+' du portefeuille':'');
+      readName.textContent=g.name;readWeight.textContent=mode==='performance'?signedMoney(g.rows[0][6]):weight(g.value);
+      readLabel.textContent=mode==='performance'?'depuis l’achat':'du portefeuille total';
+      readDetail.textContent=mode!=='sector'?'':g.rows.length+(g.rows.length===1?' titre':' titres')+' · '+format.format(g.share)+' % des titres investis'+(m?'\n'+m.row[0]+' · '+weight(m.row[5])+' du portefeuille':'');
     }
     chartButtons.forEach((button,i)=>{
       const member=members[i],same=member.group===index;
@@ -111,8 +119,9 @@ function renderPositionPie(){
     mode=nextMode;pinned=hovered=focused=null;chartButtons=[];keyButtons=[];members=[];
     modeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
     keys.replaceChildren();root.replaceChildren(readout);keys.hidden=mode==='title';
-    explanation.textContent=mode==='sector'?'Secteurs du catalogue NextWise (feuille Main) : les ETF sont classés en tant qu’instruments, sans transparisation. Les surfaces et la légende sont calculées hors liquidités ; au survol ou au clic, le poids affiché inclut les liquidités.':mode==='performance'?'Répartition selon la performance depuis l’achat : vert = gain, rouge = perte. Surfaces et légende pondérées par la valeur actuelle des titres, hors liquidités ; au survol ou au clic, le poids affiché inclut les liquidités.':'Survolez ou cliquez sur une part ou son logo pour afficher son poids dans le portefeuille total (liquidités comprises). Les surfaces représentent les titres investis.';
+    explanation.textContent=mode==='sector'?'Secteurs du catalogue NextWise (feuille Main) : les ETF sont classés en tant qu’instruments, sans transparisation. Les surfaces et la légende sont calculées hors liquidités ; au survol ou au clic, le poids affiché inclut les liquidités.':mode==='performance'?'Chaque part est proportionnelle au montant gagné ou perdu depuis l’achat. Vert pour les gains, rouge pour les pertes.':'Survolez ou cliquez sur une part ou son logo pour afficher son poids dans le portefeuille total (liquidités comprises). Les surfaces représentent les titres investis.';
     groups=makeGroups();let start=0;
+    const chartTotal=mode==='performance'?absoluteProfit:total;
     const placed=[];
     const positionFor=m=>{
       const angle=(m.from+m.to)*Math.PI/100;
@@ -123,9 +132,9 @@ function renderPositionPie(){
       placed.push(chosen);return chosen;
     };
     for(const [gi,g] of groups.entries()){
-      g.from=start;g.share=g.value/total*100;g.to=gi===groups.length-1?100:start+g.share;
+      g.from=start;g.share=g.value/chartTotal*100;g.to=gi===groups.length-1?100:start+g.share;
       for(const row of g.rows){
-        const share=row[5]/total*100,member={row,share,group:gi,from:start,to:start+share},i=members.length;
+        const share=sliceValue(row)/chartTotal*100,member={row,share,group:gi,from:start,to:start+share},i=members.length;
         start+=share;members.push(member);
         const pos=positionFor(member),badge=document.createElement('button'),selection={group:gi,member:i};
         badge.type='button';badge.className='pie-logo';badge.dataset.member=String(i);badge.setAttribute('aria-label',memberLabel(member)+(mode==='title'?'':' · '+g.name));
@@ -137,7 +146,7 @@ function renderPositionPie(){
       if(mode!=='title'){
         const button=document.createElement('button'),swatch=document.createElement('i'),label=document.createElement('span'),count=document.createElement('small'),selection={group:gi,member:-1};
         button.type='button';button.className='pie-group-key';button.setAttribute('aria-label',groupLabel(g));
-        swatch.style.background=g.color;label.textContent=g.name+' '+format.format(g.share)+' %';count.textContent='('+g.rows.length+')';
+        swatch.style.background=g.color;label.textContent=mode==='performance'?groupLabel(g):g.name+' '+format.format(g.share)+' %';count.textContent=mode==='performance'?'':'('+g.rows.length+')';
         button.append(swatch,label,count);button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setHover(selection);});button.addEventListener('pointerleave',()=>setHover(null));
         button.addEventListener('focus',e=>{if(e.currentTarget.matches(':focus-visible'))setFocus(selection);});button.addEventListener('blur',()=>setFocus(null));button.addEventListener('click',()=>toggle(selection));
         keys.append(button);keyButtons.push(button);
