@@ -90,7 +90,7 @@ function renderScores(panel, next) {
       <div>Université d’Orléans<strong>${fmt(total(clubs[3]))} pts</strong></div>
       <div>Écart<strong>${fmt(gap)} pts</strong></div>
     </div>
-    <div class="grid">
+    <div class="grid${next?' score-grid-stacked':''}">
       <section class="edition">
         ${[...rows].sort((a,b)=>b.gap-a.gap).map(row=>`
           <div class="score-comparison">
