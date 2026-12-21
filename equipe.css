@@ -8,6 +8,8 @@
 .task-illustration{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;border-radius:14px;background:#f2f6ff}
 .task-illustration svg{width:42px;height:42px;display:block}
 .task-content{min-width:0}
+.task-action{display:inline-block;margin-top:9px;padding:7px 11px;border-radius:7px;background:#12345a;color:#fff;text-decoration:none;font-size:.92em;font-weight:600}
+.task-action:hover,.task-action:focus-visible{background:#1b4a7b;text-decoration:underline}
 #member-lists li,#follower-tasks li{display:flex;align-items:flex-start;gap:14px}
 #follower-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));column-gap:24px}
 @media(max-width:600px){.priority-list{padding-left:25px}.priority-list li{padding:12px 2px 12px 2px}.task-illustration{width:42px;height:42px;flex-basis:42px;border-radius:12px}.task-illustration svg{width:36px;height:36px}#follower-tasks{grid-template-columns:1fr;column-gap:0}}
