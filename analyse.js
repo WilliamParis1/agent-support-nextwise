@@ -105,17 +105,7 @@ function renderScores(panel, next) {
           </div>`).join('')}
         <p>Source · Captures des classements.</p>
       </section>
-      <section class="edition">
-        ${next ? `<h2>Priorité du club · Le qualitatif</h2>
-        <p>Le qualitatif hors quiz explique <b>${Math.round(100*qualitative.gap/gap)} % de l’écart</b> avec Orléans. Même en égalant ses six scores financiers, il resterait ${fmt(qualitative.gap+rows.find(r=>r.label==='Quiz').gap)} points à combler.</p>
-        <h2>Actions pour la prochaine période</h2>
-        <ol>
-          <li>Faire tourner les rôles dans le chat privé. Un membre présente une analyse sourcée, un autre examine les risques et un troisième résume la décision.</li>
-          <li>Publier une décision argumentée sur le chat public et répondre aux questions. Examiner ensemble les sources et le Dashboard NextWise.</li>
-          <li>Vérifier que chaque membre a repéré les quiz ouverts. Le club est à 0,25 point du meilleur résultat observé.</li>
-          <li>Avant un arbitrage, vérifier les secteurs ICB et les doublons entre ETF. Le club égale déjà les meilleurs scores UCITS et de ratio de diversification.</li>
-        </ol>
-        <p>Le classement regroupe les activités qualitatives. Il ne donne pas le poids individuel des chats, des sources ou du Dashboard.</p>` : `
+      ${next ? '' : `<section class="edition">
         <h2>Pourquoi le podium est devant</h2>
         <p>MAXIS (14,51 pts) et Nanterre (13,46 pts) ont les mêmes notes que Synapse sur les quatre critères de diversification et de conformité. Les écarts de 5,21 et 4,16 points viennent entièrement des deux performances.</p>
         <p><b>Face à Orléans, 6,61 des 8,11 points d’écart</b> viennent des performances. Égaler ses notes HHI et secteurs porterait Synapse à 10,80 points, toutes choses égales par ailleurs.</p>
@@ -125,8 +115,19 @@ function renderScores(panel, next) {
           <li><b>Risque.</b> Examiner d’abord Leonardo et Prysmian (16,82 % de la volatilité à eux deux). Le 15 décembre, les contributions de LS -1X Tesla et WT 3 L USD S EUR étaient négatives (−0,25 % et −0,29 %). Les retirer pourrait donc accroître la volatilité. <a href="apt.html">Voir le détail APT</a>.</li>
           <li><b>Concentration.</b> Dassault Aviation, Leonardo et Thales représentent 11,06 % du capital. Examiner aussi les positions communes aux ETF santé et biotech. Vérifier les secteurs ICB manquants avant tout renforcement.</li>
         </ol>
-        <p>Le relevé du 19 décembre ne donne ni les poids moyens du mois ni la volatilité officielle. La note de 0,00 ne suffit pas à identifier une erreur ou une ligne responsable.</p>`}
-
-      </section>
-    </div>`;
+        <p>Le relevé du 19 décembre ne donne ni les poids moyens du mois ni la volatilité officielle. La note de 0,00 ne suffit pas à identifier une erreur ou une ligne responsable.</p>
+      </section>`}
+    </div>
+    ${next ? `<section class="edition qualitative-guidance">
+      <h2>Priorité du club · Le qualitatif</h2>
+        <p>Le qualitatif hors quiz explique <b>${Math.round(100*qualitative.gap/gap)} % de l’écart</b> avec Orléans. Même en égalant ses six scores financiers, il resterait ${fmt(qualitative.gap+rows.find(r=>r.label==='Quiz').gap)} points à combler.</p>
+        <h2>Actions pour la prochaine période</h2>
+        <ol>
+          <li>Faire tourner les rôles dans le chat privé. Un membre présente une analyse sourcée, un autre examine les risques et un troisième résume la décision.</li>
+          <li>Publier une décision argumentée sur le chat public et répondre aux questions. Examiner ensemble les sources et le Dashboard NextWise.</li>
+          <li>Vérifier que chaque membre a repéré les quiz ouverts. Le club est à 0,25 point du meilleur résultat observé.</li>
+          <li>Avant un arbitrage, vérifier les secteurs ICB et les doublons entre ETF. Le club égale déjà les meilleurs scores UCITS et de ratio de diversification.</li>
+        </ol>
+        <p>Le classement regroupe les activités qualitatives. Il ne donne pas le poids individuel des chats, des sources ou du Dashboard.</p>
+    </section>` : ''}`;
 }
