@@ -74,12 +74,13 @@ function renderScores(panel, next) {
     clubs[2] = [742,54,200,150,100,100]; // Nanterre
     clubs[3] = clubs[3].slice(0,6);
   }
+  const clubNames = ['Synapse', ...(next ? ['IAESCP', 'Novera SGP'] : ['MAXIS', 'Nanterre']), 'Orléans'];
   const ours = clubs[0];
   const fmt = n => (n/100).toFixed(2).replace('.',',');
   const total = a => a.reduce((x,y)=>x+y,0);
   const rows = labels.map((label,i)=>{
     const best = Math.max(...clubs.map(c=>c[i]));
-    return {label,best,score:ours[i],gap:best-ours[i]};
+    return {label,best,scores:clubs.map(club=>club[i]),gap:best-ours[i]};
   });
   const gap = total(rows.map(r=>r.gap));
   const qualitative = rows[7];
@@ -92,14 +93,19 @@ function renderScores(panel, next) {
     <div class="grid">
       <section class="edition">
         <h2>Points par catégorie</h2>
-        <p>Synapse Capital / « meilleur score observé » · Écart à droite</p>
-        ${rows.sort((a,b)=>b.gap-a.gap).map(r=>`
-          <div class="scoreline">
-            <b>${r.label}</b>
-            <div>${fmt(r.score)} / « ${fmt(r.best)} » <span>${r.gap?fmt(r.gap)+' pts d’écart':'À égalité'}</span></div>
-            <progress aria-label="${r.label}" value="${r.score}" max="${r.best}"></progress>
+        <p>Chaque barre est graduée jusqu’au maximum observé dans la catégorie. Les plafonds officiels du barème restent à confirmer.</p>
+        ${[...rows].sort((a,b)=>b.gap-a.gap).map(row=>`
+          <div class="score-comparison">
+            <h3>${row.label}</h3>
+            <p>Max. observé <b>${fmt(row.best)} pts</b> · ${row.gap?'Écart Synapse '+fmt(row.gap)+' pts':'Synapse à égalité en tête'}</p>
+            ${row.scores.map((score,i)=>`
+              <div class="club-score${i===0?' club-score-ours':''}">
+                <span>${clubNames[i]}</span>
+                <progress aria-label="${clubNames[i]} · ${row.label} · ${fmt(score)} points" value="${score}" max="${row.best || 1}"></progress>
+                <span>${fmt(score)}</span>
+              </div>`).join('')}
           </div>`).join('')}
-        <p>Comparaison des captures de Synapse Capital, ${next?"IAESCP, Novera SGP":"MAXIS Asset Management, Nanterre Investment Circle"} et l’Université d’Orléans. Les valeurs entre guillemets sont les meilleures notes de ces quatre clubs. Les plafonds officiels restent inconnus, notamment pour les 2,41 points de performance ajustée.</p>
+        <p>Source · Captures des classements.</p>
       </section>
       <section class="edition">
         ${next ? `<h2>Priorité du club · Le qualitatif</h2>
