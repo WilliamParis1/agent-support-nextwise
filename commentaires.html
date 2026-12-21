@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commentaires · Synapse Capital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css?v=8">
+<link rel="stylesheet" href="commentaires.css">
+<script defer src="commentaires.js"></script>
+</head>
+<body>
+<header class="site-menu">
+  <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
+  <nav aria-label="Navigation principale">
+    <a href="./"><span aria-hidden="true">🏠</span> Home</a>
+    <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
+    <a href="changements.html"><span class="changes-icon" aria-hidden="true">↕</span>Changements</a>
+    <a href="apt.html"><svg aria-hidden="true"><use href="assets/apt.svg#apt"/></svg>Rapport APT</a>
+    <a href="reequilibrage.html"><svg aria-hidden="true"><use href="assets/balance.svg#balance"/></svg>Rééquilibrage</a>
+    <a href="criteres.html"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Classement</a>
+    <a href="univers.html"><svg aria-hidden="true"><use href="assets/menu.svg#univers"/></svg>Univers</a>
+    <a href="seeking-alpha.html" lang="en"><svg aria-hidden="true"><use href="assets/research.svg#research"/></svg>Seeking Alpha</a>
+    <a href="commentaires.html" aria-current="page"><span aria-hidden="true">💬</span> Commentaires</a>
+  </nav>
+</header>
+<main class="workspace-layout">
+<h1>Idées de commentaires</h1>
+<p>50 façons de répondre à une publication. Remplacez les passages entre crochets par un détail précis du post.</p>
+<div class="comment-filters">
+  <label>Rechercher <input id="comment-search" type="search" placeholder="Ex. source, risque, exemple"></label>
+  <label>Intention <select id="comment-category"><option value="">Toutes</option><option>Clarifier</option><option>Sources et méthode</option><option>Nuancer et débattre</option><option>Approfondir et agir</option><option>Contribuer à la discussion</option></select></label>
+</div>
+<p id="comment-count" role="status"></p>
+<p id="comment-copy-status" role="status"></p>
+<section class="comment-group" data-group="Clarifier"><h2>Clarifier</h2><div class="comment-grid">
+<article class="edition comment-card"><h3>Reformuler</h3><p>Si je comprends bien, le point central est [idée]. C’est bien ce que tu voulais dire ?</p><button type="button" aria-label="Copier : Reformuler">Copier</button></article>
+<article class="edition comment-card"><h3>Définir un terme</h3><p>Qu’entends-tu exactement par [terme] dans ce contexte ?</p><button type="button" aria-label="Copier : Définir un terme">Copier</button></article>
+<article class="edition comment-card"><h3>Demander un exemple</h3><p>Tu aurais un exemple concret pour illustrer [point] ?</p><button type="button" aria-label="Copier : Demander un exemple">Copier</button></article>
+<article class="edition comment-card"><h3>Délimiter le sujet</h3><p>Ton observation concerne quels cas de figure en particulier ?</p><button type="button" aria-label="Copier : Délimiter le sujet">Copier</button></article>
+<article class="edition comment-card"><h3>Identifier la priorité</h3><p>Parmi les éléments que tu cites, lequel te paraît déterminant ?</p><button type="button" aria-label="Copier : Identifier la priorité">Copier</button></article>
+<article class="edition comment-card"><h3>Préciser le public</h3><p>Pour quel public ce constat est-il le plus pertinent ?</p><button type="button" aria-label="Copier : Préciser le public">Copier</button></article>
+<article class="edition comment-card"><h3>Revenir au contexte</h3><p>Quel événement t’a amené à t’intéresser à ce sujet ?</p><button type="button" aria-label="Copier : Revenir au contexte">Copier</button></article>
+<article class="edition comment-card"><h3>Distinguer constat et avis</h3><p>Quelle partie relève du constat et laquelle correspond à ton interprétation ?</p><button type="button" aria-label="Copier : Distinguer constat et avis">Copier</button></article>
+<article class="edition comment-card"><h3>Préciser l’horizon</h3><p>Sur quelle période cette conclusion te paraît-elle valable ?</p><button type="button" aria-label="Copier : Préciser l’horizon">Copier</button></article>
+<article class="edition comment-card"><h3>Comprendre un choix</h3><p>Qu’est-ce qui t’a fait retenir cette approche ?</p><button type="button" aria-label="Copier : Comprendre un choix">Copier</button></article>
+</div></section>
+<section class="comment-group" data-group="Sources et méthode"><h2>Sources et méthode</h2><div class="comment-grid">
+<article class="edition comment-card"><h3>Demander la source</h3><p>Tu peux partager la source de [chiffre] ? J’aimerais voir comment il a été établi.</p><button type="button" aria-label="Copier : Demander la source">Copier</button></article>
+<article class="edition comment-card"><h3>Dater un chiffre</h3><p>À quelle date cette donnée a-t-elle été relevée ?</p><button type="button" aria-label="Copier : Dater un chiffre">Copier</button></article>
+<article class="edition comment-card"><h3>Vérifier l’unité</h3><p>Dans quelle unité mesure-t-on [indicateur] ici ?</p><button type="button" aria-label="Copier : Vérifier l’unité">Copier</button></article>
+<article class="edition comment-card"><h3>Demander le mode de calcul</h3><p>Comment obtiens-tu ce résultat à partir des données présentées ?</p><button type="button" aria-label="Copier : Demander le mode de calcul">Copier</button></article>
+<article class="edition comment-card"><h3>Préciser la référence</h3><p>Quel point de comparaison as-tu utilisé pour mesurer cet écart ?</p><button type="button" aria-label="Copier : Préciser la référence">Copier</button></article>
+<article class="edition comment-card"><h3>Vérifier le périmètre</h3><p>Qu’est-ce qui est inclus dans cet indicateur ?</p><button type="button" aria-label="Copier : Vérifier le périmètre">Copier</button></article>
+<article class="edition comment-card"><h3>Examiner la représentativité</h3><p>Est-ce que ton échantillon couvre aussi [cas pertinent] ?</p><button type="button" aria-label="Copier : Examiner la représentativité">Copier</button></article>
+<article class="edition comment-card"><h3>Demander une confirmation indépendante</h3><p>As-tu trouvé une autre source qui arrive à un constat similaire ?</p><button type="button" aria-label="Copier : Demander une confirmation indépendante">Copier</button></article>
+<article class="edition comment-card"><h3>Chercher une mise à jour</h3><p>Sais-tu si une donnée plus récente est disponible ?</p><button type="button" aria-label="Copier : Chercher une mise à jour">Copier</button></article>
+<article class="edition comment-card"><h3>Lire un graphique</h3><p>À quoi correspond cette rupture sur le graphique ?</p><button type="button" aria-label="Copier : Lire un graphique">Copier</button></article>
+</div></section>
+<section class="comment-group" data-group="Nuancer et débattre"><h2>Nuancer et débattre</h2><div class="comment-grid">
+<article class="edition comment-card"><h3>Proposer une autre explication</h3><p>Une autre explication possible serait [hypothèse]. Comment pourrait-on départager les deux ?</p><button type="button" aria-label="Copier : Proposer une autre explication">Copier</button></article>
+<article class="edition comment-card"><h3>Soulever une objection</h3><p>Je te rejoins sur [point]. J’ai davantage de réserves sur [point], parce que [raison].</p><button type="button" aria-label="Copier : Soulever une objection">Copier</button></article>
+<article class="edition comment-card"><h3>Proposer un contre-exemple</h3><p>Comment ton analyse s’appliquerait-elle au cas de [exemple] ?</p><button type="button" aria-label="Copier : Proposer un contre-exemple">Copier</button></article>
+<article class="edition comment-card"><h3>Vérifier une hypothèse</h3><p>Quelle hypothèse, si elle changeait, aurait le plus d’effet sur ta conclusion ?</p><button type="button" aria-label="Copier : Vérifier une hypothèse">Copier</button></article>
+<article class="edition comment-card"><h3>Tester la causalité</h3><p>Qu’est-ce qui permettrait de vérifier que [facteur] explique bien [effet] ?</p><button type="button" aria-label="Copier : Tester la causalité">Copier</button></article>
+<article class="edition comment-card"><h3>Séparer deux effets</h3><p>On pourrait distinguer l’effet de [facteur A] et celui de [facteur B]. Lequel domine ici ?</p><button type="button" aria-label="Copier : Séparer deux effets">Copier</button></article>
+<article class="edition comment-card"><h3>Examiner un biais</h3><p>Le choix de [période ou exemple] pourrait-il orienter le résultat ?</p><button type="button" aria-label="Copier : Examiner un biais">Copier</button></article>
+<article class="edition comment-card"><h3>Chercher le point de bascule</h3><p>À partir de quel seuil changerais-tu d’avis ?</p><button type="button" aria-label="Copier : Chercher le point de bascule">Copier</button></article>
+<article class="edition comment-card"><h3>Évaluer la généralisation</h3><p>Est-ce que le constat resterait valable dans un contexte où [condition] ?</p><button type="button" aria-label="Copier : Évaluer la généralisation">Copier</button></article>
+<article class="edition comment-card"><h3>Parler du degré de confiance</h3><p>Sur quel élément es-tu le plus sûr, et où vois-tu le plus d’incertitude ?</p><button type="button" aria-label="Copier : Parler du degré de confiance">Copier</button></article>
+</div></section>
+<section class="comment-group" data-group="Approfondir et agir"><h2>Approfondir et agir</h2><div class="comment-grid">
+<article class="edition comment-card"><h3>Suggérer un suivi</h3><p>Quel indicateur regarderais-tu ensuite pour suivre cette idée ?</p><button type="button" aria-label="Copier : Suggérer un suivi">Copier</button></article>
+<article class="edition comment-card"><h3>Proposer une expérience</h3><p>On pourrait tester cette idée à petite échelle avec [méthode]. Que mesurerais-tu en premier ?</p><button type="button" aria-label="Copier : Proposer une expérience">Copier</button></article>
+<article class="edition comment-card"><h3>Comparer deux options</h3><p>Quels sont les avantages respectifs de [option A] et [option B] ?</p><button type="button" aria-label="Copier : Comparer deux options">Copier</button></article>
+<article class="edition comment-card"><h3>Évaluer un compromis</h3><p>Qu’est-ce qu’on gagne avec cette approche, et quel compromis faut-il accepter ?</p><button type="button" aria-label="Copier : Évaluer un compromis">Copier</button></article>
+<article class="edition comment-card"><h3>Identifier un risque</h3><p>Quel risque te semble le plus facile à sous-estimer ici ?</p><button type="button" aria-label="Copier : Identifier un risque">Copier</button></article>
+<article class="edition comment-card"><h3>Prévoir un scénario adverse</h3><p>Que se passerait-il si [événement] se produisait dans le sens opposé ?</p><button type="button" aria-label="Copier : Prévoir un scénario adverse">Copier</button></article>
+<article class="edition comment-card"><h3>Demander le prochain jalon</h3><p>Quel événement permettrait de faire un premier bilan ?</p><button type="button" aria-label="Copier : Demander le prochain jalon">Copier</button></article>
+<article class="edition comment-card"><h3>Proposer une suite</h3><p>Ça vaudrait le coup de revenir sur [point] dans un prochain post. Qu’en penses-tu ?</p><button type="button" aria-label="Copier : Proposer une suite">Copier</button></article>
+<article class="edition comment-card"><h3>Transposer à un autre domaine</h3><p>Penses-tu qu’on puisse appliquer le même raisonnement à [autre sujet] ?</p><button type="button" aria-label="Copier : Transposer à un autre domaine">Copier</button></article>
+<article class="edition comment-card"><h3>Demander un retour d’expérience</h3><p>Qu’est-ce que tu referais différemment après cette expérience ?</p><button type="button" aria-label="Copier : Demander un retour d’expérience">Copier</button></article>
+</div></section>
+<section class="comment-group" data-group="Contribuer à la discussion"><h2>Contribuer à la discussion</h2><div class="comment-grid">
+<article class="edition comment-card"><h3>Remercier avec précision</h3><p>Merci pour l’explication de [point]. La distinction avec [autre idée] m’a aidé à comprendre.</p><button type="button" aria-label="Copier : Remercier avec précision">Copier</button></article>
+<article class="edition comment-card"><h3>Apprécier un exemple</h3><p>L’exemple sur [sujet] rend l’idée plus concrète. Merci de l’avoir détaillé.</p><button type="button" aria-label="Copier : Apprécier un exemple">Copier</button></article>
+<article class="edition comment-card"><h3>Partager une expérience</h3><p>J’ai rencontré un cas comparable avec [contexte]. Voici ce que j’ai observé : [observation].</p><button type="button" aria-label="Copier : Partager une expérience">Copier</button></article>
+<article class="edition comment-card"><h3>Ajouter une ressource</h3><p>Cette ressource complète ton point sur [sujet] : [lien]. Le passage sur [détail] est particulièrement pertinent.</p><button type="button" aria-label="Copier : Ajouter une ressource">Copier</button></article>
+<article class="edition comment-card"><h3>Résumer un enseignement</h3><p>Ce que je retiens, c’est [enseignement]. Je pense que ça peut aider dans [situation].</p><button type="button" aria-label="Copier : Résumer un enseignement">Copier</button></article>
+<article class="edition comment-card"><h3>Reconnaître un changement d’avis</h3><p>Ton argument sur [point] me fait revoir ma première impression.</p><button type="button" aria-label="Copier : Reconnaître un changement d’avis">Copier</button></article>
+<article class="edition comment-card"><h3>Relier deux discussions</h3><p>Ce que tu décris rejoint la discussion sur [sujet], notamment sur [point commun].</p><button type="button" aria-label="Copier : Relier deux discussions">Copier</button></article>
+<article class="edition comment-card"><h3>Inviter un autre point de vue</h3><p>Quelqu’un a-t-il rencontré un cas différent sur [point] ?</p><button type="button" aria-label="Copier : Inviter un autre point de vue">Copier</button></article>
+<article class="edition comment-card"><h3>Encourager une mise à jour</h3><p>Je serais intéressé par un retour quand tu auras du recul sur [résultat].</p><button type="button" aria-label="Copier : Encourager une mise à jour">Copier</button></article>
+<article class="edition comment-card"><h3>Proposer une contribution</h3><p>Je peux creuser [question] et partager les références que je trouve si ça t’intéresse.</p><button type="button" aria-label="Copier : Proposer une contribution">Copier</button></article>
+</div></section>
+</main>
+</body>
+</html>
