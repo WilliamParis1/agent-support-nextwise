@@ -1,29 +1,29 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changements · Synapse Capital</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="menu.css?v=8"><link rel="stylesheet" href="compact.css?v=2"><style>
 .changes-table{overflow:auto;max-width:100%}
-.changes-table table{min-width:920px;width:100%;border-collapse:collapse}
+.changes-table table{min-width:800px;width:100%;border-collapse:collapse}
 .changes-table thead{display:table-header-group}
 .changes-table tr{display:table-row;border:0}
-.changes-table th,.changes-table td{display:table-cell;padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;line-height:1.4}
+.changes-table th,.changes-table td{display:table-cell;padding:6px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;line-height:1.3}
 .changes-table thead th{font-size:11px;color:#51495c;background:#f2eee5;white-space:nowrap}
-.changes-table tbody th{font-size:13px;font-weight:700;color:var(--ink);min-width:185px}
-.changes-table td{font-size:13px}
+.changes-table tbody th{font-size:12px;font-weight:700;color:var(--ink);min-width:150px}
+.changes-table td{font-size:12px}
 .changes-table td::before{display:none}
 .changes-table .delta{text-align:right;white-space:nowrap;font-weight:700;color:#151515!important}
 .changes-table .quantity,.changes-table .execution,.changes-table .when{white-space:nowrap}
 .changes-table .execution{text-align:right}
-.changes-table small{display:block;color:#68616b;font-size:11px;font-weight:400;margin-top:3px}
+.changes-table small{display:block;color:#68616b;font-size:11px;font-weight:400;margin-top:1px}
 .changes-table .action{white-space:nowrap;font-weight:700}
 .changes-table .buy{color:#216849}.changes-table .sell{color:#a03939}.changes-table .dividend{color:#525285}
-.changes-table .comment{width:30%;min-width:220px;font-size:12px;color:#51495c}
+.changes-table .comment{width:35%;min-width:230px;font-size:12px;color:#51495c}
 .changes-table .date-start:not(:first-child)>:is(td,th){border-top:2px solid #bfb2a0}
-.change-instrument{display:flex;align-items:center;gap:8px;line-height:1.25}
-.brandmark{position:relative;width:26px;height:26px;flex:0 0 26px;background:#fff;border:1px solid #e6e1d8;border-radius:5px;display:grid;place-items:center;overflow:hidden;font-size:10px;color:#655374}
+.change-instrument{display:flex;align-items:center;gap:6px;line-height:1.25}
+.brandmark{position:relative;width:22px;height:22px;flex:0 0 22px;background:#fff;border:1px solid #e6e1d8;border-radius:5px;display:grid;place-items:center;overflow:hidden;font-size:10px;color:#655374}
 .brandmark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white}
 .brandmark img[hidden]{display:none}
 .changes-note{font-size:12px;line-height:1.5;margin:12px 0 0}
 .changes-note summary{cursor:pointer;font-weight:600}
-@media(max-width:700px){.changes-table th,.changes-table td{padding:9px 7px}.changes-table .comment{font-size:12px}}
+.changes-section{padding:clamp(10px,2vw,20px)}
 </style></head><body><header class="site-menu">
   <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
   <nav aria-label="Navigation principale">
@@ -40,7 +40,7 @@
 <main class="workspace-layout">
 <h1>Changements du portefeuille</h1>
 <p>Du 27 octobre au 21 décembre 2026 · 49 mouvements : 30 opérations du journal NextWise et 19 entrées / sorties observées dans les anciens rapports APT.</p>
-<section class="edition">
+<section class="edition changes-section">
 <div class="changes-table" tabindex="0" role="region" aria-label="Historique des mouvements du portefeuille"><table>
 <thead><tr><th>Date / heure</th><th>Titre</th><th>Action</th><th>Qté avant → après</th><th class="delta">Δ</th><th class="execution">Montant / cours</th><th>Commentaire</th></tr></thead>
 <tbody>
