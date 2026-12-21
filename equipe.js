@@ -12,7 +12,7 @@ const priorities = [
   ['Traiter les posts publics et privés en premier', 'Commencer par le chat public : liker chaque post, puis épingler tous les posts dans le même dossier NextWise. Pour chaque post, cliquer sur l’icône « Épingler », sélectionner « Ajouter au Dashboard de votre club », cliquer sur « -choisir- », puis sur « Dossier pour épingler » et valider avec « OK ». Vérifier qu’une marque bleue apparaît sur le post. Elle confirme que le post a bien été épinglé. Repartager ensuite chaque post public, puis commenter tous les posts. Passer enfin au chat privé pour liker et commenter chaque post, sans les épingler ni les repartager. Terminer ces actions avant de passer au point suivant, puis avant d’ouvrir les outils du Dashboard, notamment APTimum, StarQube et Waldata.'],
   ['Publier une analyse sourcée', 'Choisir une information récente qui a influencé les cours en Europe, vérifier sa source et sa date, rédiger une analyse dans un ton d’étudiant, joindre un visuel ou un document utile, puis la publier dans le chat public du club.'],
   ['Repartager une actualité avec une opinion courte', 'Après les interactions sur les posts, ouvrir « Mes Infos » et choisir une actualité dans « Actus », « En Savoir Plus » ou « Apprendre ». Cliquer sur « Repartager », choisir le mur du club, puis ajouter une opinion personnelle, générale et concise, dans le même sens que la publication. Il n’est pas nécessaire d’ouvrir un autre site ni de faire des recherches approfondies.'],
-  ['Répondre aux échanges du club', 'Après les commentaires publiés sur les posts, revenir dans les chats public et privé pour lire les réponses reçues. Répondre aux questions et apporter une précision, un argument ou une source lorsque cela aide la discussion.'],
+  ['Analyser une valeur du portefeuille et gérer la position', 'Ouvrir le portefeuille du club et choisir une valeur détenue. Rédiger un avis argumenté sur cette valeur en précisant les perspectives et les principaux risques. Expliquer pourquoi vendre tout ou partie de la position ou la renforcer, puis gérer l’opération selon les instructions du club.', 'https://agent-support-nextwise.vercel.app/portfolio.html', 'Ouvrir le portefeuille du club'],
   ['Explorer les outils du Dashboard', 'Commencer dans l’onglet « Mon Club » et ouvrir le Dashboard du club, pas celui du profil individuel. Dans ce Dashboard, ouvrir APTimum, cliquer sur « Perf VS Risk Map », puis quitter l’outil pour revenir au Dashboard du club. Ouvrir ensuite les deux derniers PDF proposés dans APTimum, puis quitter l’outil. Revenir au Dashboard du club, ouvrir StarQube puis quitter sa page. Enfin, ouvrir Waldata, cliquer sur « Divergence », puis revenir en arrière pour quitter cette page.', 'https://m-nextwise.symex.be/club-dashboard'],
   ['Questionner les choix du portefeuille', 'Dans le chat privé, demander aux membres quels titres ils proposent d’ajouter ou de retirer. Pour chaque idée, demander le motif, le secteur, les risques et les éléments qui permettraient de la vérifier.'],
   ['Échanger avec les membres en privé', 'Envoyer un message NextWise à chaque autre membre pour solliciter son avis sur une contribution ou une question du club. Donner le lien ou le sujet, préciser le retour attendu et partager les réponses utiles dans la discussion collective.']
@@ -26,7 +26,7 @@ const followerTasks = [
 
 function populateList(root, items, iconKeys) {
   if (!root) return;
-  items.forEach(([title, detail, actionUrl], index) => {
+  items.forEach(([title, detail, actionUrl, actionLabel], index) => {
     const item = document.createElement('li');
     const illustration = document.createElement('span');
     const content = document.createElement('div');
@@ -45,7 +45,7 @@ function populateList(root, items, iconKeys) {
       action.href = actionUrl;
       action.target = '_blank';
       action.rel = 'noopener noreferrer';
-      action.textContent = 'Ouvrir le Dashboard du club';
+      action.textContent = actionLabel || 'Ouvrir le Dashboard du club';
       content.append(action);
     }
     item.append(illustration, content);
