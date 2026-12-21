@@ -92,8 +92,6 @@ function renderScores(panel, next) {
     </div>
     <div class="grid">
       <section class="edition">
-        <h2>Points par catégorie</h2>
-        <p>Chaque barre est graduée jusqu’au maximum observé dans la catégorie. Les plafonds officiels du barème restent à confirmer.</p>
         ${[...rows].sort((a,b)=>b.gap-a.gap).map(row=>`
           <div class="score-comparison">
             <h3>${row.label}</h3>
