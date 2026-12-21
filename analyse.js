@@ -19,8 +19,21 @@ function init() {
   const total = values.reduce((a,b)=>a+b,5271715);
   const pct = v => num(100*v/total)+' %';
   const base = diagnostic(values,total);
+  const monthPicker = el('ranking-month');
+  const months = rankingMonths();
+  for (const [id, month] of Object.entries(months)) {
+    monthPicker.add(new Option(month.label, id));
+  }
+  let selectedCompetition = location.hash !== '#euronext';
   function show(next, initial = false) {
-    renderScores(el("scores"), next);
+    selectedCompetition = next;
+    const month = months[monthPicker.value];
+    const ranking = month[next ? 'next' : 'euronext'];
+    if (ranking) {
+      renderScores(el('scores'), next, ranking);
+    } else {
+      el('scores').innerHTML = '<p class="edition">Classement de ' + month.label.toLowerCase() + ' en attente.</p>';
+    }
     if (!initial) history.replaceState(null, '', next ? '#next' : '#euronext');
     el('next-tab').setAttribute('aria-pressed',String(next));
     el('etg').setAttribute('aria-pressed',String(!next));
@@ -29,13 +42,14 @@ function init() {
   }
   el('etg').onclick = ()=>show(false);
   el('next-tab').onclick = ()=>show(true);
-  show(location.hash !== '#euronext', true);
+  monthPicker.onchange = () => show(selectedCompetition, true);
+  show(selectedCompetition, true);
 }
 if (typeof module !== 'undefined') module.exports = diagnostic;
 else init();
 
 // Centièmes de point, dans l’ordre des captures du classement Next Challenge.
-function renderScores(panel, next) {
+function renderScores(panel, next, ranking) {
   const labels = ['Performance brute','Performance ajustée du risque','Concentration (HHI)',
     'Nombre de secteurs','Ratio de diversification','Règles UCITS','Quiz','Qualitatif hors quiz'];
   const scoringSource = 'https://www.nextwise.fr/le-reglement';
@@ -49,19 +63,8 @@ function renderScores(panel, next) {
     'Participation aux quiz proposés sur la plateforme.',
     'Travail d’équipe au sein du club, apprécié notamment à travers les actions et réactions dans son chat privé et la répartition de la participation entre ses membres'
   ];
-  const clubs = [
-    [380,0,200,150,100,100,175,277], // Synapse Capital
-    [413,0,200,200,100,100,200,1661], // IAESCP
-    [541,0,300,200,100,100,200,1705], // Novera SGP
-    [800,241,300,200,100,100,200,2000] // Université d’Orléans
-  ];
-  if (!next) {
-    labels.length = 6;
-    clubs[0] = clubs[0].slice(0,6);
-    clubs[1] = [777,124,200,150,100,100]; // MAXIS
-    clubs[2] = [742,54,200,150,100,100]; // Nanterre
-    clubs[3] = clubs[3].slice(0,6);
-  }
+  const {rank, clubs, commentary} = ranking;
+  if (!next) labels.length = 6;
   const clubNames = ['Synapse', ...(next ? ['IAESCP', 'Novera SGP'] : ['MAXIS', 'Nanterre']), 'Orléans'];
   const ours = clubs[0];
   const fmt = n => (n/100).toFixed(2).replace('.',',');
@@ -74,7 +77,7 @@ function renderScores(panel, next) {
   const qualitative = rows[7];
   panel.innerHTML = `
     <div class="overview">
-      <div>Synapse Capital · ${next?"22ᵉ":"31ᵉ"}<strong>${fmt(total(ours))} pts</strong></div>
+      <div>Synapse Capital · ${rank}ᵉ<strong>${fmt(total(ours))} pts</strong></div>
       <div>Université d’Orléans<strong>${fmt(total(clubs[3]))} pts</strong></div>
       <div>Écart<strong>${fmt(gap)} pts</strong></div>
     </div>
@@ -96,7 +99,7 @@ function renderScores(panel, next) {
           </div>`).join('')}
         <p>Source · Captures des classements.</p>
       </section>
-      ${next ? '' : `<section class="edition">
+      ${next || !commentary ? '' : `<section class="edition">
         <h2>Pourquoi le podium est devant</h2>
         <p>MAXIS (14,51 pts) et Nanterre (13,46 pts) ont les mêmes notes que Synapse sur les quatre critères de diversification et de conformité. Les écarts de 5,21 et 4,16 points viennent entièrement des deux performances.</p>
         <p><b>Face à Orléans, 6,61 des 8,11 points d’écart</b> viennent des performances. Égaler ses notes HHI et secteurs porterait Synapse à 10,80 points, toutes choses égales par ailleurs.</p>
@@ -109,7 +112,7 @@ function renderScores(panel, next) {
         <p>Le relevé du 19 décembre ne donne ni les poids moyens du mois ni la volatilité officielle. La note de 0,00 ne suffit pas à identifier une erreur ou une ligne responsable.</p>
       </section>`}
     </div>
-    ${next ? `<section class="edition qualitative-guidance">
+    ${next && commentary ? `<section class="edition qualitative-guidance">
       <h2>Priorité du club · Le qualitatif</h2>
         <p>Le qualitatif hors quiz explique <b>${Math.round(100*qualitative.gap/gap)} % de l’écart</b> avec Orléans. Même en égalant ses six scores financiers, il resterait ${fmt(qualitative.gap+rows.find(r=>r.label==='Quiz').gap)} points à combler.</p>
         <h2>Actions pour la prochaine période</h2>
@@ -121,4 +124,27 @@ function renderScores(panel, next) {
         </ol>
         <p>Le classement regroupe les activités qualitatives. Il ne donne pas le poids individuel des chats, des sources ou du Dashboard.</p>
     </section>` : ''}`;
+}
+
+
+// Scores en centièmes de point, dans l’ordre des catégories affichées.
+function rankingMonths() {
+  return {
+    '2026-11': {
+      label: 'Novembre 2026',
+      next: {rank: 22, commentary: true, clubs: [
+        [380,0,200,150,100,100,175,277],
+        [413,0,200,200,100,100,200,1661],
+        [541,0,300,200,100,100,200,1705],
+        [800,241,300,200,100,100,200,2000]
+      ]},
+      euronext: {rank: 31, commentary: true, clubs: [
+        [380,0,200,150,100,100],
+        [777,124,200,150,100,100],
+        [742,54,200,150,100,100],
+        [800,241,300,200,100,100]
+      ]}
+    },
+    '2026-12': {label: 'Décembre 2026'}
+  };
 }

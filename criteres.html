@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Critères mensuels · Synapse Capital</title>
+<title>Classement · Synapse Capital</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="portfolio.css">
 <style>
@@ -26,9 +26,13 @@ main a{text-decoration:underline}
 .club-score-ours{color:#12345a;font-weight:700}
 .club-score-ours progress{accent-color:#245a90}
 .club-score span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ranking-month{display:block;margin:12px 0}
+.ranking-month select{width:auto;margin-left:6px}
+.ranking-competitions button{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px}
+.ranking-competitions img{width:26px;height:26px;object-fit:contain;background:#fff;border-radius:4px;padding:2px}
 </style>
 <script defer src="positions.js?v=2"></script>
-<script defer src="analyse.js?v=15"></script>
+<script defer src="analyse.js?v=16"></script>
 <link rel="stylesheet" href="analyse.css?v=3">
 <link rel="stylesheet" href="menu.css?v=8">
 </head>
@@ -41,7 +45,7 @@ main a{text-decoration:underline}
     <a href="changements.html"><span class="changes-icon" aria-hidden="true">↕</span>Changements</a>
     <a href="apt.html"><svg aria-hidden="true"><use href="assets/apt.svg#apt"/></svg>Rapport APT</a>
     <a href="reequilibrage.html"><svg aria-hidden="true"><use href="assets/balance.svg#balance"/></svg>Rééquilibrage</a>
-    <a href="criteres.html" aria-current="page"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Critères</a>
+    <a href="criteres.html" aria-current="page"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Classement</a>
     <a href="univers.html"><svg aria-hidden="true"><use href="assets/menu.svg#univers"/></svg>Univers</a>
     <a href="seeking-alpha.html" lang="en"><svg aria-hidden="true"><use href="assets/research.svg#research"/></svg>Seeking Alpha</a>
   </nav>
@@ -49,11 +53,14 @@ main a{text-decoration:underline}
 <main class="workspace-layout">
 <h1>Diagnostic du portefeuille</h1>
 <p>Synapse Capital · Saison 2026–2027</p>
-<nav aria-label="Compétition">
-<button aria-pressed="true" id="etg">Euronext Trading Game</button>
-<button aria-pressed="false" id="next-tab">Next Challenge</button>
+<label class="ranking-month">Mois du classement
+<select id="ranking-month"></select>
+</label>
+<nav class="ranking-competitions" aria-label="Compétition">
+<button aria-pressed="true" id="etg"><img src="assets/logos/euronext.com.png" alt="">Euronext Trading Game</button>
+<button aria-pressed="false" id="next-tab"><img src="assets/nextwise.svg" alt="">Next Challenge</button>
 </nav>
-<section id="scores"></section>
+<section id="scores" aria-live="polite"></section>
 <section id="diversification">
 <h2 style="margin:26px 0 14px;font-size:22px">Sommes-nous assez diversifiés selon APT ?</h2>
 <section class="edition" id="lecture-apt">
