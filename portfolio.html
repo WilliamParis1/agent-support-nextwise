@@ -6,10 +6,11 @@
 <title>Portfolio Dashboard · Synapse Capital</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="portfolio.css">
+<script defer src="performance.js"></script>
 <script defer src="positions.js"></script>
 <script defer src="volatilite.js?v=2"></script>
 <script defer src="logos.js"></script>
-<script defer src="portfolio.js?v=5"></script>
+<script defer src="portfolio.js?v=6"></script>
 <link rel="stylesheet" href="menu.css?v=7">
 
 <link rel="stylesheet" href="compact.css?v=2">
@@ -30,20 +31,27 @@
 </header>
 <main class="workspace-layout">
 <h1>Portefeuille de Synapse Capital</h1>
-<p class="updated">Date de dernière mise à jour : 19 décembre 2026</p>
+<p class="updated">Date de dernière mise à jour : 21 décembre 2026</p>
 <section class="overview" aria-label="Valorisation">
-<div><span>Valeur totale</span><strong>203 546,82 €</strong><b>+3 546,82 € &nbsp; +1,77 %</b>
+<div><span>Valeur totale</span><strong>204 203,35 €</strong><b>+4 203,35 € &nbsp; +2,10 %</b>
 </div>
 <div class="allocation">
 <div class="ring" aria-hidden="true"></div>
-<div><span>Titres · 79,34 %</span><strong>161 497,15 €</strong>
-<span>Liquidités · 20,66 %</span><strong>42 049,67 €</strong></div>
+<div><span>Titres · 92,27 %</span><strong>188 419,88 €</strong>
+<span>Liquidités · 7,73 %</span><strong>15 783,47 €</strong></div>
 </div>
 </section>
 <section class="portfolio-metrics" aria-label="Métriques complémentaires">
 <div><span>Apport initial</span><strong>200 000,00 €</strong></div>
-<div><span>Performance totale</span><strong class="gain">+3 546,82 € · +1,77 %</strong></div>
+<div><span>Performance totale</span><strong class="gain">+4 203,35 € · +2,10 %</strong></div>
 <div><span>Dividendes</span><strong>90,90 €</strong></div>
+</section>
+<section class="edition performance-card">
+<h2>Performance depuis le début de la compétition</h2>
+<p>Portefeuille · rapports APT · CAC 40 · prix de clôture depuis le 5 octobre 2026</p>
+<div id="performance-chart"></div>
+<div class="chart-legend"><span><i class="portfolio-key"></i>Portefeuille Synapse</span><span><i class="cac-key"></i>CAC 40</span></div>
+<p class="chart-note">Le premier point APT disponible date du 27 octobre. Les valeurs sont des relevés ponctuels, reliés pour faciliter la lecture, pas une performance quotidienne reconstituée. Le CAC 40 est un indice de prix, dividendes non réinvestis.</p>
 </section>
 <section class="edition" id="volatilite">
 <div class="toolbar">
