@@ -38,16 +38,16 @@ else init();
 function renderScores(panel, next) {
   const labels = ['Performance brute','Performance ajustée du risque','Concentration (HHI)',
     'Nombre de secteurs','Ratio de diversification','Règles UCITS','Quiz','Qualitatif hors quiz'];
-  // Critères du règlement NextWise et de la fiche club.
+  const scoringSource = 'https://www.nextwise.fr/le-reglement';
   const tips = [
-    'Le rendement de la période est comparé à la meilleure performance admissible. Un rendement négatif rapporte zéro point.',
-    'NextWise divise la performance par la volatilité estimée sur un historique de 180 semaines.',
-    'Le HHI mesure la concentration sur tout le portefeuille. Les titres sous-jacents des ETF sont estimés et pris en compte.',
-    'NextWise compte les secteurs représentés selon la classification ICB.',
-    'Le ratio compare la somme des volatilités pondérées à la volatilité du portefeuille. Un ratio plus élevé indique un meilleur effet de diversification. Les titres sous-jacents des ETF sont pris en compte.',
-    'Aucune valeur au-dessus de 10 %. Les positions qui dépassent individuellement 5 % ne doivent pas dépasser 40 % au total.',
-    'La participation aux quiz de la plateforme est évaluée.',
-    'NextWise regarde l’utilisation des sources, des outils et du Dashboard, la participation des membres au chat privé et les réactions aux publications du chat public.'
+    'La performance brute est appréciée relativement à la meilleure performance admissible de la période',
+    'rapport entre la performance du portefeuille et sa volatilité ex ante, estimée sur un historique de 180 semaines',
+    'Le HHI est calculé sur l’ensemble du portefeuille, et non sur les seules premières positions.',
+    'La diversification sectorielle repose sur le nombre de secteurs représentés, selon la classification ICB.',
+    'Le ratio de diversification compare la somme des volatilités individuelles pondérées des actifs à la volatilité globale du portefeuille',
+    'aucune valeur ne doit représenter plus de 10 % du portefeuille, et la somme des positions représentant individuellement plus de 5 % ne doit pas excéder 40 % du portefeuille.',
+    'Participation aux quiz proposés sur la plateforme.',
+    'Travail d’équipe au sein du club, apprécié notamment à travers les actions et réactions dans son chat privé et la répartition de la participation entre ses membres'
   ];
   const clubs = [
     [380,0,200,150,100,100,175,277], // Synapse Capital
@@ -92,7 +92,7 @@ function renderScores(panel, next) {
                 <span>${fmt(score)}</span>
               </div>`).join('')}
             </div>
-            <p class="score-tip"><strong>Notation NextWise</strong> ${row.tip}</p>
+            <p class="score-tip"><strong>Notation NextWise</strong> <span>« ${row.tip} »</span><br><a href="${scoringSource}">Règlement NextWise (art. 6.1–6.2)</a></p>
           </div>`).join('')}
         <p>Source · Captures des classements.</p>
       </section>
