@@ -45,78 +45,128 @@ sort.addEventListener('change',render);
 render();
 
 function renderPositionPie(){
-  const root=document.getElementById('position-pie-graphic'), legend=document.getElementById('position-pie-legend'), caption=document.getElementById('position-pie-caption');
-  if(!root||!legend||!caption) return;
+  const root=document.getElementById('position-pie-graphic'), keys=document.getElementById('position-pie-groups'), caption=document.getElementById('position-pie-caption'), explanation=document.getElementById('position-pie-explanation');
+  const modeButtons=[...document.querySelectorAll('.pie-mode')];
+  if(!root||!keys||!caption||!explanation||!modeButtons.length) return;
   const data=[...positions].sort((a,b)=>b[5]-a[5]), total=data.reduce((sum,row)=>sum+row[5],0);
-  let start=0, pinned=-1, hovered=-1, focused=-1;
-  const segments=data.map((row,i)=>{
-    const share=row[5]/total*100, from=start;
-    start+=share;
-    const hue=(i*137.508)%360;
-    return {row,share,weight:row[5]/portfolioTotal*100,from,to:i===data.length-1?100:start,
-      color:'hsl('+hue.toFixed(1)+' 61% '+(i%3===0?43:i%3===1?52:63)+'%)',
-      glow:'hsl('+hue.toFixed(1)+' 90% 56%)'};
-  });
+  const norm=s=>s.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  // Catégories de la feuille Main NextWise, vérifiées pour les 32 positions.
+  const sectorMap={"AIRLIQUIDE":"Ind","AMPEAUSAVALUE":"Finance","AMUNDIETFWWATER":"Finance","BNPPARIBASACTA":"Finance","CAPGEMINI":"Tech","DANONE":"Conso","DASSAULTAVIATION":"Ind","DASSAULTSYSTEMES":"Tech","ESSILORLUXOTTICA":"Santé","EURONEXT":"Finance","FRAETFFOHWIVXPAR":"Autre","GLANBIAPLC":"Conso","ISAGRIBUSACC":"Finance","IVZNASDAQBIOTECH":"Finance","LOREAL":"Conso","LGCYBERSECURITY":"Finance","LEONARDO":"Ind","LS1XTESLA":"Autre","MONTEA":"Finance","MSCIWLDHLTHUSA":"Finance","ORANGE":"Tech","PRYSMIAN":"Ind","SANOFI":"Santé","SCHNEIDERELECTRIC":"Ind","SPDRMSCIWCSTAP":"Autre","SPIE":"Ind","TECHNIPENERGIES":"Ener","THALES":"Ind","TOTALENERGIES":"Ener","UCB":"Santé","VEOLIAENVIRON":"Ener","WT3LUSDSEUR":"Finance"};
+  const sectorLabels={Ind:'Industrie',Conso:'Consommation',Tech:'Technologie',Ener:'Énergie',Finance:'Finance',Santé:'Santé',Autre:'Autre'};
+  const sectorColors={Finance:['#4879aa','#6ca9e2'],Industrie:['#c67745','#ff9f60'],Autre:['#887d96','#af9fc5'],Technologie:['#7963b5','#a98aff'],Santé:['#b85383','#ed7baa'],Consommation:['#b58b2f','#f3c052'],Énergie:['#378c83','#58c5b7'],'Non classé':['#8a8a82','#b6b6ae']};
+  const performanceColors={'Performance positive':['#218b53','#26b969'],'Performance négative':['#c14848','#ef6262'],'Performance nulle':['#92958c','#babdb5']};
+  let mode='title',groups=[],members=[],chartButtons=[],keyButtons=[],pinned=null,hovered=null,focused=null;
   const readout=document.createElement('div');readout.className='pie-readout';readout.hidden=true;readout.setAttribute('aria-hidden','true');
-  const readName=document.createElement('b'), readWeight=document.createElement('strong'), readLabel=document.createElement('small');
-  readLabel.textContent='du portefeuille total';readout.append(readName,readWeight,readLabel);root.append(readout);
-  const placed=[], chartButtons=[], legendButtons=[];
-  const badgeLabel=s=>s.row[0]+' · '+format.format(s.weight)+' % du portefeuille total';
-  const positionFor=s=>{
-    const angle=(s.from+s.to)*Math.PI/100;
-    const size=s.share>=4?5.8:s.share>=2?5:4.2;
-    const candidates=[.76,.61,.88,.68,.82,.53].map(radius=>({x:50+50*radius*Math.sin(angle),y:50-50*radius*Math.cos(angle),size}));
-    const clearance=p=>Math.min(...placed.map(q=>Math.hypot(p.x-q.x,p.y-q.y)-(p.size+q.size)/2),Infinity);
-    const chosen=candidates.find(p=>clearance(p)>=1.1)||candidates.reduce((best,p)=>clearance(p)>clearance(best)?p:best);
-    placed.push(chosen);return chosen;
+  const readName=document.createElement('b'), readWeight=document.createElement('strong'), readLabel=document.createElement('small'),readDetail=document.createElement('small');
+  readLabel.textContent='du portefeuille total';readDetail.className='pie-readout-detail';readout.append(readName,readWeight,readLabel,readDetail);
+  const activeSelection=()=>hovered||focused||pinned;
+  const equal=(a,b)=>a===b||Boolean(a&&b&&a.group===b.group&&a.member===b.member);
+  const weight=v=>format.format(v/portfolioTotal*100)+' %';
+  const groupLabel=g=>g.name+' · '+weight(g.value)+' du portefeuille total';
+  const memberLabel=m=>m.row[0]+' · '+weight(m.row[5])+' du portefeuille total';
+  const makeLogo=m=>{
+    const img=document.createElement('img');img.src='assets/logos/'+logos[m.row[0]];img.alt='';return img;
   };
-  const makeLogo=s=>{
-    const img=document.createElement('img');img.src='assets/logos/'+logos[s.row[0]];img.alt='';return img;
+  const makeGroups=()=>{
+    if(mode==='title')return data.map((row,i)=>{
+      const hue=(i*137.508)%360;
+      return {name:row[0],rows:[row],value:row[5],color:'hsl('+hue.toFixed(1)+' 61% '+(i%3===0?43:i%3===1?52:63)+'%)',glow:'hsl('+hue.toFixed(1)+' 90% 56%)'};
+    });
+    const byName=new Map();
+    for(const row of data){
+      const name=mode==='sector'?(sectorLabels[sectorMap[norm(row[0])]]||sectorMap[norm(row[0])]||'Non classé'):row[7]>0?'Performance positive':row[7]<0?'Performance négative':'Performance nulle';
+      if(!byName.has(name))byName.set(name,{name,rows:[],value:0});
+      const g=byName.get(name);g.rows.push(row);g.value+=row[5];
+    }
+    const result=[...byName.values()];
+    if(mode==='sector')result.sort((a,b)=>b.value-a.value);
+    else{const order=Object.keys(performanceColors);result.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));}
+    return result.map(g=>{const [color,glow]=(mode==='sector'?sectorColors:performanceColors)[g.name]||['#8a8a82','#b6b6ae'];return {...g,color,glow};});
   };
-  const activeIndex=()=>hovered>=0?hovered:focused>=0?focused:pinned;
   const draw=()=>{
-    const active=activeIndex();
-    root.style.background='conic-gradient('+segments.map((s,i)=>(active<0?s.color:active===i?s.glow:'#d8dee8')+' '+s.from.toFixed(6)+'% '+s.to.toFixed(6)+'%').join(',')+')';
-    root.classList.toggle('has-active',active>=0);
-    caption.textContent=active<0?'Total des titres investis : '+money(total):badgeLabel(segments[active])+' · '+money(segments[active].row[5]);
-    readout.hidden=active<0;
-    if(active>=0){readName.textContent=segments[active].row[0];readWeight.textContent=format.format(segments[active].weight)+' %';}
-    for(const buttons of [chartButtons,legendButtons]) buttons.forEach((button,i)=>{
-      button.classList.toggle('active',i===active);
-      button.setAttribute('aria-pressed',String(i===pinned));
+    const active=activeSelection(),index=active?.group??-1,g=groups[index],m=active?.member>=0?members[active.member]:null;
+    root.style.background='conic-gradient('+groups.map((s,i)=>(index<0?s.color:index===i?s.glow:'#d8dee8')+' '+s.from.toFixed(6)+'% '+s.to.toFixed(6)+'%').join(',')+')';
+    root.classList.toggle('has-active',index>=0);
+    caption.textContent=!g?'Total des titres investis : '+money(total):groupLabel(g)+' · '+money(g.value)+(m&&mode!=='title'?' · '+memberLabel(m):'');
+    readout.hidden=!g;
+    if(g){
+      readName.textContent=g.name;readWeight.textContent=weight(g.value);
+      readDetail.textContent=mode==='title'?'':g.rows.length+(g.rows.length===1?' titre':' titres')+' · '+format.format(g.share)+' % des titres investis'+(m?'\n'+m.row[0]+' · '+weight(m.row[5])+' du portefeuille':'');
+    }
+    chartButtons.forEach((button,i)=>{
+      const member=members[i],same=member.group===index;
+      button.classList.toggle('group-active',same);
+      button.classList.toggle('active',same&&(mode==='title'||active?.member===i));
+      button.setAttribute('aria-pressed',String(equal(pinned,{group:member.group,member:i})));
+    });
+    keyButtons.forEach((button,i)=>{
+      button.classList.toggle('active',i===index);
+      button.setAttribute('aria-pressed',String(pinned?.group===i));
     });
   };
-  const setHover=i=>{if(hovered!==i){hovered=i;draw();}};
-  const setFocus=i=>{if(focused!==i){focused=i;draw();}};
-  const toggle=i=>{pinned=pinned===i?-1:i;draw();};
-  for(const [i,s] of segments.entries()){
-    const pos=positionFor(s), badge=document.createElement('button');
-    badge.type='button';badge.className='pie-logo';badge.dataset.index=String(i);badge.setAttribute('aria-label',badgeLabel(s));badge.setAttribute('aria-pressed','false');
-    badge.style.left=pos.x+'%';badge.style.top=pos.y+'%';badge.style.setProperty('--size',pos.size+'%');badge.append(makeLogo(s));
-    badge.addEventListener('focus',e=>{if(e.currentTarget.matches(':focus-visible'))setFocus(i);});badge.addEventListener('blur',()=>setFocus(-1));
-    root.append(badge);chartButtons.push(badge);
-    const button=document.createElement('button');button.type='button';button.className='pie-position';button.setAttribute('aria-label',badgeLabel(s));button.setAttribute('aria-pressed','false');
-    const swatch=document.createElement('span');swatch.className='swatch';swatch.style.background=s.color;
-    const label=document.createElement('span'), name=document.createElement('b'), detail=document.createElement('small');
-    name.textContent=s.row[0];detail.textContent=money(s.row[5])+' · '+format.format(s.share)+' % des titres';label.append(name,detail);button.append(swatch,makeLogo(s),label);
-    button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setHover(i);});
-    button.addEventListener('pointerleave',()=>setHover(-1));
-    button.addEventListener('focus',e=>{if(e.currentTarget.matches(':focus-visible'))setFocus(i);});button.addEventListener('blur',()=>setFocus(-1));
-    button.addEventListener('click',()=>toggle(i));legend.append(button);legendButtons.push(button);
-  }
+  const setHover=s=>{if(!equal(hovered,s)){hovered=s;draw();}};
+  const setFocus=s=>{if(!equal(focused,s)){focused=s;draw();}};
+  const toggle=s=>{pinned=equal(pinned,s)?null:s;draw();};
+  const build=nextMode=>{
+    mode=nextMode;pinned=hovered=focused=null;chartButtons=[];keyButtons=[];members=[];
+    modeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+    keys.replaceChildren();root.replaceChildren(readout);keys.hidden=mode==='title';
+    explanation.textContent=mode==='sector'?'Secteurs du catalogue NextWise (feuille Main) : les ETF sont classés en tant qu’instruments, sans transparisation. Les surfaces et la légende sont calculées hors liquidités ; au survol ou au clic, le poids affiché inclut les liquidités.':mode==='performance'?'Répartition selon la performance depuis l’achat : vert = gain, rouge = perte. Surfaces et légende pondérées par la valeur actuelle des titres, hors liquidités ; au survol ou au clic, le poids affiché inclut les liquidités.':'Survolez ou cliquez sur une part ou son logo pour afficher son poids dans le portefeuille total (liquidités comprises). Les surfaces représentent les titres investis.';
+    groups=makeGroups();let start=0;
+    const placed=[];
+    const positionFor=m=>{
+      const angle=(m.from+m.to)*Math.PI/100;
+      const size=m.share>=4?5.8:m.share>=2?5:4.2;
+      const candidates=[.76,.61,.88,.68,.82,.53].map(radius=>({x:50+50*radius*Math.sin(angle),y:50-50*radius*Math.cos(angle),size}));
+      const clearance=p=>Math.min(...placed.map(q=>Math.hypot(p.x-q.x,p.y-q.y)-(p.size+q.size)/2),Infinity);
+      const chosen=candidates.find(p=>clearance(p)>=1.1)||candidates.reduce((best,p)=>clearance(p)>clearance(best)?p:best);
+      placed.push(chosen);return chosen;
+    };
+    for(const [gi,g] of groups.entries()){
+      g.from=start;g.share=g.value/total*100;g.to=gi===groups.length-1?100:start+g.share;
+      for(const row of g.rows){
+        const share=row[5]/total*100,member={row,share,group:gi,from:start,to:start+share},i=members.length;
+        start+=share;members.push(member);
+        const pos=positionFor(member),badge=document.createElement('button'),selection={group:gi,member:i};
+        badge.type='button';badge.className='pie-logo';badge.dataset.member=String(i);badge.setAttribute('aria-label',memberLabel(member)+(mode==='title'?'':' · '+g.name));
+        badge.setAttribute('aria-pressed','false');badge.style.left=pos.x+'%';badge.style.top=pos.y+'%';badge.style.setProperty('--size',pos.size+'%');badge.append(makeLogo(member));
+        badge.addEventListener('focus',e=>{if(e.currentTarget.matches(':focus-visible'))setFocus(selection);});badge.addEventListener('blur',()=>setFocus(null));
+        root.append(badge);chartButtons.push(badge);
+      }
+      start=g.to;
+      if(mode!=='title'){
+        const button=document.createElement('button'),swatch=document.createElement('i'),label=document.createElement('span'),count=document.createElement('small'),selection={group:gi,member:-1};
+        button.type='button';button.className='pie-group-key';button.setAttribute('aria-label',groupLabel(g));
+        swatch.style.background=g.color;label.textContent=g.name+' '+format.format(g.share)+' %';count.textContent='('+g.rows.length+')';
+        button.append(swatch,label,count);button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setHover(selection);});button.addEventListener('pointerleave',()=>setHover(null));
+        button.addEventListener('focus',e=>{if(e.currentTarget.matches(':focus-visible'))setFocus(selection);});button.addEventListener('blur',()=>setFocus(null));button.addEventListener('click',()=>toggle(selection));
+        keys.append(button);keyButtons.push(button);
+      }
+    }
+    root.setAttribute('aria-label','Camembert interactif '+(mode==='title'?'par titre':mode==='sector'?'par secteur':'par performance'));
+    draw();
+  };
   const indexAt=e=>{
     const badge=e.target.closest('.pie-logo');
-    if(badge&&root.contains(badge)) return Number(badge.dataset.index);
-    const bounds=root.getBoundingClientRect(), x=e.clientX-bounds.left-bounds.width/2, y=e.clientY-bounds.top-bounds.height/2;
-    if(Math.hypot(x,y)>bounds.width/2||Math.hypot(x,y)<bounds.width*.08) return -1;
+    if(badge&&root.contains(badge)){const i=Number(badge.dataset.member);return {group:members[i].group,member:i};}
+    const bounds=root.getBoundingClientRect(),x=e.clientX-bounds.left-bounds.width/2,y=e.clientY-bounds.top-bounds.height/2;
+    if(Math.hypot(x,y)>bounds.width/2||Math.hypot(x,y)<bounds.width*.08)return null;
     const percent=(Math.atan2(x,-y)/(2*Math.PI)+1)%1*100;
-    return segments.findIndex(s=>percent>=s.from&&percent<s.to);
+    const group=groups.findIndex(s=>percent>=s.from&&percent<s.to);
+    return group<0?null:{group,member:mode==='title'?group:-1};
   };
   root.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')setHover(indexAt(e));});
-  root.addEventListener('pointerleave',()=>setHover(-1));
-  root.addEventListener('click',e=>{const i=indexAt(e);if(i>=0)toggle(i);else{pinned=-1;draw();}});
-  const clear=e=>{if(e.key==='Escape'){pinned=hovered=focused=-1;draw();}};
-  root.addEventListener('keydown',clear);legend.addEventListener('keydown',clear);
-  draw();
+  root.addEventListener('pointerleave',()=>setHover(null));
+  root.addEventListener('click',e=>{const s=indexAt(e);if(s)toggle(s);else{pinned=null;draw();}});
+  const clear=e=>{if(e.key==='Escape'){pinned=hovered=focused=null;draw();}};
+  root.addEventListener('keydown',clear);keys.addEventListener('keydown',clear);
+  modeButtons.forEach(button=>button.addEventListener('click',()=>{if(mode!==button.dataset.mode)build(button.dataset.mode);}));
+  build('title');
+  if(data.some(row=>!sectorMap[norm(row[0])])){
+    fetch('data/main.json').then(r=>r.json()).then(catalogue=>{
+      for(const row of data){const k=norm(row[0]);if(sectorMap[k])continue;const found=catalogue.filter(c=>norm(c[0])===k);if(found.length===1)sectorMap[k]=found[0][4];}
+      if(mode==='sector')build('sector');
+    }).catch(()=>{});
+  }
 }
 renderPositionPie();
