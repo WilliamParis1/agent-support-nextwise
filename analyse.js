@@ -16,16 +16,16 @@ function init() {
   const num = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
   const names = positions.map(row => row[0]);
   const values = positions.map(row => Math.round(row[5]*100));
-  const total = values.reduce((a,b)=>a+b,4204967);
+  const total = values.reduce((a,b)=>a+b,5271715);
   const pct = v => num(100*v/total)+' %';
   const base = diagnostic(values,total);
   const largeNames = names.filter((_,i)=>values[i]*20>total);
   const shared = [
     ['Performance brute','Performance mensuelle non disponible','Comparer la valeur de début de période au relevé, hors flux. Le rendement depuis l’apport initial ne mesure pas le mois.'],
-    ['Performance ajustée du risque','Volatilité APT au 15 décembre · 8,5 %','Comparer la performance à la volatilité ex ante estimée sur 180 semaines. Vérifier si une ligne plus volatile améliore ce rapport.'],
+    ['Performance ajustée du risque','Volatilité APT au 18 décembre · 8,6 %','Comparer la performance à la volatilité ex ante estimée sur 180 semaines. Vérifier si une ligne plus volatile améliore ce rapport.'],
     ['Concentration HHI',num(base.hhi)+' / 10 000 · estimation','Somme des poids au carré sur les titres investis. Une baisse traduit une moindre concentration par ligne. Le calcul officiel tient compte des sous-jacents des ETF.'],
-    ['Secteurs représentés','11 secteurs libellés dans le détail APT du 15 décembre','Recenser les secteurs ICB des titres. Avant de renforcer une ligne, comparer son secteur aux expositions déjà présentes dans les ETF.'],
-    ['Ratio de diversification','APT au 15 décembre · 2,19 contre 2,51 pour la référence','Diviser la somme des volatilités pondérées par celle du portefeuille. Comparer les corrélations avant de choisir un titre complémentaire.'],
+    ['Secteurs représentés','11 secteurs libellés dans le détail APT du 18 décembre','Recenser les secteurs ICB des titres. Avant de renforcer une ligne, comparer son secteur aux expositions déjà présentes dans les ETF.'],
+    ['Ratio de diversification','APT au 18 décembre · 2,19 contre 2,47 pour la référence','Diviser la somme des volatilités pondérées par celle du portefeuille. Comparer les corrélations avant de choisir un titre complémentaire.'],
     ['Règle UCITS 5/10/40',base.ok?'Seuils respectés sur le relevé':'Dépassement à corriger',
       'Maximum de 10 % par valeur. Les lignes au-dessus de 5 % doivent peser ensemble au plus 40 %. Lignes concernées — '+(largeNames.join(', ')||'aucune')+'.']
   ];
@@ -117,7 +117,7 @@ function renderScores(panel, next) {
         <p><b>Face à Orléans, 6,61 des 8,11 points d’écart</b> viennent des performances. Égaler ses notes HHI et secteurs porterait Synapse à 10,80 points, toutes choses égales par ailleurs.</p>
         <h2>Trois contrôles avant un arbitrage</h2>
         <ol>
-          <li><b>Liquidités · 20,66 %.</b> Reconstituer le solde moyen sur la période pour mesurer son effet sur la performance.</li>
+          <li><b>Liquidités APT au 18 décembre · 20,66 %.</b> Reconstituer le solde moyen sur la période pour mesurer son effet sur la performance.</li>
           <li><b>Risque.</b> Examiner d’abord Leonardo et Prysmian (16,82 % de la volatilité à eux deux). Le 15 décembre, les contributions de LS -1X Tesla et WT 3 L USD S EUR étaient négatives (−0,25 % et −0,29 %). Les retirer pourrait donc accroître la volatilité. <a href="apt.html">Voir le détail APT</a>.</li>
           <li><b>Concentration.</b> Dassault Aviation, Leonardo et Thales représentent 11,06 % du capital. Examiner aussi les positions communes aux ETF santé et biotech. Vérifier les secteurs ICB manquants avant tout renforcement.</li>
         </ol>

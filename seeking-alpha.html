@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="portfolio.css">
 <link rel="stylesheet" href="research.css">
-<link rel="stylesheet" href="menu.css?v=7">
+<link rel="stylesheet" href="menu.css?v=8">
+<style>.key-arguments{margin:10px 0 14px;padding-left:19px;color:var(--ink);font-size:13px;line-height:1.55}.key-arguments li{margin:6px 0}.research .question{margin-top:10px}</style>
 </head>
 <body>
   <header class="site-menu" lang="fr">
@@ -16,6 +17,7 @@
   <nav aria-label="Navigation principale">
     <a href="./"><svg aria-hidden="true"><use href="assets/menu.svg#carnet"/></svg>Carnet</a>
     <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
+    <a href="changements.html"><span class="changes-icon" aria-hidden="true">↕</span>Changements</a>
     <a href="apt.html"><svg aria-hidden="true"><use href="assets/apt.svg#apt"/></svg>Rapport APT</a>
     <a href="reequilibrage.html"><svg aria-hidden="true"><use href="assets/balance.svg#balance"/></svg>Rééquilibrage</a>
     <a href="criteres.html"><svg aria-hidden="true"><use href="assets/menu.svg#criteres"/></svg>Critères</a>
@@ -25,99 +27,156 @@
 </header>
 <main class="workspace-layout">
 <h1>Seeking Alpha</h1>
-<p>Euronext equities · Independent selection by Synapse Capital · Updated 19 December 2026</p>
-<section class="overview"><div><h2>12 contributor views across Paris, Amsterdam and Milan</h2>
-<p>These summaries draw on public headlines only. “Buy” appears when the contributor explicitly recommends buying. An upgrade or a cautious view does not identify a formal rating. Each follow-up question comes from Synapse Capital.</p></div></section>
+<p>Euronext equities · Independent selection by Synapse Capital · Updated 21 December 2026</p>
+<section class="overview"><div><h2>20 contributor views across Paris, Amsterdam and Milan</h2>
+<p>Views are attributed to individual contributors, using publicly available headlines and summaries. A Buy or Hold label reflects the contributor’s stated rating; a cautious view or an upgrade is not necessarily a formal rating. Each follow-up question is a research prompt, not a recommendation from Synapse Capital.</p></div></section>
 <div class="filters"><input type="search" aria-label="Search companies and contributors" placeholder="Company, ticker or author">
 <select aria-label="Listing"><option value="">All exchanges</option><option>Paris</option><option>Amsterdam</option><option>Milan</option></select>
-<select aria-label="View"><option value="">All views</option><option>Buy</option><option>Upgrade</option><option>Speculative long</option><option>Cautious view</option></select>
-<output aria-live="polite">12 results</output></div>
+<select aria-label="View"><option value="">All views</option><option>Buy</option><option>Hold</option><option>Upgrade</option><option>Speculative long</option><option>Cautious view</option></select>
+<output aria-live="polite">20 results</output></div>
 <div class="research">
+<article class="edition" data-city="Milan" data-view="Buy">
+<div class="meta">Milan · RACE <time datetime="2026-12">Dec 2026</time></div>
+<h2>Ferrari</h2><b>Buy</b> Mare Evidence Lab
+<ul class="key-arguments"><li>Q3 EBITDA increased 12% despite fewer vehicle deliveries; the margin reached 39.7%.</li><li>Premium configurations and a richer sales mix support profitability.</li><li>Orders extending into 2028 make future revenue more visible.</li></ul>
+<div class="question"><strong>What to check</strong><p>Test sensitivity to a lower valuation multiple and weaker demand for expensive configurations.</p></div>
+<a href="https://seekingalpha.com/article/4978316-ferrari-higher-earnings-support-our-buy-rating-after-the-rally" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+<article class="edition" data-city="Amsterdam" data-view="Buy">
+<div class="meta">Amsterdam · EXO <time datetime="2026-12">Dec 2026</time></div>
+<h2>Exor</h2><b>Buy</b> Intrinsic Analysis
+<ul class="key-arguments"><li>The author estimates shares trade around 55% below NAV.</li><li>A narrowing toward the historical discount could drive returns even without asset growth.</li><li>Exposure to Ferrari is substantial, and less transparent investments may keep the discount wide.</li></ul>
+<div class="question"><strong>What to check</strong><p>Recalculate NAV using current holdings and assess the durability of the holding-company discount.</p></div>
+<a href="https://seekingalpha.com/article/4975361-exor-downside-risks-diminishing-nav-discount-opportunity-remains" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+<article class="edition" data-city="Paris" data-view="Hold">
+<div class="meta">Paris · BN <time datetime="2026-12">Dec 2026</time></div>
+<h2>Danone</h2><b>Hold</b> Wolf Report
+<ul class="key-arguments"><li>The analyst recognizes improving operating quality and a sustainable dividend.</li><li>At the article's valuation, potential risk-adjusted gains appear too limited.</li><li>The author estimates fair value at €72 but requires about €60 for an attractive entry.</li></ul>
+<div class="question"><strong>What to check</strong><p>Compare the quoted share price with both valuation levels and review the latest earnings.</p></div>
+<a href="https://seekingalpha.com/article/4975168-danone-strong-fundamentals-why-im-raising-my-pt-for-2027" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+<article class="edition" data-city="Paris" data-view="Hold">
+<div class="meta">Paris · BNP <time datetime="2026-12">Dec 2026</time></div>
+<h2>BNP Paribas</h2><b>Hold</b> Pearl Gray Equity and Research
+<ul class="key-arguments"><li>The author moves from Buy to Neutral after a substantial rerating.</li><li>Q3 revenue climbed 9.2%, with investment banking and markets driving growth.</li><li>A price-to-book multiple of 0.82 versus a five-year average of 0.67 leaves less valuation cushion.</li></ul>
+<div class="question"><strong>What to check</strong><p>Track loan demand, cost of risk and capital ratios as European growth slows.</p></div>
+<a href="https://seekingalpha.com/article/4974798-bnp-paribas-im-de-risking-my-outlook-into-peak-cycle" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+<article class="edition" data-city="Milan" data-view="Hold">
+<div class="meta">Milan · ENI <time datetime="2026-12">Dec 2026</time></div>
+<h2>Eni</h2><b>Hold</b> Kenio Fontes
+<ul class="key-arguments"><li>Low exploration costs and partnerships support cash generation.</li><li>New energy activities diversify earnings but have lower targeted returns.</li><li>The author sees commodity sensitivity and political risk limiting valuation upside.</li></ul>
+<div class="question"><strong>What to check</strong><p>Stress-test cash flow and dividends under a $60-per-barrel oil scenario.</p></div>
+<a href="https://seekingalpha.com/article/4974634-eni-1-to-find-a-barrel-still-not-a-buy" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+<article class="edition" data-city="Paris" data-view="Buy">
+<div class="meta">Paris · SAN <time datetime="2026-11-26">26 Nov 2026</time></div>
+<h2>Sanofi</h2><b>Buy</b> ALLKA Research
+<ul class="key-arguments"><li>Dupixent's quarterly sales increased to roughly €5.69 billion.</li><li>The announced $41 billion Insmed deal broadens respiratory-drug exposure.</li><li>The author considers the forward earnings multiple attractive relative to peers.</li></ul>
+<div class="question"><strong>What to check</strong><p>Check acquisition financing, integration risk and forthcoming regulatory decisions.</p></div>
+<a href="https://seekingalpha.com/article/4972252-sanofi-insmed-and-dupixent-could-fuel-more-upside" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+<article class="edition" data-city="Milan" data-view="Buy">
+<div class="meta">Milan · LDO <time datetime="2026-11">Nov 2026</time></div>
+<h2>Leonardo</h2><b>Buy</b> Mare Evidence Lab
+<ul class="key-arguments"><li>Quarterly sales rose 18.1%, with EBITA growing 43.1%.</li><li>Nine-month new orders reached €23.27 billion; the order book covers more than two years of output.</li><li>Aerostructures recovery and possible strategic projects add optionality.</li></ul>
+<div class="question"><strong>What to check</strong><p>Monitor order-to-cash conversion, programme costs and the existing portfolio's exposure to industrial risk.</p></div>
+<a href="https://seekingalpha.com/article/4972106-leonardo-stock-record-orders-stronger-margins-new-catalysts-reinforce-buy" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+<article class="edition" data-city="Paris" data-view="Buy">
+<div class="meta">Paris · MC <time datetime="2026-11-15">15 Nov 2026</time></div>
+<h2>LVMH</h2><b>Buy</b> IWA Research
+<ul class="key-arguments"><li>Q3 organic sales grew 1% as Europe, the US and Japan improved.</li><li>The author expects collection renewals and portfolio reshaping to aid a possible 2027 recovery.</li><li>Weak Chinese demand and marketing spending could slow profitability recovery.</li></ul>
+<div class="question"><strong>What to check</strong><p>Watch fashion and leather goods growth, inventory and margin recovery rather than relying on a rerating.</p></div>
+<a href="https://seekingalpha.com/article/4968454-lvmh-stock-stronger-setup-emerging-ahead-potential-2027-rebound" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
+</article>
+
 <article class="edition" data-city="Amsterdam" data-view="Upgrade">
 <div class="meta">Amsterdam · SHELL <time datetime="2026-12-19">19 Dec 2026</time></div>
 <h2>Shell</h2><b>Upgrade</b> IWA Research
-<p>IWA sees a strengthening underlying business that falling oil prices obscure. The new rating is not stated in the headline.</p>
+<ul class="key-arguments"><li>The contributor sees improving underlying operations.</li><li>Falling crude prices are masking that progress; the headline gives no new formal rating.</li></ul>
 <div class="question"><strong>What to check</strong><p>Compare cash flow at constant oil prices with reported cash flow. Can buybacks continue at lower crude prices?</p></div>
 <a href="https://seekingalpha.com/article/4979203-shell-falling-oil-prices-are-masking-a-stronger-business-rating-upgrade" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Paris" data-view="Speculative long">
 <div class="meta">Paris · STLAP <time datetime="2026-12-16">16 Dec 2026</time></div>
 <h2>Stellantis</h2><b>Speculative long</b> Luca Socci
-<p>Socci upgraded his view and picked Stellantis as a speculative position for 2027. The public headline gives no specific turnaround catalyst.</p>
+<ul class="key-arguments"><li>The author upgraded the view for a speculative 2027 recovery.</li><li>The public headline does not establish a specific turnaround trigger.</li></ul>
 <div class="question"><strong>What to check</strong><p>Are North American inventories falling without deeper discounts? Check industrial free cash flow before relying on a recovery.</p></div>
 <a href="https://seekingalpha.com/article/4978255-my-speculative-long-for-2027-stellantis-rating-upgrade" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Paris" data-view="Cautious view">
 <div class="meta">Paris · OR <time datetime="2026-12-16">16 Dec 2026</time></div>
 <h2>L’Oréal</h2><b>Cautious view</b> IWA Research
-<p>IWA sees continued operating strength but argues that the share price already reflects it.</p>
+<ul class="key-arguments"><li>The contributor still sees a healthy operating business.</li><li>The valuation may already incorporate the positive fundamentals.</li></ul>
 <div class="question"><strong>What to check</strong><p>How much sales growth does the current valuation require, especially in China?</p></div>
 <a href="https://seekingalpha.com/article/4978315-loreal-beautiful-business-that-keeps-delivering-but-the-stock-has-caught-up" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Paris" data-view="Buy">
 <div class="meta">Paris · EL <time datetime="2026-12-16">16 Dec 2026</time></div>
 <h2>EssilorLuxottica</h2><b>Buy</b> Wolf Report
-<p>Wolf Report lowered the price target yet upgraded the shares to Buy. The distinction is between a lower fair value estimate and a more attractive entry price.</p>
+<ul class="key-arguments"><li>The author upgraded the stock to Buy despite reducing the price target.</li><li>The entry price is viewed as more attractive even with a lower fair-value estimate.</li></ul>
 <div class="question"><strong>What to check</strong><p>Can eyewear margins hold up as the company invests in smart glasses?</p></div>
 <a href="https://seekingalpha.com/article/4978248-essilorluxottica-lower-price-target-but-finally-a-buy-rating-upgrade" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Amsterdam" data-view="Buy">
 <div class="meta">Amsterdam · ASML <time datetime="2026-12-10">10 Dec 2026</time></div>
 <h2>ASML</h2><b>Buy</b> Dhierin Bechai
-<p>Bechai maintains a positive view while identifying US policy as a bigger threat to the investment case than China itself.</p>
+<ul class="key-arguments"><li>The contributor maintains a constructive rating on ASML.</li><li>US policy and the scope of export restrictions remain important threats.</li></ul>
 <div class="question"><strong>What to check</strong><p>Which equipment sales and service contracts would be exposed to tighter US export rules?</p></div>
 <a href="https://seekingalpha.com/article/4976690-asml-buy-but-its-biggest-threat-is-not-china-its-washington" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Amsterdam" data-view="Cautious view">
 <div class="meta">Amsterdam · WKL <time datetime="2026-12-07">07 Dec 2026</time></div>
 <h2>Wolters Kluwer</h2><b>Cautious view</b> Valkyrie Trading Society
-<p>Valkyrie still sees disruption risk for the subscription software business as AI alternatives emerge.</p>
+<ul class="key-arguments"><li>The author sees disruption risk in recurring-revenue software.</li><li>AI alternatives could challenge existing subscription economics.</li></ul>
 <div class="question"><strong>What to check</strong><p>Look at renewal rates and pricing in legal and tax software. Is AI increasing revenue per customer or replacing paid seats?</p></div>
 <a href="https://seekingalpha.com/article/4975258-wolters-kluwer-still-consider-saaspocalypse-risks-real" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Paris" data-view="Cautious view">
 <div class="meta">Paris · TTE <time datetime="2026-12-02">02 Dec 2026</time></div>
 <h2>TotalEnergies</h2><b>Cautious view</b> IWA Research
-<p>IWA argues that record downstream cash generation is insufficient to make the potential return attractive relative to the risk.</p>
+<ul class="key-arguments"><li>Refining and downstream cash generation have been strong.</li><li>The contributor sees insufficient potential return relative to risk.</li></ul>
 <div class="question"><strong>What to check</strong><p>What happens to dividend coverage if refining margins revert to their historical average?</p></div>
 <a href="https://seekingalpha.com/article/4974081-totalenergies-record-downstream-cash-flow-doesnt-fix-an-unattractive-risk-reward" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Amsterdam" data-view="Buy">
 <div class="meta">Amsterdam · UNA <time datetime="2026-11-29">29 Nov 2026</time></div>
 <h2>Unilever</h2><b>Buy</b> Value Capital Research
-<p>The case combines strong emerging-market growth with a possible recovery in developed markets. Only the first driver is already visible to the author.</p>
+<ul class="key-arguments"><li>Emerging-market growth supports the author's positive view.</li><li>A developed-market recovery is a possible second driver, not an observed certainty.</li></ul>
 <div class="question"><strong>What to check</strong><p>Separate volume growth from price increases. Are developed-market volumes recovering?</p></div>
 <a href="https://seekingalpha.com/article/4972834-unilever-stock-strong-emerging-market-growth-and-potential-developed-market-recovery-make-it-buy" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Paris" data-view="Buy">
 <div class="meta">Paris · SU <time datetime="2026-11-27">27 Nov 2026</time></div>
 <h2>Schneider Electric</h2><b>Buy</b> Zbigniew Budzinski, CFA
-<p>Budzinski points to strength in electricity grids as a reason to own the shares.</p>
+<ul class="key-arguments"><li>The contributor sees demand for electricity-grid infrastructure as a key driver.</li><li>The grid business is the central reason for the positive rating.</li></ul>
 <div class="question"><strong>What to check</strong><p>Check whether grid orders are converting into sales and cash independently of data-centre spending.</p></div>
 <a href="https://seekingalpha.com/article/4972441-schneider-electric-the-grid-side-of-power-is-strong-buy" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Paris" data-view="Buy">
 <div class="meta">Paris · AI <time datetime="2026-11-24">24 Nov 2026</time></div>
 <h2>Air Liquide</h2><b>Buy</b> Mare Evidence Lab
-<p>Mare Evidence Lab sees two supports for its thesis in the new strategy and the €4 billion share buyback plan.</p>
+<ul class="key-arguments"><li>The new corporate plan supports the contributor's case.</li><li>The €4 billion repurchase programme is another element of the thesis.</li></ul>
 <div class="question"><strong>What to check</strong><p>Can free cash flow fund both the buyback and new industrial projects without putting pressure on debt?</p></div>
 <a href="https://seekingalpha.com/article/4971450-lair-liquide-the-new-strategic-plan-and-4-billion-buyback-strengthen-our-buy-thesis" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Amsterdam" data-view="Buy">
 <div class="meta">Amsterdam · PHIA <time datetime="2026-11-23">23 Nov 2026</time></div>
 <h2>Philips</h2><b>Buy</b> Mare Evidence Lab
-<p>Strong orders suggest future sales, while improving margins could turn more of those sales into earnings.</p>
+<ul class="key-arguments"><li>Strong incoming orders may translate into subsequent revenue.</li><li>Higher operating margins are part of the author's positive case.</li></ul>
 <div class="question"><strong>What to check</strong><p>Check order conversion and cash generation alongside reported margins.</p></div>
 <a href="https://seekingalpha.com/article/4971003-koninklijke-philips-strong-orders-and-improving-margins-support-our-buy-rating" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article>
 <article class="edition" data-city="Milan" data-view="Buy">
 <div class="meta">Milan · ENEL <time datetime="2026-11-17">17 Nov 2026</time></div>
 <h2>Enel</h2><b>Buy</b> Mare Evidence Lab
-<p>Mare Evidence Lab points to continued delivery from the grid business as the main reason to remain a buyer.</p>
+<ul class="key-arguments"><li>The regulated grid business continues to underpin the author's view.</li><li>The contributor maintains a positive rating on that basis.</li></ul>
 <div class="question"><strong>What to check</strong><p>Do regulated returns on network investment exceed the cost of financing the expansion?</p></div>
 <a href="https://seekingalpha.com/article/4969081-enel-the-grid-business-keeps-delivering-and-we-remain-buyers" target="_blank" rel="noopener noreferrer">Read the analysis ↗</a>
 </article></div>
-<p>Local tickers identify the Euronext listings. Contributors may discuss US depositary receipts or other share classes. Full articles may require a subscription. This dated selection is not a live feed or a consensus rating.</p>
+<p>Local tickers identify the Euronext listings. Contributors may discuss US depositary receipts or other share classes. Full articles may require a subscription. This dated selection is not a live feed or a consensus rating. For some recent articles only the month of publication could be verified.</p>
 </main>
 <script>
 const [market,view]=document.querySelectorAll('select');
