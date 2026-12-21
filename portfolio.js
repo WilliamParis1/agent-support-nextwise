@@ -20,7 +20,40 @@ const tone = n => n < 0 ? 'loss' : n>0 ? 'gain' : '';
 const histories = new Map(historyRows.map(([id,symbol,...rates])=>[id,{symbol,rates}]));
 const historyFor = name => histories.get(name.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g,''));
 const period = 0;
-const portfolioTotal = 204301.48;
+const positionsInCents = positions.map(([name,,,,,value]) => ({
+  name,
+  cents: Math.round(value * 100)
+}));
+const portfolioTotalCents = positionsInCents.reduce((total, row) => total + row.cents, portfolioCashCents);
+const portfolioTotal = portfolioTotalCents / 100;
+
+function renderUcitsCheck() {
+  const status = document.getElementById('ucits-status');
+  const details = document.getElementById('ucits-details');
+  if (!positionsInCents.length || !Number.isSafeInteger(portfolioTotalCents) || portfolioTotalCents <= 0 ||
+      !Number.isSafeInteger(portfolioCashCents) || portfolioCashCents < 0 ||
+      positionsInCents.some(({cents}) => !Number.isSafeInteger(cents) || cents < 0)) {
+    status.textContent = 'Données insuffisantes pour le contrôle';
+    return;
+  }
+  const weights = new Map();
+  for (const {name, cents} of positionsInCents) {
+    weights.set(name, (weights.get(name) ?? 0) + cents);
+  }
+  const sorted = [...weights].sort((a, b) => b[1] - a[1]);
+  const [largestName, largest] = sorted[0];
+  const aboveFive = sorted.filter(([, cents]) => cents * 20 > portfolioTotalCents);
+  const cumulative = aboveFive.reduce((total, [, cents]) => total + cents, 0);
+  const withinLimit = largest * 10 <= portfolioTotalCents && cumulative * 5 <= portfolioTotalCents * 2;
+  const percent = cents => format.format(cents / portfolioTotalCents * 100) + ' %';
+
+  status.textContent = withinLimit ? 'Seuils respectés sur les lignes' : 'Dépassement détecté';
+  status.classList.add(withinLimit ? 'gain' : 'loss');
+  details.textContent = 'Plus grande ligne : ' + largestName + ' · ' + percent(largest) +
+    ' (limite 10 %). Cumul des lignes au-dessus de 5 % : ' +
+    percent(cumulative) + ' (limite 40 %).';
+}
+renderUcitsCheck();
 const volRank = name => {
   const value = historyFor(name)?.rates[period];
   return typeof value === 'number' ? value : -1;

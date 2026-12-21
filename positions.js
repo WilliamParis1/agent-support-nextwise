@@ -1,4 +1,5 @@
 // Google Doc portefeuille, 21 décembre 2026, deuxième observation.
+const portfolioCashCents = 5271715;
 const positions = [
   ["Air Liquide",181.72,-0.25,12,189.02,2180.64,-87.6,-3.86],
   ["AM PEA USA Value",15.46,0.26,264,15.7,4081.44,-63.36,-1.53],
