@@ -10,17 +10,39 @@
 <script defer src="positions.js?v=2"></script>
 <script defer src="volatilite.js?v=2"></script>
 <script defer src="logos.js"></script>
-<script defer src="portfolio.js?v=8"></script>
+<script defer src="portfolio.js?v=9"></script>
 <link rel="stylesheet" href="menu.css?v=8">
 
 <link rel="stylesheet" href="compact.css?v=2">
 <script>if(location.hash==="#risque") location.replace("apt.html")</script>
 <style>
-.position-pie{margin:8px 0 18px;padding:14px 18px}.position-pie summary{cursor:pointer;font-size:17px;font-weight:700;color:var(--ink)}.position-pie>p{margin:6px 0 14px}.pie-layout{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.pie-layout figure{margin:0;position:sticky;top:12px;display:grid;justify-items:center;gap:14px}.pie-layout figure figcaption{font-size:13px;font-weight:600;text-align:center;min-height:44px}.pie-layout #position-pie-graphic{width:100%;max-width:610px;aspect-ratio:1;border-radius:50%;border:1px solid #d6dbe2;box-shadow:0 6px 18px #12345a1a}
-#position-pie-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
-.pie-position{display:grid;grid-template-columns:7px 31px minmax(0,1fr);align-items:center;text-align:left;gap:7px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 7px;min-height:58px;cursor:pointer;min-width:0}.pie-position:hover,.pie-position[aria-pressed=true]{border-color:#655374;background:#f1edf7;box-shadow:0 0 0 1px #655374}.pie-position .swatch{width:7px;height:34px;border-radius:3px}.pie-position img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:4px}.pie-position b{display:block;font-size:11px;line-height:1.35;overflow-wrap:anywhere}.pie-position small{display:block;font-size:11px;margin-top:3px;line-height:1.4;color:#68616b}
-@media(max-width:1000px){.pie-layout{grid-template-columns:1fr}.pie-layout figure{position:static}.pie-layout #position-pie-graphic{width:min(90vw,610px,100%)}}
-@media(max-width:500px){#position-pie-legend{grid-template-columns:1fr}.position-pie{padding:10px}.pie-position b,.pie-position small{font-size:12px}}
+.position-pie{margin:8px 0 18px;padding:14px 18px}
+.position-pie summary{cursor:pointer;font-size:17px;font-weight:700;color:var(--ink)}
+.position-pie>p{margin:6px 0 14px}
+.pie-layout{display:grid;gap:18px}
+.pie-layout figure{margin:0;display:grid;justify-items:center;gap:12px}
+.pie-layout figure figcaption{font-size:13px;font-weight:600;text-align:center;min-height:36px}
+.pie-layout #position-pie-graphic{position:relative;width:100%;max-width:760px;aspect-ratio:1;border-radius:50%;border:1px solid #d6dbe2;box-shadow:0 6px 18px #12345a1a;cursor:pointer;isolation:isolate}
+.pie-logo{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:var(--size);aspect-ratio:1;padding:2px;border:1px solid #ffffffb3;border-radius:18%;background:white;box-shadow:0 2px 6px #0003;transition:opacity .15s,filter .15s,transform .15s;z-index:1}
+.pie-logo img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;border-radius:12%}
+#position-pie-graphic.has-active .pie-logo:not(.active){opacity:.42;filter:grayscale(.8)}
+.pie-logo.active{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 0 0 3px #fff,0 0 14px 5px #fff9;z-index:3}
+.pie-logo:focus-visible{outline:2px solid #332744;outline-offset:3px}
+.pie-readout{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;max-width:280px;padding:clamp(7px,1.5vw,16px);border:1px solid #fff9;border-radius:14px;background:#fffcf4f5;box-shadow:0 4px 20px #39354c2b;color:var(--ink);text-align:center;pointer-events:none}
+.pie-readout[hidden]{display:none}
+.pie-readout b{display:block;font-size:clamp(9px,1.35vw,15px);overflow-wrap:anywhere;line-height:1.25}
+.pie-readout strong{display:block;font-size:clamp(19px,4vw,36px);line-height:1.2;margin:4px 0 0;color:#443950}
+.pie-readout small{display:block;font-size:clamp(9px,1.2vw,12px);line-height:1.3}
+#position-pie-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:stretch}
+.pie-position{display:grid;grid-template-columns:7px 31px minmax(0,1fr);align-items:center;text-align:left;gap:7px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 7px;min-height:58px;cursor:pointer;min-width:0}
+.pie-position:hover,.pie-position.active,.pie-position[aria-pressed=true]{border-color:#655374;background:#f1edf7;box-shadow:0 0 0 1px #655374}
+.pie-position .swatch{width:7px;height:34px;border-radius:3px}
+.pie-position img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:4px}
+.pie-position b{display:block;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.pie-position small{display:block;font-size:11px;margin-top:3px;line-height:1.4;color:#68616b}
+@media(max-width:850px){#position-pie-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){#position-pie-legend{grid-template-columns:1fr}.position-pie{padding:10px}.pie-position b,.pie-position small{font-size:12px}.pie-logo{padding:1px;border-width:1px}.pie-readout{border-radius:8px}}
+@media(prefers-reduced-motion:reduce){.pie-logo{transition:none}}
 </style>
 </head>
 <body>
@@ -70,9 +92,9 @@
 </div>
 <details class="position-pie edition" open>
 <summary>Répartition des 32 positions</summary>
-<p>Poids des positions dans les titres investis, hors liquidités. Sélectionnez une ligne pour isoler sa part.</p>
+<p>Survolez une part ou son logo pour afficher son poids dans le portefeuille total (liquidités comprises). Cliquez pour conserver la sélection, puis cliquez à nouveau pour l’enlever. Les surfaces représentent uniquement les titres investis.</p>
 <div class="pie-layout">
-  <figure><div id="position-pie-graphic" role="img" aria-label="Camembert de répartition des 32 positions"></div><figcaption id="position-pie-caption">Total des titres investis : 151 584,33 €</figcaption></figure>
+  <figure><div id="position-pie-graphic" role="group" aria-label="Camembert interactif de répartition des 32 positions"></div><figcaption id="position-pie-caption" aria-live="polite">Total des titres investis : 151 584,33 €</figcaption></figure>
   <div id="position-pie-legend" aria-label="Positions et logos"></div>
 </div>
 </details>

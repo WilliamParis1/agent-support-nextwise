@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Changements · Synapse Capital</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="menu.css?v=8"><link rel="stylesheet" href="compact.css?v=2"><style>
-.comparison-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.comparison-grid article{border:1px solid var(--border);border-radius:8px;padding:12px}.comparison-grid h3{margin:0 0 8px;font-size:14px}.observation{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}.observation span{color:var(--muted);font-size:12px}.comparison-grid p{text-align:right;font-size:15px;font-weight:bold;margin:8px 0 0}.allocation-row{display:grid;grid-template-columns:48px minmax(0,1fr) 100px;align-items:center;gap:10px;margin:12px 0}.allocation-bar{height:20px;background:#ffdc99;border-radius:4px;overflow:hidden}.allocation-bar i{display:block;background:#655374;height:100%}.alloc-legend{display:flex;gap:18px;font-size:12px}.alloc-legend span:first-child{color:#655374}.alloc-legend span:last-child{color:#9c6226}.table-wrap{overflow:auto}.table-wrap table{min-width:800px}.table-wrap th:first-child{text-align:left}.table-wrap td,.table-wrap th{white-space:nowrap}.table-wrap thead{display:table-header-group}.table-wrap tr{display:table-row}.table-wrap td,.table-wrap th{display:table-cell;padding:9px;text-align:right}.table-wrap tbody th{text-align:left}.table-wrap td:before{display:none}.table-wrap tbody tr{border-top:1px solid var(--border)}
+.changes-table{overflow:auto;max-width:100%}
+.changes-table table{min-width:670px;width:100%;border-collapse:collapse}
+.changes-table thead{display:table-header-group}
+.changes-table tr{display:table-row;border:0}
+.changes-table th,.changes-table td{display:table-cell;padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;line-height:1.45}
+.changes-table th{font-size:11px;color:#51495c}
+.changes-table tbody th{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.changes-table td{font-size:13px}
+.changes-table td::before{display:none}
+.changes-table .delta{text-align:right;white-space:nowrap;font-weight:700;color:#a03939}
+.changes-table .action{white-space:nowrap;color:#a03939;font-weight:700}
+.changes-table .action small{font-weight:400;color:#68616b;font-size:11px}
+.changes-table .comment{width:44%;font-size:12px;color:#51495c}
+.changes-note{font-size:12px;line-height:1.5;margin:12px 0 0}
+@media(max-width:700px){.changes-table th,.changes-table td{padding:9px 7px}.changes-table .comment{font-size:12px}}
 </style></head><body><header class="site-menu">
   <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
   <nav aria-label="Navigation principale">
@@ -14,32 +28,23 @@
     <a href="seeking-alpha.html" lang="en"><svg aria-hidden="true"><use href="assets/research.svg#research"/></svg>Seeking Alpha</a>
   </nav>
 </header>
-<main class="workspace-layout"><h1>Changements du portefeuille</h1>
-<p>21 décembre 2026 · première et deuxième observations</p>
-<section class="overview" aria-label="Résumé des mouvements"><div>Lignes allégées<strong>9</strong></div><div>Achats / nouvelles lignes<strong>0</strong></div><div>Sorties complètes<strong>0</strong></div><div>Liquidités<strong>+36 933,68 €</strong></div></section>
-<section class="edition"><h2>Évolution de la valorisation</h2>
-<div class="comparison-grid">
-<article><h3>Valeur totale</h3><div class="observation"><span>Avant</span><strong>204 203,35 €</strong></div><div class="observation"><span>Après</span><strong>204 301,48 €</strong></div><p class="gain">+98,13 €</p></article>
-<article><h3>Titres</h3><div class="observation"><span>Avant</span><strong>188 419,88 €</strong></div><div class="observation"><span>Après</span><strong>151 584,33 €</strong></div><p class="loss">-36 835,55 €</p></article>
-<article><h3>Liquidités</h3><div class="observation"><span>Avant</span><strong>15 783,47 €</strong></div><div class="observation"><span>Après</span><strong>52 717,15 €</strong></div><p class="gain">+36 933,68 €</p></article>
-<article><h3>Performance depuis l'apport</h3><div class="observation"><span>Avant</span><strong>+2,10 %</strong></div><div class="observation"><span>Après</span><strong>+2,15 %</strong></div><p class="gain">+0,05 point</p></article>
-</div>
-<h3>Allocation du capital</h3>
-<div class="allocation-row"><span>Avant</span><div class="allocation-bar" aria-label="Titres 92,27 %, liquidités 7,73 %"><i style="width:92.27%"></i></div><strong>7,73 % cash</strong></div>
-<div class="allocation-row"><span>Après</span><div class="allocation-bar" aria-label="Titres 74,20 %, liquidités 25,80 %"><i style="width:74.20%"></i></div><strong>25,80 % cash</strong></div>
-<div class="alloc-legend"><span>■ Titres</span><span>■ Liquidités</span></div>
+<main class="workspace-layout">
+<h1>Changements du portefeuille</h1>
+<p>21 décembre 2026 · Entre les deux relevés : 9 allègements, aucun achat net ni sortie complète.</p>
+<section class="edition">
+<div class="changes-table" tabindex="0" role="region" aria-label="Mouvements du portefeuille"><table>
+<thead><tr><th>Titre</th><th>Décision</th><th>Quantité avant → après</th><th class="delta">Variation</th><th>Commentaire · motif possible</th></tr></thead>
+<tbody>
+<tr><th scope="row">MSCI Wld Hlth US A</th><td class="action">Vente partielle<small>Allègement net</small></td><td>2 025 → 517</td><td class="delta">−1 508</td><td class="comment">Prise de bénéfices possible après +26,45 % sur 6 mois (APT) ; exposition santé fortement réduite.</td></tr>
+<tr><th scope="row">SPIE</th><td class="action">Vente partielle<small>Allègement net</small></td><td>197 → 84</td><td class="delta">−113</td><td class="comment">Réduction possible du risque industriel : 6,85 % de contribution au risque pour 4,69 % du capital (APT).</td></tr>
+<tr><th scope="row">LEONARDO</th><td class="action">Vente partielle<small>Allègement net</small></td><td>156 → 71</td><td class="delta">−85</td><td class="comment">Prise de bénéfices et réduction du risque possibles : +21,38 % sur la ligne et 8,18 % de contribution au risque (APT).</td></tr>
+<tr><th scope="row">DASSAULT AVIATION</th><td class="action">Vente partielle<small>Allègement net</small></td><td>25 → 12</td><td class="delta">−13</td><td class="comment">Prise de bénéfices possible (+20,09 % sur la ligne) et diminution de l’exposition aéronautique.</td></tr>
+<tr><th scope="row">PRYSMIAN</th><td class="action">Vente partielle<small>Allègement net</small></td><td>78 → 39</td><td class="delta">−39</td><td class="comment">Réduction du risque plausible : 8,46 % de contribution à la volatilité, pour seulement 4 % du capital (APT).</td></tr>
+<tr><th scope="row">AM PEA USA Value</th><td class="action">Vente partielle<small>Allègement net</small></td><td>500 → 264</td><td class="delta">−236</td><td class="comment">Réduction possible de l’exposition aux actions américaines « value » et libération de liquidités ; ligne à −1,53 %.</td></tr>
+<tr><th scope="row">THALES</th><td class="action">Vente partielle<small>Allègement net</small></td><td>18 → 11</td><td class="delta">−7</td><td class="comment">Prise de bénéfices possible (+20,00 % sur la ligne) et diminution de l’exposition défense.</td></tr>
+<tr><th scope="row">L&amp;G Cyber Security</th><td class="action">Vente partielle<small>Allègement net</small></td><td>100 → 72</td><td class="delta">−28</td><td class="comment">Prise de bénéfices possible : la ligne affiche +40,21 % depuis l’achat.</td></tr>
+<tr><th scope="row">AMUNDI ETF W WATER</th><td class="action">Vente partielle<small>Allègement net</small></td><td>50 → 30</td><td class="delta">−20</td><td class="comment">Réduction de l’exposition à l’eau et libération de liquidités ; motif propre à la ligne non documenté.</td></tr>
+</tbody></table></div>
+<p class="changes-note">Motifs non confirmés : commentaires interprétatifs à partir des deux relevés du 21 décembre et du <a href="apt.html">rapport APT du 18 décembre</a>, antérieur aux mouvements. Les quantités indiquent des variations nettes, pas des ordres d’exécution. Les performances « sur la ligne » proviennent du dernier relevé.</p>
 </section>
-<section class="edition"><h2>9 diminutions de quantité</h2><p>32 positions avant et après : 23 quantités inchangées. Aucun ordre d’achat ni sortie complète n’est déduit des relevés.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Changements de quantité et de valeur"><table><thead><tr><th>Titre</th><th>Qté avant</th><th>Qté après</th><th>Variation</th><th>Valeur avant</th><th>Valeur après</th><th>Écart de valeur</th></tr></thead><tbody>
-<tr><th scope="row">MSCI Wld Hlth US A</th><td>2 025</td><td>517</td><td class="loss">-1 508</td><td>11 834,10 €</td><td>3 032,21 €</td><td class="loss">-8 801,89 €</td></tr>
-<tr><th scope="row">SPIE</th><td>197</td><td>84</td><td class="loss">-113</td><td>9 526,92 €</td><td>4 060,56 €</td><td class="loss">-5 466,36 €</td></tr>
-<tr><th scope="row">LEONARDO</th><td>156</td><td>71</td><td class="loss">-85</td><td>9 282,00 €</td><td>4 240,12 €</td><td class="loss">-5 041,88 €</td></tr>
-<tr><th scope="row">DASSAULT AVIATION</th><td>25</td><td>12</td><td class="loss">-13</td><td>9 065,00 €</td><td>4 360,80 €</td><td class="loss">-4 704,20 €</td></tr>
-<tr><th scope="row">PRYSMIAN</th><td>78</td><td>39</td><td class="loss">-39</td><td>8 271,90 €</td><td>4 124,25 €</td><td class="loss">-4 147,65 €</td></tr>
-<tr><th scope="row">AM PEA USA Value</th><td>500</td><td>264</td><td class="loss">-236</td><td>7 730,00 €</td><td>4 081,44 €</td><td class="loss">-3 648,56 €</td></tr>
-<tr><th scope="row">THALES</th><td>18</td><td>11</td><td class="loss">-7</td><td>5 005,80 €</td><td>3 062,40 €</td><td class="loss">-1 943,40 €</td></tr>
-<tr><th scope="row">L&amp;G Cyber Security</th><td>100</td><td>72</td><td class="loss">-28</td><td>5 640,00 €</td><td>4 018,32 €</td><td class="loss">-1 621,68 €</td></tr>
-<tr><th scope="row">AMUNDI ETF W WATER</th><td>50</td><td>30</td><td class="loss">-20</td><td>3 729,50 €</td><td>2 230,80 €</td><td class="loss">-1 498,70 €</td></tr>
-</tbody></table></div><p>Les écarts de valorisation reflètent les changements de quantité et de cours ; ils ne correspondent pas aux prix d’exécution des ventes. Les quantités sont des changements nets entre deux relevés, pas un journal d’ordres.</p></section>
-<p>Sources : portefeuille publié lors de la première observation du 21 décembre et relevé « Portfolio 21 Dec 2eme observation » fourni pour la seconde.</p>
-<p><a href="portfolio.html">Consulter le portefeuille actuel →</a></p></main></body></html>
+</main></body></html>
