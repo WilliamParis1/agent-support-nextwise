@@ -1,4 +1,5 @@
 const icons = {
+  engage: '<svg viewBox="0 0 48 48"><path d="M24 42 7 26a11 11 0 0 1 16-15l1 2 1-2a11 11 0 0 1 16 15Z" fill="#ffe8e6" stroke="#d84f55" stroke-width="2.5" stroke-linejoin="round"/><path d="m15 25 6 6 12-14" fill="none" stroke="#315dce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   research: '<svg viewBox="0 0 48 48"><rect x="9" y="5" width="26" height="36" rx="4" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="M15 15h14M15 22h14M15 29h8" stroke="#315dce" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="34" r="8" fill="#fff" stroke="#e9a323" stroke-width="3"/><path d="m40 40 5 5" stroke="#e9a323" stroke-width="3" stroke-linecap="round"/></svg>',
   share: '<svg viewBox="0 0 48 48"><path d="M12 24a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM36 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM36 46a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="m17 16 13-6M17 21l13 15" stroke="#e9a323" stroke-width="3" stroke-linecap="round"/></svg>',
   conversation: '<svg viewBox="0 0 48 48"><path d="M6 9a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H19l-9 7v-7a5 5 0 0 1-4-5Z" fill="#e9f2ff" stroke="#315dce" stroke-width="2.5"/><path d="M14 15h16M14 21h11" stroke="#315dce" stroke-width="2.5" stroke-linecap="round"/><path d="M26 34h8l7 6v-8a5 5 0 0 0 2-4v-3" fill="#fff4da" stroke="#e9a323" stroke-width="2.5" stroke-linejoin="round"/></svg>',
@@ -8,9 +9,10 @@ const icons = {
 };
 
 const priorities = [
+  ['Liker, épingler puis commenter tous les posts', 'Commencer par parcourir tous les posts des chats public et privé du club. Liker chaque post et l’épingler. Ensuite, revenir sur chaque post pour y ajouter un commentaire pertinent. Terminer ces actions avant d’ouvrir les outils du Dashboard, notamment APTimum, StarQube et Waldata.'],
   ['Publier une analyse sourcée', 'Choisir une information récente qui a influencé les cours en Europe, vérifier sa source et sa date, rédiger une analyse dans un ton d’étudiant, joindre un visuel ou un document utile, puis la publier dans le chat public du club.'],
   ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une publication dans « Actus », « En Savoir Plus » ou « Apprendre », cliquer sur « Repartager », puis choisir le mur du club. Au moment du repartage, ajouter une opinion générale qui va dans le même sens que la publication. Il n’est pas nécessaire d’ouvrir un autre site ni de faire des recherches approfondies : une réaction personnelle et cohérente suffit.'],
-  ['Faire vivre les discussions du club', 'Lire chaque publication dans les chats public et privé, puis commenter avec une question, une source, un risque ou un argument précis. Répondre aux commentaires qui peuvent faire avancer l’échange.'],
+  ['Répondre aux échanges du club', 'Après les commentaires publiés sur les posts, revenir dans les chats public et privé pour lire les réponses reçues. Répondre aux questions et apporter une précision, un argument ou une source lorsque cela aide la discussion.'],
   ['Explorer les outils du Dashboard', 'Commencer dans l’onglet « Mon Club » et ouvrir le Dashboard du club, pas celui du profil individuel. Dans ce Dashboard, ouvrir APTimum, cliquer sur « Perf VS Risk Map », puis quitter l’outil pour revenir au Dashboard du club. Ouvrir ensuite les deux derniers PDF proposés dans APTimum, puis quitter l’outil. Revenir au Dashboard du club, ouvrir StarQube puis quitter sa page. Enfin, ouvrir Waldata, cliquer sur « Divergence », puis revenir en arrière pour quitter cette page.', 'https://m-nextwise.symex.be/club-dashboard'],
   ['Questionner les choix du portefeuille', 'Dans le chat privé, demander aux membres quels titres ils proposent d’ajouter ou de retirer. Pour chaque idée, demander le motif, le secteur, les risques et les éléments qui permettraient de la vérifier.'],
   ['Échanger avec les membres en privé', 'Envoyer un message NextWise à chaque autre membre pour solliciter son avis sur une contribution ou une question du club. Donner le lien ou le sujet, préciser le retour attendu et partager les réponses utiles dans la discussion collective.']
@@ -22,7 +24,7 @@ const followerTasks = [
   ['Écrire aux membres du club', 'Envoyer un message privé NextWise à chaque membre du club en faisant référence à une publication publique précise. Ajouter une réaction personnelle ou un élément de contexte utile, puis poursuivre l’échange si le membre répond. Ne pas solliciter de décision sur les titres du portefeuille.']
 ];
 
-function populateList(root, items) {
+function populateList(root, items, iconKeys) {
   if (!root) return;
   items.forEach(([title, detail, actionUrl], index) => {
     const item = document.createElement('li');
@@ -32,7 +34,7 @@ function populateList(root, items) {
     const description = document.createElement('p');
     illustration.className = 'task-illustration';
     illustration.setAttribute('aria-hidden', 'true');
-    illustration.innerHTML = icons[['research', 'share', 'conversation', 'dashboard', 'portfolio', 'message'][index]];
+    illustration.innerHTML = icons[iconKeys[index]];
     content.className = 'task-content';
     heading.textContent = title;
     description.textContent = detail;
@@ -51,5 +53,5 @@ function populateList(root, items) {
   });
 }
 
-populateList(document.getElementById('member-lists'), priorities);
-populateList(document.getElementById('follower-tasks'), followerTasks);
+populateList(document.getElementById('member-lists'), priorities, ['engage', 'research', 'share', 'conversation', 'dashboard', 'portfolio', 'message']);
+populateList(document.getElementById('follower-tasks'), followerTasks, ['share', 'engage', 'message']);
