@@ -9,7 +9,12 @@ import hashlib
 import io
 import json
 from pathlib import Path
-from automation.daily import normalize
+import unicodedata
+
+
+def normalize(value):
+    normalized = unicodedata.normalize("NFKD", value.lower().strip())
+    return "".join(char for char in normalized if not unicodedata.combining(char))
 
 ROOT = Path(__file__).resolve().parents[1]
 SUFFIXES = {'Paris': '.PA', 'Amsterdam': '.AS', 'Milan': '.MI', 'Oslo': '.OL',

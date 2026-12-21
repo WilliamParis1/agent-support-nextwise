@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeadf">
-  <meta name="description" content="Mr Synapse : le point quotidien du club sur les marchés et les actifs de la compétition Nextwise.">
-  <title>Synapse Capital — Mr Synapse</title>
+  <meta name="description" content="Le prompt macroéconomique de Synapse Capital et les accès NextWise.">
+  <title>Home · Synapse Capital</title>
   <link rel="stylesheet" href="style.css?v=nw1">
-  <script src="script.js" defer></script>
-  <script src="character.js" defer></script>
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
 <link rel="stylesheet" href="menu.css?v=8">
 </head>
 <body>
   <header class="site-menu">
   <a href="./"><img src="assets/synapse-capital.svg" alt="Accueil Synapse Capital"></a>
   <nav aria-label="Navigation principale">
-    <a href="./" aria-current="page"><svg aria-hidden="true"><use href="assets/menu.svg#carnet"/></svg>Carnet</a>
+    <a href="./" aria-current="page"><span aria-hidden="true">🏠</span> Home</a>
     <a href="portfolio.html"><svg aria-hidden="true"><use href="assets/menu.svg#portfolio"/></svg>Portfolio</a>
     <a href="changements.html"><span class="changes-icon" aria-hidden="true">↕</span>Changements</a>
     <a href="apt.html"><svg aria-hidden="true"><use href="assets/apt.svg#apt"/></svg>Rapport APT</a>
@@ -25,43 +25,28 @@
     <a href="seeking-alpha.html" lang="en"><svg aria-hidden="true"><use href="assets/research.svg#research"/></svg>Seeking Alpha</a>
   </nav>
 </header>
-  <div class="workspace-layout">
-  <div class="nextwise-access"><a href="https://m-nextwise.symex.be/login" target="_blank" rel="noopener noreferrer" aria-label="Se connecter à NextWise (nouvel onglet)"><img src="assets/nextwise.svg" width="36" height="44" alt="">Se connecter à NextWise <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-  <main class="home">
-    <section class="daily-section" id="daily-content" aria-labelledby="daily-heading">
-      <h1 id="daily-heading" class="sr-only">Les points de marché du jour et de la veille</h1>
-      <div class="edition-grid">
-        <article class="edition today" id="today-edition" aria-labelledby="today-heading">
-          <div class="edition-header"><h2 id="today-heading">Aujourd’hui</h2></div>
-          <p class="report-date" data-date></p><p class="edition-status" data-status role="status">Chargement du point…</p>
-          <p class="report-text" data-text hidden></p>
-          <div class="brief-actions" data-actions><a class="primary-button" data-pdf aria-label="Télécharger le PDF" aria-disabled="true">PDF ↓</a><button class="copy-button" data-copy type="button" disabled aria-label="Copier le texte" title="Copier le texte">Copier</button><a class="text-link" data-evidence download hidden>Sources</a></div>
-          <span class="sr-only" id="daily-analysis" data-analysis-status></span>
-        </article>
-        <article class="edition" id="previous-edition" aria-labelledby="previous-heading">
-          <div class="edition-header"><h2 id="previous-heading">La veille</h2></div>
-          <p class="report-date" data-date></p><p class="edition-status" data-status role="status">Chargement du point…</p>
-          <p class="report-text" data-text hidden></p>
-          <div class="brief-actions" data-actions><a class="primary-button" data-pdf aria-label="Télécharger le PDF" aria-disabled="true">PDF ↓</a><button class="copy-button" data-copy type="button" disabled aria-label="Copier le texte" title="Copier le texte">Copier</button><a class="text-link" data-evidence download hidden>Sources</a></div>
-          <span class="sr-only" data-analysis-status></span>
-        </article>
-      </div>
-    </section>
-    <section class="conversation-section" id="conversation" aria-label="Mr Synapse"><div class="conversation-panel">
-
-    <div class="professor-scene" id="professor-scene" data-state="awake">
-      <div class="speech-bubble"><p id="professor-speech" role="status" aria-live="polite" aria-atomic="true">Bonjour ! Moi, c’est Mr Synapse.</p><span class="speech-cursor" aria-hidden="true"></span></div>
-      <div class="room-window" aria-hidden="true"><span></span></div>
-      <div class="room-lamp" aria-hidden="true"></div>
-      <div class="room-books" aria-hidden="true"></div>
-      <div class="room-plant" aria-hidden="true"></div>
-      <div class="professor-floor" aria-hidden="true"></div>
-      <img id="professor" class="professor" src="assets/professor.png" width="320" height="320" alt="Mr Synapse, personnage en pixel art avec des lunettes, une moustache et une baguette de professeur.">
-      <div id="professor-pose" class="professor-pose" role="img" aria-label="Mr Synapse" hidden></div>
+<main class="workspace-layout synapse-home">
+  <section class="macro-hero" aria-labelledby="prompt-heading">
+    <canvas id="macro-wave" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 id="prompt-heading">Prompt du jour</h1>
+      <p>Analyse macroéconomique de Synapse Capital</p>
     </div>
-    <div class="character-actions"><button id="character-toggle" type="button" disabled>Bonne nuit</button></div>
-    </div></section>
-  </main>
+    <span class="wave-formula" aria-hidden="true">f(x,y,t) = sin(k₁x − ωt) + cos(k₂y + ωt)</span>
+  </section>
+  <section class="edition prompt-card" aria-label="Prompt à copier">
+    <label for="daily-prompt">À coller dans votre IA</label>
+    <textarea id="daily-prompt" rows="7" readonly>Ouvre https://agent-support-nextwise.vercel.app/prompt.html et lis le prompt complet, le contexte agrégé et les ressources indiquées. Vérifie les dernières informations macroéconomiques et rédige un rapport PDF en français sur leurs effets possibles pour Synapse Capital. Ne consulte pas les pages de positions et ne cite aucun titre, émetteur, fonds, ticker, ISIN, ordre ni quantité du portefeuille. Donne les dates et les liens des sources. Si tu ne peux pas ouvrir la page, demande-moi d’en coller le contenu. Si tu ne peux pas produire de PDF, fournis un rapport prêt à exporter.</textarea>
+    <div class="prompt-actions">
+      <button id="copy-prompt" type="button">Copier le prompt</button>
+      <a href="prompt.html">Voir le prompt complet et les sources</a>
+      <span id="copy-status" role="status"></span>
+    </div>
+  </section>
+  <div class="nextwise-access home-access" aria-label="Accès NextWise">
+    <a href="https://m-nextwise.symex.be/login"><img src="assets/nextwise.svg" width="28" height="32" alt="">Se connecter à NextWise Web</a>
+    <a id="nextwise-app" href="https://www.nextwise.fr/" hidden><img src="assets/nextwise.svg" width="28" height="32" alt="">Ouvrir l’app NextWise</a>
   </div>
+</main>
 </body>
 </html>
