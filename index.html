@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeadf">
-  <meta name="description" content="Le prompt macroéconomique de Synapse Capital et les accès NextWise.">
+  <meta name="description" content="Les accès NextWise et les informations de Synapse Capital.">
   <title>Home · Synapse Capital</title>
   <link rel="stylesheet" href="style.css?v=nw1">
   <link rel="stylesheet" href="home.css">
@@ -37,11 +37,9 @@
     <span class="wave-formula" aria-hidden="true">f(x,y,t) = sin(k₁x − ωt) + cos(k₂y + ωt)</span>
   </section>
   <section class="edition prompt-card" aria-label="Prompt à copier">
-    <label for="daily-prompt">À coller dans votre IA</label>
-    <textarea id="daily-prompt" rows="7" readonly>Ouvre https://agent-support-nextwise.vercel.app/prompt.html et lis le prompt complet, le contexte agrégé et les ressources indiquées. Vérifie les dernières informations macroéconomiques et rédige un rapport PDF en français sur leurs effets possibles pour Synapse Capital. Ne consulte pas les pages de positions et ne cite aucun titre, émetteur, fonds, ticker, ISIN, ordre ni quantité du portefeuille. Donne les dates et les liens des sources. Si tu ne peux pas ouvrir la page, demande-moi d’en coller le contenu. Si tu ne peux pas produire de PDF, fournis un rapport prêt à exporter.</textarea>
+    <textarea id="daily-prompt" rows="7" aria-label="Prompt macroéconomique à copier" readonly>Rédige un rapport macroéconomique en français, daté à l’heure de Paris, sur les informations des dernières 72 heures susceptibles d’affecter un portefeuille européen diversifié. Après un week-end ou un jour férié, couvre la dernière séance pertinente. Vérifie les dates de publication, distingue les données annoncées des attentes et cite les liens utilisés. Retenez jusqu’à trois événements et expliquez pour chacun le fait chiffré, le canal de transmission, le sens possible de l’impact et ce qui pourrait infirmer cette lecture. Ajoute les prochains événements à surveiller. Produis un PDF de deux pages maximum, ou un rapport prêt à exporter. Ne consulte pas les pages de positions ou d’ordres. Ne cite aucun nom de titre, d’émetteur ou de fonds détenu, ni ticker, ISIN, quantité, transaction ou poids par ligne.</textarea>
     <div class="prompt-actions">
       <button id="copy-prompt" type="button">Copier le prompt</button>
-      <a href="prompt.html">Voir le prompt complet et les sources</a>
       <span id="copy-status" role="status"></span>
     </div>
   </section>
