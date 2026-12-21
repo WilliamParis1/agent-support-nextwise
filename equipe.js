@@ -17,12 +17,9 @@ const priorities = [
 ];
 
 const followerTasks = [
-  ['Publier une analyse sourcée', 'Choisir une information récente qui a influencé les cours en Europe, vérifier sa source et sa date, rédiger une analyse dans un ton d’étudiant, joindre un visuel ou un document utile, puis la publier en commentaire sous une publication du club dans le chat public, si votre accès le permet.'],
   ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une information de « Actus », « En Savoir Plus » ou « Apprendre », puis la republier avec une opinion personnelle expliquant comment elle pourrait influencer les marchés.'],
   ['Commenter et relayer les publications du club', 'Pour chaque publication publique du club, cliquer sur « J’aime », l’épingler et ajouter un commentaire pertinent. Repartager toutes les publications dans la limite autorisée par NextWise et, à chaque repartage, ajouter votre opinion sur le sujet.'],
-  ['Explorer les outils du Dashboard', 'Dans le Dashboard NextWise, ouvrir APTimum, StarQube et Waldata si votre compte y donne accès. Pour chacun, consulter les données et résultats affichés, puis transmettre à un membre du club un constat utile et une question à vérifier. Si un outil est inaccessible, demander à un membre de vous en résumer les résultats.'],
-  ['Interroger le club sur le portefeuille', 'Contacter un membre du club par messagerie NextWise pour demander quels titres il serait pertinent d’ajouter ou de retirer. Demander le raisonnement, le secteur concerné, les risques et une source permettant d’examiner la proposition.'],
-  ['Échanger en privé avec les membres', 'Envoyer aux membres du club un message personnel au sujet d’une publication ou d’une analyse : inclure le lien, poser une question précise et demander un avis argumenté. Partager ensuite les retours utiles avec le club, en respectant la confidentialité des échanges.']
+  ['Écrire aux membres du club', 'Envoyer un message privé NextWise à chaque membre du club en faisant référence à une publication publique précise. Ajouter une réaction personnelle ou un élément de contexte utile, puis poursuivre l’échange si le membre répond. Ne pas solliciter de décision sur les titres du portefeuille.']
 ];
 
 function populateList(root, items) {
