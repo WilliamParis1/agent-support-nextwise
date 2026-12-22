@@ -19,8 +19,8 @@ const priorities = [
 ];
 
 const followerTasks = [
-  ['Repartager une information avec son opinion', 'Dans « Mes Infos », choisir une publication dans « Actus », « En Savoir Plus » ou « Apprendre », cliquer sur « Repartager », puis choisir le mur du club. Au moment du repartage, ajouter une opinion générale qui va dans le même sens que la publication. Il n’est pas nécessaire d’ouvrir un autre site ni de faire des recherches approfondies : une réaction personnelle et cohérente suffit.'],
-  ['Commenter et relayer les publications du club', 'Pour chaque publication publique du club, cliquer sur « J’aime », l’épingler dans « Dossier pour épingler » en suivant la procédure d’épinglage du chat public et ajouter un commentaire pertinent. Repartager toutes les publications uniquement sur le mur du club, dans la limite autorisée par NextWise et, à chaque repartage, ajouter votre opinion sur le sujet.'],
+  ['Repartager les publications du club sur votre propre mur', 'Pour chaque publication publique de Synapse Capital, cliquez sur « Repartager » et sélectionnez votre mur personnel. Ajoutez votre avis sur la publication, puis vérifiez la destination avant de confirmer le repartage. Respectez les limites de partage de NextWise.'],
+  ['Commenter et épingler les publications du club', 'Pour chaque publication publique du club, cliquer sur « J’aime », l’épingler dans « Dossier pour épingler » en suivant la procédure d’épinglage du chat public et ajouter un commentaire pertinent.'],
   ['Écrire aux membres du club', 'Suivre la procédure de messagerie décrite dans « Échanger avec les membres en privé » pour envoyer un message privé NextWise à chaque membre du club en faisant référence à une publication publique précise. Ajouter une réaction personnelle ou un élément de contexte utile, puis poursuivre l’échange si le membre répond. Ne pas solliciter de décision sur les titres du portefeuille.']
 ];
 
