@@ -20,7 +20,7 @@ const priorities = [
 
 const followerTasks = [
   ['Repartager les publications du club sur votre propre mur', 'Pour chaque publication publique de Synapse Capital, cliquez sur « Repartager » et sélectionnez votre mur personnel. Ajoutez votre avis sur la publication, puis vérifiez la destination avant de confirmer le repartage. Respectez les limites de partage de NextWise.'],
-  ['Commenter et épingler les publications du club', 'Pour chaque publication publique du club, cliquer sur « J’aime », l’épingler dans « Dossier pour épingler » en suivant la procédure d’épinglage du chat public et ajouter un commentaire pertinent.'],
+  ['Vérifier les mentions « J’aime » et épingler tous les posts dans un dossier privé', 'Parcourez toutes les publications publiques de Synapse Capital. Pour chacune, vérifiez que « J’aime » est actif et cliquez dessus uniquement si nécessaire. Choisissez un de vos dossiers privés personnels et épinglez-y chaque publication qui n’y figure pas encore. N’utilisez aucun dossier du club. Ajoutez un commentaire pertinent à chaque publication. Enfin, vérifiez que chaque post porte votre mention « J’aime » et figure dans le dossier privé choisi.'],
   ['Écrire aux membres du club', 'Suivre la procédure de messagerie décrite dans « Échanger avec les membres en privé » pour envoyer un message privé NextWise à chaque membre du club en faisant référence à une publication publique précise. Ajouter une réaction personnelle ou un élément de contexte utile, puis poursuivre l’échange si le membre répond. Ne pas solliciter de décision sur les titres du portefeuille.']
 ];
 
