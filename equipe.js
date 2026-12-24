@@ -12,6 +12,7 @@ const priorities = [
   ['Publier une analyse sourcée', 'Dans le chat public du club, joindre le visuel ou le document validé à l’analyse approuvée. Vérifier la présence de la pièce jointe avant de publier.'],
   ['Repartager une actualité avec une opinion courte', 'Dans « Mes Infos », retrouver l’actualité retenue, cliquer sur « Repartager », sélectionner le mur du club et ajouter le commentaire validé avant de confirmer le partage.'],
   ['Donner son avis sur une valeur du portefeuille', 'Publier dans le chat privé du club l’avis validé sur la valeur retenue. Se limiter à cette opinion, sans passer d’ordre ni modifier le portefeuille.', 'https://agent-support-nextwise.vercel.app/portfolio.html', 'Ouvrir le portefeuille du club'],
+  ['Publier les deux rapports APTimum dans le chat privé', 'Publier deux posts distincts dans le chat privé du club. Pour chacun, reprendre l’avis validé sur la ligne tirée au hasard et joindre le PDF correspondant. Vérifier le nom du fichier et la fin du téléchargement avant chaque envoi. Si une pièce jointe manque, laisser le post concerné en attente.'],
   ['Questionner les choix du portefeuille', 'Publier dans le chat privé les questions validées sur les titres à ajouter ou à retirer, les motifs, les secteurs, les risques et les éléments de vérification.'],
   ['Échanger avec les membres en privé', 'Pour chaque destinataire validé, cliquer sur le bouton « Message » représenté par une bulle avec trois points, puis sur le crayon. Rechercher le nom du destinataire, vérifier son identité et cliquer sur le bon profil. Saisir le message approuvé dans la zone de texte, puis cliquer sur l’avion en papier pour l’envoyer.']
 ];
@@ -51,5 +52,5 @@ function populateList(root, items, iconKeys) {
   });
 }
 
-populateList(document.getElementById('member-lists'), priorities, ['engage', 'research', 'share', 'conversation', 'portfolio', 'message']);
+populateList(document.getElementById('member-lists'), priorities, ['engage', 'research', 'share', 'conversation', 'research', 'portfolio', 'message']);
 populateList(document.getElementById('follower-tasks'), followerTasks, ['share', 'engage', 'message']);
