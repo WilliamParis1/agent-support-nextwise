@@ -1,0 +1,325 @@
+{
+  "ESSILORLUXOTTICA": {
+    "nom": "EssilorLuxottica",
+    "description": "Groupe franco-italien, n°1 mondial des lunettes et verres",
+    "id": "essilorluxottica",
+    "pour": [
+      {
+        "id": "essilorluxottica-pour-ventes-t3",
+        "texte": "Ventes T3 : 7,49 Md€, contre 7,36 attendus",
+        "source": "Luxury Tribune",
+        "url": "https://www.luxurytribune.com/essilorluxottica-depasse-les-attentes-au-troisieme-trimestre"
+      },
+      {
+        "id": "essilorluxottica-pour-wearables",
+        "texte": "Lunettes connectées T3 : +20 %, à 486 M€",
+        "source": "FashionUnited",
+        "url": "https://fashionunited.fr/actualite/business/le-dtc-et-les-technologies-portables-propulsent-le-chiffre-daffaires-dessilorluxottica-a-7-49-milliards-deuros/2026102143341"
+      },
+      {
+        "id": "essilorluxottica-pour-myopie",
+        "texte": "Verres anti-myopie T3 : +24 %",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9515-essilorluxottica-les-paris-medicaux-loin-des-lunettes-meta/"
+      },
+      {
+        "id": "essilorluxottica-pour-marge-s1",
+        "texte": "Marge opérationnelle S1 en hausse : 18,6 %",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/essilorluxottica-affiche-une-rentabilite-en-amelioration-mais-un-ralentissement_700505"
+      },
+      {
+        "id": "essilorluxottica-pour-objectif-2030",
+        "texte": "Croissance visée : environ 6 % par an d’ici 2030",
+        "source": "Investir / Boursorama",
+        "url": "https://www.boursorama.com/bourse/actualites-amp/essilorluxottica-plein-la-vue-c4d53c4117fbbdbe7b28935ff96c7594"
+      }
+    ],
+    "contre": [
+      {
+        "id": "essilorluxottica-contre-goldman",
+        "texte": "Goldman passe à « neutre », objectif 200 €",
+        "source": "Zonebourse / Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/essilorluxottica-de-retour-vers-ses-plus-bas-annuels-goldman-n-est-plus-a-l-achat-7278115"
+      },
+      {
+        "id": "essilorluxottica-contre-cours-1an",
+        "texte": "Action : −41,9 % sur un an",
+        "source": "Webull",
+        "url": "https://www.webull.com/news/16050867509822464"
+      },
+      {
+        "id": "essilorluxottica-contre-apple",
+        "texte": "Apple vise des lunettes rivales en 2027",
+        "source": "Market Talk / Tiger Brokers",
+        "url": "https://www.itiger.com/news/2612417656"
+      },
+      {
+        "id": "essilorluxottica-contre-marges-wearables",
+        "texte": "Lunettes connectées : marges modestes, selon Bernstein",
+        "source": "Il Sole 24 Ore",
+        "url": "https://en.ilsole24ore.com/art/in-paris-essilux-accounts-fall-analysts-divided-optimistic-and-cautious-AIhf0ueC"
+      },
+      {
+        "id": "essilorluxottica-contre-jefferies",
+        "texte": "Jefferies abaisse sa croissance 2026 : de 10 à 9 %",
+        "source": "Malay Mail",
+        "url": "https://www.malaymail.com/amp/news/money/2026/04/23/meta-ai-glasses-hype-fades-as-ray-ban-maker-shares-slip/217404"
+      }
+    ]
+  },
+  "DANONE": {
+    "nom": "Danone",
+    "description": "Groupe français, n°1 mondial des produits laitiers frais",
+    "id": "danone",
+    "pour": [
+      {
+        "id": "danone-pour-ventes-t3",
+        "texte": "Ventes T3 : +4 %, contre 3,7 % attendus",
+        "source": "ESM Magazine",
+        "url": "https://www.esmmagazine.com/a-brands/higher-prices-lift-danone-quarterly-sales-mizone-in-china-weighs-324716"
+      },
+      {
+        "id": "danone-pour-nutrition",
+        "texte": "Nutrition spécialisée T3 : +4,7 %",
+        "source": "FoodBev",
+        "url": "https://www.foodbev.com/news/danone-reports-4-sales-growth-in-third-quarter-coo-vikram-agarwal-to-retire"
+      },
+      {
+        "id": "danone-pour-marge-s1",
+        "texte": "Marge opérationnelle S1 en hausse : 13,3 %",
+        "source": "Danone",
+        "url": "https://www.danone.com/fr/newsroom/communiques-de-presse/h1-results-2026.html"
+      },
+      {
+        "id": "danone-pour-objectif-2026",
+        "texte": "Objectif 2026 confirmé : ventes +3 à 5 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/danone-s-a-dn-q3-2026_3ex1liPS"
+      },
+      {
+        "id": "danone-pour-proteines",
+        "texte": "Demande de protéines dopée par GLP-1 et sport",
+        "source": "FoodNavigator",
+        "url": "https://www.foodnavigator.com/Article/2026/10/28/strong-q3-driven-by-nutrition-trends/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "danone-contre-fcf-s1",
+        "texte": "Free cash-flow S1 : −27,3 %",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/danone-croissance-solide-au-s1-2026-mais-le-free-cash-flow-chute-de-27/23244.html"
+      },
+      {
+        "id": "danone-contre-prix-t3",
+        "texte": "90 % de la croissance T3 vient des prix",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9629-danone-une-croissance-tiree-par-les-hausses-de-prix/"
+      },
+      {
+        "id": "danone-contre-volumes-us",
+        "texte": "Amérique du Nord T3 : volumes −0,6 %",
+        "source": "Testachats Invest",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/danone-croissance-volumes-prix-trimestre"
+      },
+      {
+        "id": "danone-contre-chine-t2",
+        "texte": "Chine T2 : croissance freinée de 10,3 à 3,6 %",
+        "source": "Reuters / Euronext",
+        "url": "https://live.euronext.com/en/financial-news/danone-keeps-its-guidance-q2-sales-beat-expectations"
+      },
+      {
+        "id": "danone-contre-rappel",
+        "texte": "Laits infantiles : 2 lots rappelés en janvier 2026",
+        "source": "Econostrum",
+        "url": "https://econostrum.info/danone-rappelle-lait-infantile-toxine/"
+      }
+    ]
+  },
+  "LEONARDO": {
+    "nom": "Leonardo",
+    "description": "Groupe italien, n°1 national : hélicoptères et électronique de défense",
+    "id": "leonardo",
+    "pour": [
+      {
+        "id": "leonardo-pour-carnet",
+        "texte": "Carnet record : 60,4 Md€, 2,7 ans d’activité",
+        "source": "FinanzaOnline",
+        "url": "https://www.finanzaonline.com/notizie/leonardo-vola-nei-primi-9-mesi-del-2026-ordini-record-e-guidance-al-rialzo"
+      },
+      {
+        "id": "leonardo-pour-benefice",
+        "texte": "Bénéfice net ajusté 9 mois : +74 %",
+        "source": "Il Sole 24 Ore",
+        "url": "https://en.ilsole24ore.com/art/leonardo-revenue-and-profit-show-strong-growth-order-book-at-record-levels-AJLAxV5B"
+      },
+      {
+        "id": "leonardo-pour-commandes",
+        "texte": "Commandes 9 mois : +28 %",
+        "source": "Euronews",
+        "url": "https://www.euronews.com/2026/11/05/leonardo-tops-60-billion-in-orders-as-defence-drones-and-space-grow"
+      },
+      {
+        "id": "leonardo-pour-objectif-commandes",
+        "texte": "Objectif de commandes 2026 relevé à 29,5 Md€",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/leonardo-s-p-a-ldo-q3-2026_oq3z7ubK"
+      },
+      {
+        "id": "leonardo-pour-juste-valeur",
+        "texte": "Morningstar : juste valeur 68 €, titre sous-évalué",
+        "source": "Morningstar",
+        "url": "https://global.morningstar.com/it/azioni/trimestrale-leonardo-migliora-la-conversione-degli-ordini-utili-e-salgono-i-margini-di-profitto"
+      }
+    ],
+    "contre": [
+      {
+        "id": "leonardo-contre-jefferies",
+        "texte": "Jefferies passe à « conserver », objectif 62 €",
+        "source": "Börse Express",
+        "url": "https://www.boerse-express.com/news/articles/leonardo-jefferies-senkt-auf-hold-ziel-eur-62-897304"
+      },
+      {
+        "id": "leonardo-contre-dette",
+        "texte": "Dette nette S1 : +49 %, à 3,2 Md€",
+        "source": "Leonardo",
+        "url": "https://www.leonardo.com/en/press-release-detail/-/detail/30-07-2026-leonardo-h1-q2-2026-financial-results"
+      },
+      {
+        "id": "leonardo-contre-aerostructures",
+        "texte": "Aérostructures : division toujours déficitaire au S1",
+        "source": "Webull",
+        "url": "https://www.webull.com/news/15324739161056256"
+      },
+      {
+        "id": "leonardo-contre-pdg",
+        "texte": "Changement de PDG : −8,5 % en séance",
+        "source": "GuruFocus / Yahoo Finance",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/leonardo-shares-drop-8-5-130629618.html"
+      },
+      {
+        "id": "leonardo-contre-previsions",
+        "texte": "Objectifs de résultat 2026 non relevés, analystes déçus",
+        "source": "Il Sole 24 Ore",
+        "url": "https://en.ilsole24ore.com/art/leonardos-share-price-slips-despite-better-than-expected-results-conservative-guidance-causes-concern-AJheOc5B"
+      }
+    ]
+  },
+  "Air Liquide": {
+    "nom": "Air Liquide",
+    "description": "Groupe français, n°2 mondial des gaz industriels"
+  },
+  "AM PEA USA Value": {
+    "nom": "Amundi PEA USA Value",
+    "description": "ETF français : actions américaines décotées, éligible au PEA"
+  },
+  "AMUNDI ETF W WATER": {
+    "nom": "Amundi World Water",
+    "description": "ETF français : grandes entreprises mondiales de l’eau"
+  },
+  "BNP PARIBAS ACT.A": {
+    "nom": "BNP Paribas",
+    "description": "Banque française, première de la zone euro par actifs"
+  },
+  "CAPGEMINI": {
+    "nom": "Capgemini",
+    "description": "Groupe français, leader européen du conseil informatique"
+  },
+  "DASSAULT AVIATION": {
+    "nom": "Dassault Aviation",
+    "description": "Avionneur français du Rafale et des jets Falcon"
+  },
+  "DASSAULT SYSTEMES": {
+    "nom": "Dassault Systèmes",
+    "description": "Éditeur français, leader mondial des logiciels 3D industriels"
+  },
+  "Euronext": {
+    "nom": "Euronext",
+    "description": "Opérateur boursier paneuropéen, leader des actions en Europe"
+  },
+  "FRAETFFOHWIVXPAR": {
+    "nom": "Franklin Health & Wellness",
+    "description": "ETF irlandais : santé et bien-être dans le monde"
+  },
+  "GLANBIA PLC": {
+    "nom": "Glanbia",
+    "description": "Groupe irlandais, leader mondial de la nutrition sportive"
+  },
+  "iS Agri bus Acc": {
+    "nom": "iShares Agribusiness",
+    "description": "ETF irlandais : engrais, semences et machines agricoles"
+  },
+  "IVZ NASDAQ BIOTECH": {
+    "nom": "Invesco Nasdaq Biotech",
+    "description": "ETF irlandais : biotechs cotées au Nasdaq"
+  },
+  "L’Oréal": {
+    "nom": "L’Oréal",
+    "description": "Groupe français, n°1 mondial des cosmétiques"
+  },
+  "L&G Cyber Security": {
+    "nom": "L&G Cyber Security",
+    "description": "ETF irlandais : spécialistes mondiaux de la cybersécurité"
+  },
+  "LS -1X TESLA": {
+    "nom": "Leverage Shares −1x Tesla",
+    "description": "ETP irlandais : inverse de la variation quotidienne de Tesla"
+  },
+  "MONTEA": {
+    "nom": "Montea",
+    "description": "Foncière belge spécialisée dans l’immobilier logistique"
+  },
+  "MSCI Wld Hlth US A": {
+    "nom": "iShares World Health Care",
+    "description": "ETF irlandais : géants mondiaux de la santé"
+  },
+  "Orange": {
+    "nom": "Orange",
+    "description": "Opérateur télécom français, n°1 en France"
+  },
+  "PRYSMIAN": {
+    "nom": "Prysmian",
+    "description": "Groupe italien, n°1 mondial des câbles électriques et télécoms"
+  },
+  "SANOFI": {
+    "nom": "Sanofi",
+    "description": "Laboratoire français, parmi les leaders mondiaux des vaccins"
+  },
+  "SCHNEIDER ELECTRIC": {
+    "nom": "Schneider Electric",
+    "description": "Groupe français, leader mondial de la gestion électrique"
+  },
+  "SPDR MSCI W C STAP": {
+    "nom": "SPDR World Consumer Staples",
+    "description": "ETF irlandais : produits de consommation courante mondiaux"
+  },
+  "SPIE": {
+    "nom": "SPIE",
+    "description": "Groupe français, leader européen indépendant des services multitechniques"
+  },
+  "TECHNIP ENERGIES": {
+    "nom": "Technip Energies",
+    "description": "Ingénieriste français, leader mondial des usines de GNL"
+  },
+  "THALES": {
+    "nom": "Thales",
+    "description": "Groupe français, leader européen de l’électronique de défense"
+  },
+  "TotalEnergies": {
+    "nom": "TotalEnergies",
+    "description": "Major française du pétrole, n°3 mondial du GNL"
+  },
+  "UCB": {
+    "nom": "UCB",
+    "description": "Biopharma belge, spécialiste de l’épilepsie et du psoriasis"
+  },
+  "VEOLIA ENVIRON.": {
+    "nom": "Veolia",
+    "description": "Groupe français, n°1 mondial de l’eau et des déchets"
+  },
+  "WT 3 L USD S EUR": {
+    "nom": "WisdomTree Dollar/Euro 3x",
+    "description": "ETP de Jersey : dollar contre euro, levier trois"
+  }
+}

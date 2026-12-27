@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeadf">
-  <meta name="description" content="Les accès NextWise et les informations de Synapse Capital.">
+  <meta name="description" content="Les actifs du portefeuille Synapse Capital : arguments sourcés, votes et commentaires.">
   <title>Home · Synapse Capital</title>
   <link rel="stylesheet" href="style.css?v=nw1">
-  <link rel="stylesheet" href="home.css">
-  <script src="home.js" defer></script>
+  <link rel="stylesheet" href="home.css?v=2">
+  <script src="home.js?v=2" defer></script>
+  <script src="logos.js" defer></script>
+  <script src="positions.js" defer></script>
+  <script src="avis.js" defer></script>
 <link rel="stylesheet" href="menu.css?v=8">
 </head>
 <body>
@@ -28,21 +31,28 @@
   </nav>
 </header>
 <main class="workspace-layout synapse-home">
-  <section class="macro-hero" aria-labelledby="prompt-heading">
+  <section class="macro-hero" aria-labelledby="avis-titre">
     <canvas id="macro-wave" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <h1 id="prompt-heading">Prompt du jour</h1>
-      <p>Analyse macroéconomique de Synapse Capital</p>
+      <h1 id="avis-titre">Votre avis sur le portefeuille</h1>
+      <p>Cliquez sur les arguments qui vous semblent pertinents, puis commentez.</p>
     </div>
     <span class="wave-formula" aria-hidden="true">f(x,y,t) = sin(k₁x − ωt) + cos(k₂y + ωt)</span>
   </section>
-  <section class="edition prompt-card" aria-label="Prompt à copier">
-    <textarea id="daily-prompt" rows="7" aria-label="Prompt macroéconomique à copier" readonly>Rédige un rapport macroéconomique en français, daté à l’heure de Paris, sur les informations des dernières 72 heures susceptibles d’affecter un portefeuille européen diversifié. Après un week-end ou un jour férié, couvre la dernière séance pertinente. Vérifie les dates de publication, distingue les données annoncées des attentes et cite les liens utilisés. Retenez jusqu’à trois événements et expliquez pour chacun le fait chiffré, le canal de transmission, le sens possible de l’impact et ce qui pourrait infirmer cette lecture. Ajoute les prochains événements à surveiller. Produis un PDF de deux pages maximum, ou un rapport prêt à exporter. Ne consulte pas les pages de positions ou d’ordres. Ne cite aucun nom de titre, d’émetteur ou de fonds détenu, ni ticker, ISIN, quantité, transaction ou poids par ligne.</textarea>
-    <div class="prompt-actions">
-      <button id="copy-prompt" type="button">Copier le prompt</button>
-      <span id="copy-status" role="status"></span>
-    </div>
-  </section>
+  <div class="avis-barre">
+    <p id="avis-statut" role="status"></p>
+    <button id="avis-changer-nom" type="button" hidden></button>
+  </div>
+  <section id="avis-cartes" aria-label="Actifs avec arguments"></section>
+  <section id="avis-autres" aria-label="Autres actifs en portefeuille"></section>
+  <dialog id="avis-identite" aria-labelledby="avis-identite-titre">
+    <form method="dialog">
+      <h2 id="avis-identite-titre">Qui êtes-vous ?</h2>
+      <label>Prénom et nom <input id="avis-nom" maxlength="40" autocomplete="name" required></label>
+      <p>Vos initiales et votre nom seront visibles par tous les visiteurs.</p>
+      <div><button id="avis-annuler" type="button">Annuler</button><button value="ok">Continuer</button></div>
+    </form>
+  </dialog>
   <div class="nextwise-access home-access" aria-label="Accès NextWise">
     <a href="https://m-nextwise.symex.be/login"><img src="assets/nextwise.svg" width="28" height="32" alt="">Se connecter à NextWise Web</a>
     <a id="nextwise-app" href="https://www.nextwise.fr/" hidden><img src="assets/nextwise.svg" width="28" height="32" alt="">Ouvrir l’app NextWise</a>

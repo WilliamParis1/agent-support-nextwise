@@ -1,0 +1,65 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const handler = require('../api/avis.js');
+const actifs = require('../data/avis.json');
+
+const response = () => ({ headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(code) { this.code = code; return this; }, json(data) { this.data = data; return this; } });
+const ALICE = 'a'.repeat(32), BOB = 'b'.repeat(32);
+async function call(token, body) {
+  const res = response();
+  await handler({ method: body ? 'POST' : 'GET', headers: { 'x-avis-jeton': token }, body }, res);
+  return res;
+}
+// Redis minimal en mémoire, au format REST d’Upstash.
+function fakeRedis() {
+  const hash = new Map(), list = [];
+  const run = ([command, , ...args]) => ({
+    HGETALL: () => [...hash].flat(), LRANGE: () => list.slice(Number(args[0])),
+    HSET: () => hash.set(args[0], args[1]) && 1, HDEL: () => Number(hash.delete(args[0])), RPUSH: () => list.push(args[0])
+  })[command]();
+  return http.createServer(async (req, res) => {
+    let body = ''; for await (const chunk of req) body += chunk;
+    res.end(JSON.stringify(JSON.parse(body).map(command => ({ result: run(command) }))));
+  });
+}
+
+test('every held asset has a card, and arguments are balanced and sourced', () => {
+  const positions = new Function(fs.readFileSync('positions.js', 'utf8') + ';return positions')();
+  for (const [name] of positions) assert.ok(actifs[name], name);
+  const ids = [];
+  for (const actif of Object.values(actifs)) {
+    assert.ok(actif.description.replaceAll(':', ' ').split(/\s+/).filter(Boolean).length < 10, actif.description);
+    if (!actif.id) continue;
+    assert.equal(actif.pour.length, actif.contre.length);
+    for (const point of [...actif.pour, ...actif.contre]) { ids.push(point.id); assert.match(point.url, /^https:\/\//); assert.ok(point.source); }
+  }
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('missing database produces an explicit unavailable state', async () => {
+  assert.equal((await call(ALICE)).code, 503);
+});
+
+test('votes and comments are shared between visitors', async t => {
+  const server = fakeRedis();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  process.env.KV_REST_API_URL = `http://127.0.0.1:${server.address().port}`;
+  process.env.KV_REST_API_TOKEN = 'test';
+  t.after(() => { server.close(); delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN; });
+  const point = actifs.DANONE.pour[0].id;
+  await call(ALICE, { action: 'vote', point, actif: true, nom: 'Alice Martin' });
+  await call(ALICE, { action: 'vote', point, actif: true, nom: 'Alice Martin' });
+  assert.deepEqual((await call(BOB)).data.votes[point], [{ nom: 'Alice Martin', moi: false }]);
+  await call(BOB, { action: 'vote', point, actif: false, nom: 'Bob' });
+  assert.deepEqual((await call(ALICE)).data.votes[point], [{ nom: 'Alice Martin', moi: true }]);
+  await call(ALICE, { action: 'vote', point, actif: false, nom: 'Alice Martin' });
+  assert.equal((await call(BOB)).data.votes[point], undefined);
+  await call(ALICE, { action: 'commentaire', carte: 'danone', texte: ' Bon trimestre ', nom: 'Alice Martin' });
+  const [comment] = (await call(BOB)).data.commentaires.danone;
+  assert.equal(comment.texte, 'Bon trimestre');
+  assert.equal((await call(ALICE, { action: 'vote', point: 'inconnu', actif: true, nom: 'A' })).code, 400);
+  assert.equal((await call(ALICE, { action: 'commentaire', carte: 'danone', texte: 'x'.repeat(501), nom: 'A' })).code, 400);
+  assert.equal((await call(ALICE, { action: 'vote', point, actif: true, nom: ' ' })).code, 400);
+});

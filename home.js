@@ -1,16 +1,3 @@
-const promptField = document.getElementById('daily-prompt');
-const copyStatus = document.getElementById('copy-status');
-document.getElementById('copy-prompt').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(promptField.value);
-    copyStatus.textContent = 'Prompt copié.';
-  } catch {
-    promptField.focus();
-    promptField.select();
-    copyStatus.textContent = 'Texte sélectionné. Copiez-le depuis votre appareil.';
-  }
-});
-
 const appLink = document.getElementById('nextwise-app');
 const androidStore = 'https://play.google.com/store/apps/details?id=com.symexbelgium.nextwise';
 const platform = navigator.userAgent;
