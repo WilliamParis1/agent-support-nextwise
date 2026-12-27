@@ -7,11 +7,11 @@
   <meta name="description" content="Les actifs du portefeuille Synapse Capital : arguments sourcés, votes et commentaires.">
   <title>Home · Synapse Capital</title>
   <link rel="stylesheet" href="style.css?v=nw1">
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
   <script src="home.js?v=2" defer></script>
   <script src="logos.js" defer></script>
   <script src="positions.js" defer></script>
-  <script src="avis.js" defer></script>
+  <script src="avis.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=8">
 </head>
 <body>
@@ -48,9 +48,9 @@
   <dialog id="avis-identite" aria-labelledby="avis-identite-titre">
     <form method="dialog">
       <h2 id="avis-identite-titre">Qui êtes-vous ?</h2>
-      <label>Prénom et nom <input id="avis-nom" maxlength="40" autocomplete="name" required></label>
-      <p>Vos initiales et votre nom seront visibles par tous les visiteurs.</p>
-      <div><button id="avis-annuler" type="button">Annuler</button><button value="ok">Continuer</button></div>
+      <label>Vos initiales <input id="avis-nom" maxlength="4" pattern="\s*[A-Za-zÀ-ÖØ-öø-ÿ]{2,4}\s*" title="2 à 4 lettres" placeholder="Ex. WL" autocomplete="off" autocapitalize="characters" required></label>
+      <p>Elles seront visibles par tous à côté de vos votes et commentaires.</p>
+      <div><button id="avis-annuler" type="button">Annuler</button><button id="avis-valider" value="ok">Valider</button></div>
     </form>
   </dialog>
   <div class="nextwise-access home-access" aria-label="Accès NextWise">

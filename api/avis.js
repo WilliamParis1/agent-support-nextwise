@@ -36,9 +36,9 @@ async function readState(voter) {
   const votes = {};
   for (let i = 0; i < (flat || []).length; i += 2) {
     const [point, id] = flat[i].split('|');
-    if (pointIds.has(point)) (votes[point] ??= []).push({ nom: flat[i + 1], moi: id === voter });
+    if (pointIds.has(point)) (votes[point] ??= []).push({ initiales: flat[i + 1], moi: id === voter });
   }
-  for (const list of Object.values(votes)) list.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  for (const list of Object.values(votes)) list.sort((a, b) => a.initiales.localeCompare(b.initiales, 'fr'));
   const comments = {};
   for (const row of rows || []) {
     const { carte, ...comment } = JSON.parse(row);
@@ -72,15 +72,15 @@ module.exports = async function handler(req, res) {
       if (limited(req)) return res.status(429).json({ error: 'Trop d’actions à la suite. Réessayez dans quelques minutes.' });
       let body;
       try { body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; } catch { body = null; }
-      const name = clean(body?.nom);
-      if (!voter || !/\p{L}/u.test(name) || name.length > 40) return res.status(400).json({ error: 'Indiquez votre prénom et votre nom (40 caractères maximum).' });
+      const initials = clean(body?.initiales).toLocaleUpperCase('fr');
+      if (!voter || !/^\p{L}{2,4}$/u.test(initials)) return res.status(400).json({ error: 'Indiquez vos initiales (2 à 4 lettres).' });
       if (body.action === 'vote' && pointIds.has(body.point) && typeof body.actif === 'boolean') {
         const field = body.point + '|' + voter;
-        await redis([body.actif ? ['HSET', VOTES, field, name] : ['HDEL', VOTES, field]]);
+        await redis([body.actif ? ['HSET', VOTES, field, initials] : ['HDEL', VOTES, field]]);
       } else if (body.action === 'commentaire' && cardIds.has(body.carte)) {
         const text = clean(body.texte);
         if (!text || text.length > 500) return res.status(400).json({ error: 'Écrivez un commentaire de 500 caractères maximum.' });
-        await redis([['RPUSH', COMMENTS, JSON.stringify({ id: randomUUID(), carte: body.carte, nom: name, texte: text, date: new Date().toISOString() })]]);
+        await redis([['RPUSH', COMMENTS, JSON.stringify({ id: randomUUID(), carte: body.carte, initiales: initials, texte: text, date: new Date().toISOString() })]]);
       } else return res.status(400).json({ error: 'Action invalide.' });
     }
     return res.status(200).json(await readState(voter));

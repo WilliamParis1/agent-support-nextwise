@@ -53,3 +53,5 @@
 #avis-identite form div{display:flex;justify-content:flex-end;gap:8px}
 #avis-identite #avis-annuler{background:none;color:var(--ink)}
 @media(max-width:700px){.commentaires input,#avis-identite input{font-size:16px}}
+.commentaires .message:not(:empty){margin-top:6px;color:#8b2c2c}
+#avis-nom{text-transform:uppercase}
