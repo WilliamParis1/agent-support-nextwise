@@ -207,119 +207,1908 @@
     ]
   },
   "Air Liquide": {
+    "id": "air-liquide",
     "nom": "Air Liquide",
-    "description": "Groupe français, n°2 mondial des gaz industriels"
+    "description": "Groupe français, n°2 mondial des gaz industriels",
+    "pour": [
+      {
+        "id": "air-liquide-pour-ca-t3",
+        "texte": "T3 : 7,26 Md€ de ventes, contre 7,08 attendus",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/air-liquide-publie-un-chiffre-d-affaires-superieur-aux-attentes-au-3e-trimestre_705150"
+      },
+      {
+        "id": "air-liquide-pour-marge",
+        "texte": "Marge opérationnelle : 20,9 % au S1",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites-amp/air-liquide-plus-forte-baisse-du-cac-40-apres-les-semestriels-2362071"
+      },
+      {
+        "id": "air-liquide-pour-asie",
+        "texte": "Asie-Pacifique : +8,3 % au T1, acquisition incluse",
+        "source": "Saxo",
+        "url": "https://www.home.saxo/fr-fr/content/articles/equities/air-liquide-results-28042026"
+      },
+      {
+        "id": "air-liquide-pour-morgan-stanley",
+        "texte": "Morgan Stanley relève à « pondérer en ligne »",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/air-liquide-releve-a-ponderer-en-ligne-par-morgan-stanley-grace-a-ses-qualites_693334"
+      },
+      {
+        "id": "air-liquide-pour-objectif",
+        "texte": "Objectif moyen des analystes en septembre : 197,72 €",
+        "source": "Capital.com",
+        "url": "https://capital.com/fr-fr/market-updates/air-liquide-stock-forecast-07-04-2026"
+      }
+    ],
+    "contre": [
+      {
+        "id": "air-liquide-contre-ingenierie",
+        "texte": "Ingénierie : ventes −14,4 % au T3",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/air-liquide-publie-un-chiffre-d-affaires-superieur-aux-attentes-au-3e-trimestre_705150"
+      },
+      {
+        "id": "air-liquide-contre-comparable",
+        "texte": "T3 : croissance comparable de 3 % seulement",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/air-liquide-croissance-de-3-en-comparable-au-t3-6896757"
+      },
+      {
+        "id": "air-liquide-contre-dette",
+        "texte": "Dette nette : 13,9 Md€ fin juin",
+        "source": "Air Liquide",
+        "url": "https://www.airliquide.com/sites/airliquide.com/files/2026-07/resultats-s1-2026-avec-une-acceleration-au-2eme-trimestre-air-liquide-conjugue-dynamique-de_6a683c081a988.pdf"
+      },
+      {
+        "id": "air-liquide-contre-grande-industrie",
+        "texte": "Asie : Grande Industrie −4,2 % au T1",
+        "source": "Saxo",
+        "url": "https://www.home.saxo/fr-fr/content/articles/equities/air-liquide-results-28042026"
+      },
+      {
+        "id": "air-liquide-contre-action",
+        "texte": "Action : −6,3 % en une semaine de décembre",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/laction-air-liquide-perd-65-en-une-semaine-et-retrouve-sa-moyenne-a-50-jours/31517.html"
+      }
+    ]
   },
   "AM PEA USA Value": {
+    "id": "usa-value",
     "nom": "Amundi PEA USA Value",
-    "description": "ETF français : actions américaines décotées, éligible au PEA"
+    "description": "ETF français : actions américaines décotées, éligible au PEA",
+    "pour": [
+      {
+        "id": "usa-value-pour-perf",
+        "texte": "+20,6 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR001400KH45"
+      },
+      {
+        "id": "usa-value-pour-style",
+        "texte": "Value : +28 points face à la croissance en 2026",
+        "source": "AAII",
+        "url": "https://www.aaii.com/investingideas/article/582998-december-charts-of-interest-value-makes-a-comeback"
+      },
+      {
+        "id": "usa-value-pour-concentration",
+        "texte": "Indice value : top 10 à 29 %, contre 56 %",
+        "source": "Morningstar",
+        "url": "https://global.morningstar.com/en-gb/stocks/amid-messy-us-value-stock-comeback-investors-shouldnt-turn-away"
+      },
+      {
+        "id": "usa-value-pour-lancement",
+        "texte": "+56,2 % depuis le lancement, en janvier 2024",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR001400KH45"
+      }
+    ],
+    "contre": [
+      {
+        "id": "usa-value-contre-frais",
+        "texte": "Frais : 0,50 %, contre 0,20 % chez iShares",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR001400KH45"
+      },
+      {
+        "id": "usa-value-contre-taille",
+        "texte": "Petit fonds : 44 M€",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR001400KH45"
+      },
+      {
+        "id": "usa-value-contre-baisse",
+        "texte": "Pire baisse depuis 2024 : −21,57 %",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR001400KH45"
+      },
+      {
+        "id": "usa-value-contre-decote",
+        "texte": "Décote réduite : 5 % sous la croissance",
+        "source": "AAII",
+        "url": "https://www.aaii.com/investingideas/article/582998-december-charts-of-interest-value-makes-a-comeback"
+      }
+    ]
   },
   "AMUNDI ETF W WATER": {
+    "id": "world-water",
     "nom": "Amundi World Water",
-    "description": "ETF français : grandes entreprises mondiales de l’eau"
+    "description": "ETF français : grandes entreprises mondiales de l’eau",
+    "pour": [
+      {
+        "id": "world-water-pour-perf",
+        "texte": "+14,6 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010527275"
+      },
+      {
+        "id": "world-water-pour-besoin",
+        "texte": "États-Unis : 1 000 Md$ manquent pour l’eau",
+        "source": "Funds Society",
+        "url": "https://www.fundssociety.com/en/news/etf/reasons-to-invest-in-water-infrastructure-through-etfs/"
+      },
+      {
+        "id": "world-water-pour-profits",
+        "texte": "Secteur : bénéfices +12 à 13 % par an",
+        "source": "Paperjam",
+        "url": "https://en.paperjam.lu/article/the-quiet-equity-rally-hiding-in-the-tap"
+      },
+      {
+        "id": "world-water-pour-xylem",
+        "texte": "Xylem : carnet de commandes +13,4 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/xylem-inc-xyl-q3-2026_3PU765Td"
+      },
+      {
+        "id": "world-water-pour-demande",
+        "texte": "2030 : demande d’eau 40 % au-dessus des ressources",
+        "source": "MoneyWeek",
+        "url": "https://moneyweek.com/investments/how-to-invest-in-water"
+      }
+    ],
+    "contre": [
+      {
+        "id": "world-water-contre-xylem",
+        "texte": "Xylem abaisse ses objectifs 2026",
+        "source": "StockStory",
+        "url": "https://stockstory.org/us/stocks/nyse/xyl/news/earnings/xylem-nysexyl-misses-q3-2026-revenue-estimates-stock-drops"
+      },
+      {
+        "id": "world-water-contre-frais",
+        "texte": "Frais : 0,60 % par an",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010527275"
+      },
+      {
+        "id": "world-water-contre-usa",
+        "texte": "États-Unis : 62 % du fonds",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010527275"
+      },
+      {
+        "id": "world-water-contre-baisse",
+        "texte": "Pire baisse en cinq ans : −24,2 %",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010527275"
+      },
+      {
+        "id": "world-water-contre-depenses",
+        "texte": "Dépenses américaines : +0,3 % en 20 ans",
+        "source": "Funds Society",
+        "url": "https://www.fundssociety.com/en/news/etf/reasons-to-invest-in-water-infrastructure-through-etfs/"
+      }
+    ]
   },
   "BNP PARIBAS ACT.A": {
+    "id": "bnp",
     "nom": "BNP Paribas",
-    "description": "Banque française, première de la zone euro par actifs"
+    "description": "Banque française, première de la zone euro par actifs",
+    "pour": [
+      {
+        "id": "bnp-pour-resultat-t3",
+        "texte": "Bénéfice net T3 : +13,5 %",
+        "source": "DH",
+        "url": "https://www.dhnet.be/dernieres-depeches/2026/10/28/bnp-paribas-affiche-des-resultats-en-hausse-soutenus-par-ses-activites-belges-QDMFN2DNSJEYNGTIXHIM6Q3N4Q/"
+      },
+      {
+        "id": "bnp-pour-bfi",
+        "texte": "Banque d’investissement : revenus T3 +16,6 %",
+        "source": "Webdisclosure",
+        "url": "https://www.webdisclosure.com/press-release/pr-3q26-group-results-5X0kpjgGgUf"
+      },
+      {
+        "id": "bnp-pour-rachat",
+        "texte": "Rachat d’actions de 1,3 Md€ dès novembre",
+        "source": "Business Chief",
+        "url": "https://businesschief.com/news/bnp-paribas-q3-profit-surges-13-5-to-top-analyst-forecasts"
+      },
+      {
+        "id": "bnp-pour-rote",
+        "texte": "Rentabilité (ROTE) : 13,2 %, contre 11,4 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/bnp-paribas-sa-bnp-q3-2026_3eQf81qI"
+      },
+      {
+        "id": "bnp-pour-gestion",
+        "texte": "3e gestionnaire d’actifs européen, >1 600 Md€",
+        "source": "MoneyVox",
+        "url": "https://www.moneyvox.fr/banque/actualites/105832/bnp-paribas-regonfle-par-la-gestion-actifs-au-3e-trimestre"
+      }
+    ],
+    "contre": [
+      {
+        "id": "bnp-contre-soudan",
+        "texte": "Procès Soudan : condamnée à 20,5 M$",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/economy/2025/10/20/bnp-paribas-shares-fall-after-us-jurys-sudan-verdict"
+      },
+      {
+        "id": "bnp-contre-soudan-suite",
+        "texte": "Procès Soudan : d’autres réclamations redoutées",
+        "source": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/bnp-struggles-dispel-sudan-litigation-192007085.html"
+      },
+      {
+        "id": "bnp-contre-frais",
+        "texte": "Frais de gestion : +5,3 % au T3",
+        "source": "DH",
+        "url": "https://www.dhnet.be/dernieres-depeches/2026/10/28/bnp-paribas-affiche-des-resultats-en-hausse-soutenus-par-ses-activites-belges-QDMFN2DNSJEYNGTIXHIM6Q3N4Q/"
+      },
+      {
+        "id": "bnp-contre-risque",
+        "texte": "Coût du risque T3 : 964 M€",
+        "source": "Webdisclosure",
+        "url": "https://www.webdisclosure.com/press-release/pr-3q26-group-results-5X0kpjgGgUf"
+      },
+      {
+        "id": "bnp-contre-arval",
+        "texte": "Arval et Leasing : résultat brut stable en 2027",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/bnp-paribas-sa-bnp-q3-2026_3eQf81qI"
+      }
+    ]
   },
   "CAPGEMINI": {
+    "id": "capgemini",
     "nom": "Capgemini",
-    "description": "Groupe français, leader européen du conseil informatique"
+    "description": "Groupe français, leader européen du conseil informatique",
+    "pour": [
+      {
+        "id": "capgemini-pour-ca-t3",
+        "texte": "T3 : chiffre d’affaires +11,7 %",
+        "source": "Staffing Industry",
+        "url": "https://www.staffingindustry.com/news/global-daily-news/capgeminis-q3-revenue-jumps-117-on-acquisitions"
+      },
+      {
+        "id": "capgemini-pour-objectif",
+        "texte": "Objectif 2026 relevé : jusqu’à +9,5 %",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/capgemini-vise-desormais-jusqu-a-9-5-de-croissance-en-2026-porte-par-un-trois_705275"
+      },
+      {
+        "id": "capgemini-pour-ia",
+        "texte": "IA : >10 % des commandes fin 2025",
+        "source": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/capgemini-exceeds-revenue-target-ai-061541263.html"
+      },
+      {
+        "id": "capgemini-pour-commandes",
+        "texte": "Commandes T3 : 5,4 Md€, +3,4 %",
+        "source": "Capgemini",
+        "url": "https://www.capgemini.com/es-es/noticias/notas-de-prensa/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/"
+      },
+      {
+        "id": "capgemini-pour-strategie",
+        "texte": "Conseil en stratégie : +18,6 % au T3",
+        "source": "Économie Matin",
+        "url": "https://www.economiematin.fr/?p=237376"
+      }
+    ],
+    "contre": [
+      {
+        "id": "capgemini-contre-t4",
+        "texte": "T4 attendu en ralentissement : +3 à 4 %",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/capgemini-chiffre-daffaires-en-hausse-de-117-au-troisieme-trimestre-objectif-2026-releve/28290.html"
+      },
+      {
+        "id": "capgemini-contre-acquisitions",
+        "texte": "~5 points de croissance 2026 dus aux acquisitions",
+        "source": "Économie Matin",
+        "url": "https://www.economiematin.fr/?p=237376"
+      },
+      {
+        "id": "capgemini-contre-restructuration",
+        "texte": "Restructuration : 700 M€ sur deux ans",
+        "source": "Domain-b",
+        "url": "https://www.domain-b.com/technology/information-technology/capgemini-earnings-ai-bookings-2026-outlook"
+      },
+      {
+        "id": "capgemini-contre-benefice",
+        "texte": "Bénéfice net 2025 : −4,2 %",
+        "source": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/capgemini-profit-falls-4-2-102456389.html"
+      },
+      {
+        "id": "capgemini-contre-dette",
+        "texte": "Dette nette 2025 : 5,3 Md€, contre 2,1",
+        "source": "Capgemini",
+        "url": "https://www.capgemini.com/mx-es/news/press-releases/full-year-2025-results/"
+      }
+    ]
   },
   "DASSAULT AVIATION": {
+    "id": "dassault-aviation",
     "nom": "Dassault Aviation",
-    "description": "Avionneur français du Rafale et des jets Falcon"
+    "description": "Avionneur français du Rafale et des jets Falcon",
+    "pour": [
+      {
+        "id": "dassault-aviation-pour-ca-s1",
+        "texte": "S1 : ventes +46 %, à 4,2 Md€",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/dassault-aviation-les-rafales-propulsent-le-chiffre-d-affaires-de-46-en-2026_700116"
+      },
+      {
+        "id": "dassault-aviation-pour-carnet",
+        "texte": "Carnet : 208 Rafale et 83 Falcon",
+        "source": "Business AM",
+        "url": "https://fr.businessam.be/?p=266916"
+      },
+      {
+        "id": "dassault-aviation-pour-tresorerie",
+        "texte": "Trésorerie record : plus de 10 Md€",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9646-inde-ukraine-golfe-les-contrats-rafale-que-dassault-attend-encore/"
+      },
+      {
+        "id": "dassault-aviation-pour-livraisons",
+        "texte": "2026 : 28 Rafale et 40 Falcon à livrer",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/dassault-aviation-FR0014004L86/actualites/dassault-aviation-dassault-aviation-vise-la-livraison-de-40-falcon-et-28-rafale-en-2026-1157771.html"
+      },
+      {
+        "id": "dassault-aviation-pour-action",
+        "texte": "Action : +100 % en trois ans",
+        "source": "Börsen-Zeitung",
+        "url": "https://www.boersen-zeitung.de/kapitalmaerkte/dassault-aviation-profitiert-an-der-boerse-von-den-aufruestungsplaenen"
+      }
+    ],
+    "contre": [
+      {
+        "id": "dassault-aviation-contre-commandes",
+        "texte": "Commandes S1 : 2,9 Md€, contre 8,1",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/dassault-aviation-les-rafales-propulsent-le-chiffre-d-affaires-de-46-en-2026_700116"
+      },
+      {
+        "id": "dassault-aviation-contre-marge",
+        "texte": "Marge nette ajustée : 11,9 %, contre 13,6 %",
+        "source": "Dassault Aviation",
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/1/files/2026/07/Communique-Financier-Resultats-du-1er-semestre-2026.pdf"
+      },
+      {
+        "id": "dassault-aviation-contre-surtaxe",
+        "texte": "Surtaxe d’impôt : 96 M€ en 2025",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/dassault-aviation-FR0014004L86/actualites/dassault-aviation-dassault-aviation-vise-la-livraison-de-40-falcon-et-28-rafale-en-2026-1157771.html"
+      },
+      {
+        "id": "dassault-aviation-contre-scaf",
+        "texte": "Avion franco-allemand SCAF abandonné",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/dassault-aviation-fin-du-programme-scaf-cap-sur-une-alternative-francaise/22909.html"
+      },
+      {
+        "id": "dassault-aviation-contre-flottant",
+        "texte": "Flottant étroit : à peine 23 %",
+        "source": "Börsen-Zeitung",
+        "url": "https://www.boersen-zeitung.de/kapitalmaerkte/dassault-aviation-profitiert-an-der-boerse-von-den-aufruestungsplaenen"
+      }
+    ]
   },
   "DASSAULT SYSTEMES": {
+    "id": "dassault-systemes",
     "nom": "Dassault Systèmes",
-    "description": "Éditeur français, leader mondial des logiciels 3D industriels"
+    "description": "Éditeur français, leader mondial des logiciels 3D industriels",
+    "pour": [
+      {
+        "id": "dassault-systemes-pour-ca-t3",
+        "texte": "T3 : 1,55 Md€, contre 1,52 attendu",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/dassault-systemes-chiffre-daffaires-en-hausse-de-5-au-troisieme-trimestre-au-dessus-des-attentes-marge-a-316/28022.html"
+      },
+      {
+        "id": "dassault-systemes-pour-marge",
+        "texte": "Marge 2026 visée : 32,5 à 32,7 %",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/dassault-systemes-releve-ses-objectifs-pour-2026-apres-un-3e-trimestre-robuste-e_705014"
+      },
+      {
+        "id": "dassault-systemes-pour-cloud",
+        "texte": "Cloud : +14 % au T3",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/dassault-systemes-chiffre-daffaires-en-hausse-de-5-au-troisieme-trimestre-au-dessus-des-attentes-marge-a-316/28022.html"
+      },
+      {
+        "id": "dassault-systemes-pour-objectif",
+        "texte": "Objectif 2026 relevé : +4 à 5 %",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/dassault-systemes-releve-ses-objectifs-annuels-9439260"
+      },
+      {
+        "id": "dassault-systemes-pour-action",
+        "texte": "Action : +6 % à fin octobre, CAC −2,2 %",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9216-dassault-systemes-de-la-chute-de-fevrier-a-la-plus-haute-cloture-de-lannee-retour-sur-2026/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "dassault-systemes-contre-chute",
+        "texte": "Action : −20,8 % en une séance",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9312-lia-va-t-elle-tuer-dassault-systemes/"
+      },
+      {
+        "id": "dassault-systemes-contre-licences",
+        "texte": "Licences : −7 % fin 2025",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9216-dassault-systemes-de-la-chute-de-fevrier-a-la-plus-haute-cloture-de-lannee-retour-sur-2026/"
+      },
+      {
+        "id": "dassault-systemes-contre-attentes",
+        "texte": "Objectif 2026 initial jugé décevant : +3 à 5 %",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/dassault-systemes-prend-une-claque-de-19-apres-des-resultats-juges-decevants_688585"
+      },
+      {
+        "id": "dassault-systemes-contre-long-terme",
+        "texte": "Correction de 60 % en quatre ans",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/analyses/dassault_systemes_apres_4_ans_de_baisse_les_signes_de_redressement_se_cherchent_encore-6967"
+      },
+      {
+        "id": "dassault-systemes-contre-arisglobal",
+        "texte": "ArisGlobal payé 1,8 Md$",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/dassault-systemes-grimpe-en-bourse-apres-l-acquisition-d-arisglobal-et-la-confir_700207"
+      }
+    ]
   },
   "Euronext": {
+    "id": "euronext",
     "nom": "Euronext",
-    "description": "Opérateur boursier paneuropéen, leader des actions en Europe"
+    "description": "Opérateur boursier paneuropéen, leader des actions en Europe",
+    "pour": [
+      {
+        "id": "euronext-pour-ca-t3",
+        "texte": "T3 : revenus +24,9 %, à 547,4 M€",
+        "source": "Euronext",
+        "url": "https://www.euronext.com/en/about/media/euronext-press-releases/euronext-publishes-q3-2026-results-and-announces-share"
+      },
+      {
+        "id": "euronext-pour-marge",
+        "texte": "Marge d’EBITDA record : 66,5 %",
+        "source": "FX News Group",
+        "url": "https://fxnewsgroup.com/forex-news/institutional/euronext-registers-19-6-increase-in-fx-trading-revenue-in-q3-2026/"
+      },
+      {
+        "id": "euronext-pour-rachat",
+        "texte": "Rachat d’actions : jusqu’à 350 M€",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/euronext-revenue-up-24-9-in-the-third-quarter-ahead-of-expectations-and-share-buyback/28828.html"
+      },
+      {
+        "id": "euronext-pour-benefice",
+        "texte": "Bénéfice net ajusté T3 : +32 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/euronext-n-v-enx-q3-2026_o0hXM1V1"
+      },
+      {
+        "id": "euronext-pour-action",
+        "texte": "Action : plus de 40 % de hausse en 2026",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/euronext-degrade-a-neutre-par-ubs-l-objectif-maintenu-a-190-euros_707813"
+      }
+    ],
+    "contre": [
+      {
+        "id": "euronext-contre-ubs",
+        "texte": "UBS passe d’« achat » à « neutre »",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/euronext-degrade-a-neutre-par-ubs-l-objectif-maintenu-a-190-euros_707813"
+      },
+      {
+        "id": "euronext-contre-flux",
+        "texte": "Flux opérationnels T3 : 208 M€, contre 401",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/euronext-n-v-enx-q3-2026_o0hXM1V1"
+      },
+      {
+        "id": "euronext-contre-couts",
+        "texte": "Coûts T3 : +13,5 %",
+        "source": "FX News Group",
+        "url": "https://fxnewsgroup.com/forex-news/institutional/euronext-registers-19-6-increase-in-fx-trading-revenue-in-q3-2026/"
+      },
+      {
+        "id": "euronext-contre-volumes",
+        "texte": "Revenus hors volumes : 55 %, contre 60 %",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/euronext-revenue-up-24-9-in-the-third-quarter-ahead-of-expectations-and-share-buyback/28828.html"
+      },
+      {
+        "id": "euronext-contre-seance",
+        "texte": "Action : −3,2 % en une séance de décembre",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/euronext-posts-the-steepest-decline-in-the-cac-40-falling-3/31970.html"
+      }
+    ]
   },
   "FRAETFFOHWIVXPAR": {
+    "id": "health-wellness",
     "nom": "Franklin Health & Wellness",
-    "description": "ETF irlandais : santé et bien-être dans le monde"
+    "description": "ETF irlandais : santé et bien-être dans le monde",
+    "pour": [
+      {
+        "id": "health-wellness-pour-perf",
+        "texte": "+21,2 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003WEWAX4"
+      },
+      {
+        "id": "health-wellness-pour-diversifie",
+        "texte": "Première ligne : 4 % du fonds seulement",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003WEWAX4"
+      },
+      {
+        "id": "health-wellness-pour-lilly",
+        "texte": "Eli Lilly : ventes T3 +39 %",
+        "source": "Finviz",
+        "url": "https://finviz.com/news/411197/lilly-reports-third-quarter-2026-financial-results-raises-full-year-guidance-and-highlights-regulatory-progress-across-the-portfolio"
+      },
+      {
+        "id": "health-wellness-pour-pipelines",
+        "texte": "82 % des biotechs ont un « très bon » pipeline",
+        "source": "Janus Henderson",
+        "url": "https://www.janushenderson.com/en-us/institutional/article/why-healthcare-stocks-could-excel-in-2026/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "health-wellness-contre-taille",
+        "texte": "Fonds minuscule : 3 M€",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003WEWAX4"
+      },
+      {
+        "id": "health-wellness-contre-brevets",
+        "texte": "35 % des ventes pharma perdent leur brevet d’ici 2030",
+        "source": "JPMorgan",
+        "url": "https://privatebank.jpmorgan.com/latam/en/insights/markets-and-investing/tmt/3-reasons-we-now-favor-the-healthcare-sector"
+      },
+      {
+        "id": "health-wellness-contre-medicaid",
+        "texte": "États-Unis : 1 000 Md$ de coupes en dix ans",
+        "source": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/sectors/healthcare/articles/schwab-flags-1-trillion-threat-162140523.html"
+      },
+      {
+        "id": "health-wellness-contre-baisse",
+        "texte": "Pire baisse en trois ans : −19,2 %",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003WEWAX4"
+      }
+    ]
   },
   "GLANBIA PLC": {
+    "id": "glanbia",
     "nom": "Glanbia",
-    "description": "Groupe irlandais, leader mondial de la nutrition sportive"
+    "description": "Groupe irlandais, leader mondial de la nutrition sportive",
+    "pour": [
+      {
+        "id": "glanbia-pour-optimum",
+        "texte": "Optimum Nutrition : ventes +25,8 %",
+        "source": "Irish Farmers Journal",
+        "url": "https://www.farmersjournal.ie/agribusiness/news/glanbia-raises-2026-earnings-forecast-as-optimum-nutrition-sales-jump-25-8-939352"
+      },
+      {
+        "id": "glanbia-pour-bpa",
+        "texte": "Bénéfice par action 2026 relevé : +22 à 24 %",
+        "source": "Morningstar",
+        "url": "https://global.morningstar.com/en-gb/news/alliance-news/1793807891752205100/glanbia-ups-earnings-guidance-following-growth-across-divisions"
+      },
+      {
+        "id": "glanbia-pour-ventes",
+        "texte": "Ventes sur neuf mois : +9,9 %",
+        "source": "Agriland",
+        "url": "https://www.agriland.ie/farming-news/glanbia-raises-earnings-forecast-after-strong-q3-delivery/"
+      },
+      {
+        "id": "glanbia-pour-rbc",
+        "texte": "RBC : surperformance, objectif 26 €",
+        "source": "Proactive",
+        "url": "https://www.proactiveinvestors.com/companies/news/1102895/glanbia-s-13-fall-overstates-kirkland-threat-rbc-says-1102895.html"
+      },
+      {
+        "id": "glanbia-pour-dividende",
+        "texte": "Dividende 2025 : +10 %",
+        "source": "Irish Farmers Journal",
+        "url": "https://www.farmersjournal.ie/amp/agribusiness/news/revenue-rises-profit-falls-at-glanbia-905653"
+      }
+    ],
+    "contre": [
+      {
+        "id": "glanbia-contre-action",
+        "texte": "Action : −12 % en novembre, plus bas annuel",
+        "source": "Irish Times",
+        "url": "https://www.irishtimes.com/business/2026/11/25/glanbia-sheds-half-a-billion-in-value-amid-competition-and-hedging-concerns/"
+      },
+      {
+        "id": "glanbia-contre-kirkland",
+        "texte": "Costco Kirkland : 8 à 12 % moins cher",
+        "source": "Irish Times",
+        "url": "https://www.irishtimes.com/business/2026/11/25/glanbia-sheds-half-a-billion-in-value-amid-competition-and-hedging-concerns/"
+      },
+      {
+        "id": "glanbia-contre-volumes",
+        "texte": "Volumes Nutrition T3 : −4,7 %",
+        "source": "The Stock Observer",
+        "url": "https://www.thestockobserver.com/2026/11/04/glanbia-q3-earnings-call-highlights.html"
+      },
+      {
+        "id": "glanbia-contre-dette",
+        "texte": "Dette nette : 704 M$",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/glanbia-plc-gl9-q3-2026_F9O4A1fG"
+      },
+      {
+        "id": "glanbia-contre-benefice",
+        "texte": "Bénéfices 2025 : −9,4 %",
+        "source": "Irish Farmers Journal",
+        "url": "https://www.farmersjournal.ie/amp/agribusiness/news/revenue-rises-profit-falls-at-glanbia-905653"
+      }
+    ]
   },
   "iS Agri bus Acc": {
+    "id": "agribusiness",
     "nom": "iShares Agribusiness",
-    "description": "ETF irlandais : engrais, semences et machines agricoles"
+    "description": "ETF irlandais : engrais, semences et machines agricoles",
+    "pour": [
+      {
+        "id": "agribusiness-pour-perf",
+        "texte": "+14,9 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B6R52143"
+      },
+      {
+        "id": "agribusiness-pour-adm",
+        "texte": "ADM : bénéfice T3 de 821 M$, contre 108",
+        "source": "World Grain",
+        "url": "https://www.world-grain.com/articles/23417-adm-earnings-up-sharply-in-third-quarter"
+      },
+      {
+        "id": "agribusiness-pour-cf",
+        "texte": "CF Industries : 1,78 Md$ gagnés en neuf mois",
+        "source": "Finviz",
+        "url": "https://finviz.com/news/416131/cf-industries-holdings-inc-reports-first-nine-months-2026-net-earnings-of-178-billion-adjusted-ebitda-of-301-billion"
+      },
+      {
+        "id": "agribusiness-pour-nutrien-cash",
+        "texte": "Nutrien : trésorerie d’exploitation +17 %",
+        "source": "VZ VermögensZentrum",
+        "url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/nutrien-q3-2026-net-earnings-fall-39-year-over-year-usd-288-million"
+      }
+    ],
+    "contre": [
+      {
+        "id": "agribusiness-contre-nutrien",
+        "texte": "Nutrien : bénéfice T3 −39 %",
+        "source": "VZ VermögensZentrum",
+        "url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/nutrien-q3-2026-net-earnings-fall-39-year-over-year-usd-288-million"
+      },
+      {
+        "id": "agribusiness-contre-deere",
+        "texte": "Deere : bénéfice 2026 de 4,86 Md$, contre 5,03",
+        "source": "Finviz",
+        "url": "https://finviz.com/news/427213/deere-reports-net-income-of-1051-billion-for-fourth-quarter-4860-billion-for-fiscal-year"
+      },
+      {
+        "id": "agribusiness-contre-tarifs",
+        "texte": "Deere : 900 M$ de droits de douane en 2026",
+        "source": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/deere-co-q2-2026-earnings-230050659.html"
+      },
+      {
+        "id": "agribusiness-contre-baisse",
+        "texte": "Pire baisse en trois ans : −32,8 %",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B6R52143"
+      }
+    ]
   },
   "IVZ NASDAQ BIOTECH": {
+    "id": "nasdaq-biotech",
     "nom": "Invesco Nasdaq Biotech",
-    "description": "ETF irlandais : biotechs cotées au Nasdaq"
+    "description": "ETF irlandais : biotechs cotées au Nasdaq",
+    "pour": [
+      {
+        "id": "nasdaq-biotech-pour-perf",
+        "texte": "+41,7 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BQ70R696"
+      },
+      {
+        "id": "nasdaq-biotech-pour-rachats",
+        "texte": "Rachats du secteur : 78 Md$ à mi-2026",
+        "source": "RBC",
+        "url": "https://www.rbccm.com/en/insights/2026/09/whats-driving-biotechs-latest-rally"
+      },
+      {
+        "id": "nasdaq-biotech-pour-sondage",
+        "texte": "58 % des investisseurs attendent une surperformance",
+        "source": "RBC",
+        "url": "https://www.rbccm.com/en/insights/2026/09/whats-driving-biotechs-latest-rally"
+      },
+      {
+        "id": "nasdaq-biotech-pour-rentables",
+        "texte": "Biotechs rentables : 38 % en 2027, contre 20 %",
+        "source": "Janus Henderson",
+        "url": "https://www.janushenderson.com/en-us/institutional/article/why-healthcare-stocks-could-excel-in-2026/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "nasdaq-biotech-contre-valorisation",
+        "texte": "22 % seulement jugent le secteur sous-évalué",
+        "source": "RBC",
+        "url": "https://www.rbccm.com/en/insights/2026/09/whats-driving-biotechs-latest-rally"
+      },
+      {
+        "id": "nasdaq-biotech-contre-concentration",
+        "texte": "Dix titres pèsent 48 % du fonds",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BQ70R696"
+      },
+      {
+        "id": "nasdaq-biotech-contre-frais",
+        "texte": "Frais : 0,40 %, contre 0,35 % chez iShares",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BQ70R696"
+      },
+      {
+        "id": "nasdaq-biotech-contre-chute",
+        "texte": "Petites biotechs : −40 % début 2025",
+        "source": "Janus Henderson",
+        "url": "https://www.janushenderson.com/en-us/institutional/article/why-healthcare-stocks-could-excel-in-2026/"
+      }
+    ]
   },
   "L’Oréal": {
+    "id": "loreal",
     "nom": "L’Oréal",
-    "description": "Groupe français, n°1 mondial des cosmétiques"
+    "description": "Groupe français, n°1 mondial des cosmétiques",
+    "pour": [
+      {
+        "id": "loreal-pour-ca-t3",
+        "texte": "T3 : ventes publiées +11,9 %",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/l-oreal-6-9-de-croissance-a-donnees-comparables-a-neuf-mois-7243267"
+      },
+      {
+        "id": "loreal-pour-europe",
+        "texte": "Europe : +9,6 % sur neuf mois",
+        "source": "Modaes",
+        "url": "https://www.modaes.com/global/companies/loreal-grows-77-through-september-and-exceeds-35337-million-in-sales"
+      },
+      {
+        "id": "loreal-pour-dermo",
+        "texte": "Beauté dermatologique : +11,6 %",
+        "source": "Global Cosmetics News",
+        "url": "https://www.globalcosmeticsnews.com/loreal-reports-7-7-sales-growth-to-e35-33-billion-as-beauty-business-accelerates/"
+      },
+      {
+        "id": "loreal-pour-ecommerce",
+        "texte": "E-commerce : environ +17 %",
+        "source": "L’Oréal",
+        "url": "https://www.loreal.com/it-it/italy/press-release/finance/sales-at-30-september-2026/"
+      },
+      {
+        "id": "loreal-pour-marge",
+        "texte": "Marge opérationnelle : 19,2 %, en hausse",
+        "source": "Morningstar",
+        "url": "https://global.morningstar.com/fr/actions/rsultats-de-loreal"
+      }
+    ],
+    "contre": [
+      {
+        "id": "loreal-contre-deutsche",
+        "texte": "Deutsche Bank passe de « conserver » à « vendre »",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/l-oreal-plombe-par-une-degradation-de-deutsche-bank-9432167"
+      },
+      {
+        "id": "loreal-contre-chine",
+        "texte": "Chine : +0,6 % seulement fin 2025",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/2026/02/loreal-resultats-2025-fin-annee-decevante"
+      },
+      {
+        "id": "loreal-contre-bpa",
+        "texte": "Bénéfice par action 2025 : −4,5 %",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/2026/02/loreal-resultats-2025-fin-annee-decevante"
+      },
+      {
+        "id": "loreal-contre-grand-public",
+        "texte": "Grand public : +4,2 % seulement",
+        "source": "Global Cosmetics News",
+        "url": "https://www.globalcosmeticsnews.com/loreal-reports-7-7-sales-growth-to-e35-33-billion-as-beauty-business-accelerates/"
+      },
+      {
+        "id": "loreal-contre-attentes",
+        "texte": "Fin 2025 : +6 %, contre 6,3 % attendus",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/loreal-FR0000120321/actualites/loreal-la-croissance-de-l-oreal-subit-un-violent-coup-de-frein-en-chine-et-le-groupe-de-cosmetiques-chute-de-4-a-la-bourse-de-paris-1156536.html"
+      }
+    ]
   },
   "L&G Cyber Security": {
+    "id": "cyber-security",
     "nom": "L&G Cyber Security",
-    "description": "ETF irlandais : spécialistes mondiaux de la cybersécurité"
+    "description": "ETF irlandais : spécialistes mondiaux de la cybersécurité",
+    "pour": [
+      {
+        "id": "cyber-security-pour-perf",
+        "texte": "+103 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYPLS672"
+      },
+      {
+        "id": "cyber-security-pour-marche",
+        "texte": "Marché mondial : 276 Md$ prévus en 2027",
+        "source": "Software Strategies",
+        "url": "https://softwarestrategiesblog.com/2026/11/09/cybersecurity-spending-forecasts-2027-compared-gartner-idc-forrester-omdia/"
+      },
+      {
+        "id": "cyber-security-pour-fortinet",
+        "texte": "Fortinet : facturations T3 +29 %",
+        "source": "iTWire",
+        "url": "https://itwire.com/guest-articles/company-news/fortinet-reports-strong-third-quarter-2026-financial-results"
+      },
+      {
+        "id": "cyber-security-pour-fortinet-objectif",
+        "texte": "Fortinet : objectifs relevés trois fois en 2026",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/fortinet-inc-ftnt-q3-2026_3gFVkXGg"
+      }
+    ],
+    "contre": [
+      {
+        "id": "cyber-security-contre-valorisation",
+        "texte": "Fortinet : 59,8 fois les bénéfices",
+        "source": "Stocktwits",
+        "url": "https://stocktwits.com/news-articles/markets/equity/cybersecurity-stocks-pare-early-week-gains-analysts-see-ai-security-demand-building-but-valuations-raise-the-bar/cZMOWeyRBOf"
+      },
+      {
+        "id": "cyber-security-contre-encombre",
+        "texte": "Bernstein : secteur de plus en plus encombré",
+        "source": "Stocktwits",
+        "url": "https://stocktwits.com/news-articles/markets/equity/cybersecurity-stocks-pare-early-week-gains-analysts-see-ai-security-demand-building-but-valuations-raise-the-bar/cZMOWeyRBOf"
+      },
+      {
+        "id": "cyber-security-contre-frais",
+        "texte": "Frais : 0,69 %, contre 0,40 % chez iShares",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYPLS672"
+      },
+      {
+        "id": "cyber-security-contre-volatilite",
+        "texte": "Volatilité sur un an : 37,2 %",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYPLS672"
+      }
+    ]
   },
   "LS -1X TESLA": {
+    "id": "short-tesla",
     "nom": "Leverage Shares −1x Tesla",
-    "description": "ETP irlandais : inverse de la variation quotidienne de Tesla"
+    "description": "ETP irlandais : inverse de la variation quotidienne de Tesla",
+    "pour": [
+      {
+        "id": "short-tesla-pour-operationnel",
+        "texte": "Tesla : résultat opérationnel T3 −56 %",
+        "source": "Electrek",
+        "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/"
+      },
+      {
+        "id": "short-tesla-pour-benefice",
+        "texte": "Tesla : bénéfice net T3 −43 %",
+        "source": "Electrive",
+        "url": "https://electrive.com/2026/10/22/tesla-q3-results-full-order-books-but-declining-figures"
+      },
+      {
+        "id": "short-tesla-pour-energie",
+        "texte": "Tesla : revenus énergie −16 %",
+        "source": "Drive Tesla Canada",
+        "url": "https://driveteslacanada.ca/news/tesla-q3-2026-earnings-results/"
+      },
+      {
+        "id": "short-tesla-pour-perte",
+        "texte": "Perte limitée à la mise",
+        "source": "Leverage Shares",
+        "url": "https://leverageshares.com/en-eu/etps/leverage-shares-1x-tesla-etp/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "short-tesla-contre-court-terme",
+        "texte": "Conçu pour le très court terme",
+        "source": "Leverage Shares",
+        "url": "https://leverageshares.com/en-eu/etps/leverage-shares-1x-tesla-etp/"
+      },
+      {
+        "id": "short-tesla-contre-livraisons",
+        "texte": "Tesla : 486 532 livraisons, 461 974 attendues",
+        "source": "Electrek",
+        "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/"
+      },
+      {
+        "id": "short-tesla-contre-tresorerie",
+        "texte": "Tesla : 45,45 Md$ de trésorerie",
+        "source": "Tesla North",
+        "url": "https://teslanorth.com/2026/10/21/tesla-q3-2026-earnings/"
+      },
+      {
+        "id": "short-tesla-contre-marge",
+        "texte": "Tesla : marge brute 19,6 %, contre 18 %",
+        "source": "Drive Tesla Canada",
+        "url": "https://driveteslacanada.ca/news/tesla-q3-2026-earnings-results/"
+      }
+    ]
   },
   "MONTEA": {
+    "id": "montea",
     "nom": "Montea",
-    "description": "Foncière belge spécialisée dans l’immobilier logistique"
+    "description": "Foncière belge spécialisée dans l’immobilier logistique",
+    "pour": [
+      {
+        "id": "montea-pour-epra",
+        "texte": "Bénéfice EPRA par action : +7 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/montea-comm-va-mont-q3-2026_FYwQBhCo"
+      },
+      {
+        "id": "montea-pour-occupation",
+        "texte": "Taux d’occupation : 99,4 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/montea-comm-va-mont-q3-2026_FYwQBhCo"
+      },
+      {
+        "id": "montea-pour-italie",
+        "texte": "Italie : 20 M€ de loyers annuels ajoutés",
+        "source": "Bolero",
+        "url": "https://www.bolero.be/nl/analyse-en-inzicht/blog/montea-zet-stap-naar-italie-met-strategisch-partnership-van-383-miljoen-euro"
+      },
+      {
+        "id": "montea-pour-prime",
+        "texte": "Actions émises 28 % au-dessus du cours",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/montea-acquires-eur344m-of-logistics-assets-from-wlp-paid-in-shares-with-a-28-premium/28273.html"
+      },
+      {
+        "id": "montea-pour-analystes",
+        "texte": "Analystes : « achat fort », objectif 77,79 €",
+        "source": "StockAnalysis",
+        "url": "https://stockanalysis.com/quote/ebr/MONT/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "montea-contre-ltv",
+        "texte": "Endettement : 39,8 % du patrimoine",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/montea-comm-va-mont-q2-2026_FYwQBtFw"
+      },
+      {
+        "id": "montea-contre-dette-ebitda",
+        "texte": "Dette nette : 7,7 fois l’EBITDA",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/montea-comm-va-mont-q2-2026_FYwQBtFw"
+      },
+      {
+        "id": "montea-contre-dilution",
+        "texte": "2,64 millions d’actions nouvelles émises",
+        "source": "Bolero",
+        "url": "https://www.bolero.be/nl/analyse-en-inzicht/blog/montea-zet-stap-naar-italie-met-strategisch-partnership-van-383-miljoen-euro"
+      },
+      {
+        "id": "montea-contre-benefice",
+        "texte": "Bénéfice net 2025 : −4,8 %",
+        "source": "StockAnalysis",
+        "url": "https://stockanalysis.com/quote/ebr/MONT/"
+      },
+      {
+        "id": "montea-contre-rendement",
+        "texte": "Italie/Allemagne : rendement net de 5,7 %",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/montea-acquires-eur344m-of-logistics-assets-from-wlp-paid-in-shares-with-a-28-premium/28273.html"
+      }
+    ]
   },
   "MSCI Wld Hlth US A": {
+    "id": "world-health",
     "nom": "iShares World Health Care",
-    "description": "ETF irlandais : géants mondiaux de la santé"
+    "description": "ETF irlandais : géants mondiaux de la santé",
+    "pour": [
+      {
+        "id": "world-health-pour-perf",
+        "texte": "+23,9 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009QS7W62"
+      },
+      {
+        "id": "world-health-pour-frais",
+        "texte": "Frais réduits : 0,18 % par an",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009QS7W62"
+      },
+      {
+        "id": "world-health-pour-lilly",
+        "texte": "Eli Lilly : objectif de ventes relevé de 6,4 %",
+        "source": "StockStory",
+        "url": "https://stockstory.org/us/stocks/nyse/lly/news/earnings/eli-lilly-nyselly-reports-upbeat-q3-2026-guides-for-strong-full-year-sales"
+      },
+      {
+        "id": "world-health-pour-resultats",
+        "texte": "Santé : bénéfices 13 % au-dessus des attentes (T3 2025)",
+        "source": "JPMorgan",
+        "url": "https://privatebank.jpmorgan.com/latam/en/insights/markets-and-investing/tmt/3-reasons-we-now-favor-the-healthcare-sector"
+      }
+    ],
+    "contre": [
+      {
+        "id": "world-health-contre-concentration",
+        "texte": "Eli Lilly : 11,9 % du fonds",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009QS7W62"
+      },
+      {
+        "id": "world-health-contre-prix",
+        "texte": "Santé : 14 % plus chère que d’habitude",
+        "source": "XTB",
+        "url": "https://www.xtb.com/int/market-analysis/news-and-research/are-defensive-stocks-a-has-the-capital-rotation-gone-too-far"
+      },
+      {
+        "id": "world-health-contre-medicaid",
+        "texte": "Medicaid : ~7 millions d’assurés en moins",
+        "source": "Citi",
+        "url": "https://www.citigroup.com/global/insights/global-healthcare-the-times-they-are-a-changin"
+      },
+      {
+        "id": "world-health-contre-baisse",
+        "texte": "Pire baisse en cinq ans : −21,9 %",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009QS7W62"
+      }
+    ]
   },
   "Orange": {
+    "id": "orange",
     "nom": "Orange",
-    "description": "Opérateur télécom français, n°1 en France"
+    "description": "Opérateur télécom français, n°1 en France",
+    "pour": [
+      {
+        "id": "orange-pour-ebitdaal",
+        "texte": "EBITDAaL T3 : +4,6 %",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/grace-a-une-acceleration-au-troisieme-trimestre-orange-releve-un-objectif-9628974"
+      },
+      {
+        "id": "orange-pour-afrique",
+        "texte": "Afrique et Moyen-Orient : +14,2 %",
+        "source": "MFN",
+        "url": "https://mfn.se/all/a/orange/orange-orange-maintains-solid-revenue-growth-in-the-third-quarter-and-raises-its-full-year-ebitdaal-growth-target-913a5987"
+      },
+      {
+        "id": "orange-pour-cash",
+        "texte": "EBITDAaL moins investissements T3 : +10,3 %",
+        "source": "TelecomLead",
+        "url": "https://telecomlead.com/5g/orange-q3-2026-revenue-rises-3-6-to-e12-19-billion-ebitdaal-up-4-6-mobile-subscribers-reach-322-million-128401"
+      },
+      {
+        "id": "orange-pour-oddo",
+        "texte": "Oddo BHF : objectif de 16,50 à 19,50 €",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites-amp/orange-divise-les-analystes-sur-ses-perspectives-de-croissance-366229"
+      },
+      {
+        "id": "orange-pour-action",
+        "texte": "Action : +51 % en cinq ans, CAC +15 %",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/orange-FR0000133308/actualites/orange-eclipsant-les-resultats-superieurs-aux-attentes-et-le-relevement-d-un-objectif-clef-le-risque-france-plombe-orange-en-bourse-et-empeche-son-action-de-decoller-1172519.html"
+      }
+    ],
+    "contre": [
+      {
+        "id": "orange-contre-france",
+        "texte": "France : +0,5 % seulement au T3",
+        "source": "Alloforfait",
+        "url": "https://alloforfait.fr/actualites/155324-resultats-3e-trimestre-orange-progresse-dans-tous-ses-marches.html"
+      },
+      {
+        "id": "orange-contre-morgan-stanley",
+        "texte": "Morgan Stanley : « sous-pondérer », −4,48 % en séance",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/orange-a-court-de-jus-a-paris-7099554"
+      },
+      {
+        "id": "orange-contre-dette",
+        "texte": "SFR : endettement en hausse",
+        "source": "Boursorama",
+        "url": "https://www.boursorama.com/bourse/actualites-amp/orange-lanterne-rouge-du-cac-barclays-voit-un-potentiel-limite-21c132156b58d7e45778c72200efd5a9"
+      },
+      {
+        "id": "orange-contre-facture",
+        "texte": "Facture mobile moyenne : −0,80 € en un an",
+        "source": "Alloforfait",
+        "url": "https://alloforfait.fr/actualites/155324-resultats-3e-trimestre-orange-progresse-dans-tous-ses-marches.html"
+      },
+      {
+        "id": "orange-contre-cours",
+        "texte": "Action : −13,1 % en trois mois",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/orange-FR0000133308/actualites/orange-eclipsant-les-resultats-superieurs-aux-attentes-et-le-relevement-d-un-objectif-clef-le-risque-france-plombe-orange-en-bourse-et-empeche-son-action-de-decoller-1172519.html"
+      }
+    ]
   },
   "PRYSMIAN": {
+    "id": "prysmian",
     "nom": "Prysmian",
-    "description": "Groupe italien, n°1 mondial des câbles électriques et télécoms"
+    "description": "Groupe italien, n°1 mondial des câbles électriques et télécoms",
+    "pour": [
+      {
+        "id": "prysmian-pour-ebitda",
+        "texte": "EBITDA ajusté T3 record : +32,1 %",
+        "source": "Il Sole 24 Ore",
+        "url": "https://en.ilsole24ore.com/art/prysmian-posts-strong-quarterly-results-guidance-raised-brokers-optimistic-AJ0HaoxB"
+      },
+      {
+        "id": "prysmian-pour-organique",
+        "texte": "T3 : croissance organique de 13,1 %",
+        "source": "Teleborsa",
+        "url": "https://www.teleborsa.it/News/2026/10/29/prysmian-aumenta-ancora-la-guidance-2026-dopo-il-miglior-trimestre-di-sempre-5.html"
+      },
+      {
+        "id": "prysmian-pour-transmission",
+        "texte": "Transmission : marge de 20 %, contre 17,8 %",
+        "source": "Prysmian",
+        "url": "https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date"
+      },
+      {
+        "id": "prysmian-pour-dette",
+        "texte": "Dette nette ramenée à 2,86 Md€",
+        "source": "SoldiOnline",
+        "url": "https://www.soldionline.it/notizie/azioni-italia/prysmian-alza-la-guidance-nel-trimestre-ricavi-a-642-miliardi-131"
+      },
+      {
+        "id": "prysmian-pour-objectifs",
+        "texte": "Objectifs 2028 dépassés deux ans plus tôt",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/prysmian-s-p-a-pry-q3-2026_oqsOWAKE"
+      }
+    ],
+    "contre": [
+      {
+        "id": "prysmian-contre-benefice",
+        "texte": "Bénéfice net T3 : −31,4 %",
+        "source": "SoldiOnline",
+        "url": "https://www.soldionline.it/notizie/azioni-italia/prysmian-alza-la-guidance-nel-trimestre-ricavi-a-642-miliardi-131"
+      },
+      {
+        "id": "prysmian-contre-jefferies",
+        "texte": "Jefferies : objectif de 180 à 164 €",
+        "source": "Il Sole 24 Ore",
+        "url": "https://en.ilsole24ore.com/art/prysmian-falls-as-jefferies-cuts-its-target-price-to-164-euros-AJSK7I0"
+      },
+      {
+        "id": "prysmian-contre-atkore-dette",
+        "texte": "Atkore financé à 60 % par la dette",
+        "source": "Il Sole 24 Ore",
+        "url": "https://en.ilsole24ore.com/art/prysmians-market-decline-met-with-a-lukewarm-response-to-the-atkore-deal-AJ24cad"
+      },
+      {
+        "id": "prysmian-contre-atkore-prix",
+        "texte": "Atkore : 3,8 Md$, prime de 30 %",
+        "source": "Euronext",
+        "url": "https://live.euronext.com/en/financial-news/prysmian-strikes-38-billion-deal-buy-atkore-us-electrical-push"
+      },
+      {
+        "id": "prysmian-contre-amerique",
+        "texte": "40 % des ventes en Amérique du Nord",
+        "source": "Euronext",
+        "url": "https://live.euronext.com/en/financial-news/prysmian-strikes-38-billion-deal-buy-atkore-us-electrical-push"
+      }
+    ]
   },
   "SANOFI": {
+    "id": "sanofi",
     "nom": "Sanofi",
-    "description": "Laboratoire français, parmi les leaders mondiaux des vaccins"
+    "description": "Laboratoire français, parmi les leaders mondiaux des vaccins",
+    "pour": [
+      {
+        "id": "sanofi-pour-ca-t3",
+        "texte": "T3 : ventes +14,3 % à changes constants",
+        "source": "France Épargne",
+        "url": "https://www.france-epargne.fr/news/sanofi-releve-ses-objectifs-2026-pour-la-deuxieme-fois-et-bondit-de-47-a-la-bourse-de-paris"
+      },
+      {
+        "id": "sanofi-pour-dupixent",
+        "texte": "Dupixent : +34,8 %, à 5,7 Md€",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/sanofi-raises-its-2026-targets-after-a-third-quarter-with-a-14-3-increase-driven-by-dupixent/28300.html"
+      },
+      {
+        "id": "sanofi-pour-marge",
+        "texte": "Marge opérationnelle : 30 %, contre 29 %",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/sanofi-objectifs-2026-dupixent"
+      },
+      {
+        "id": "sanofi-pour-lancements",
+        "texte": "Nouveaux médicaments : +31,4 %",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/sanofi-raises-its-2026-targets-after-a-third-quarter-with-a-14-3-increase-driven-by-dupixent/28300.html"
+      },
+      {
+        "id": "sanofi-pour-bpa",
+        "texte": "Bénéfice par action T3 : 3,55 €, contre 2,81 attendus",
+        "source": "France Épargne",
+        "url": "https://www.france-epargne.fr/news/sanofi-releve-ses-objectifs-2026-pour-la-deuxieme-fois-et-bondit-de-47-a-la-bourse-de-paris"
+      }
+    ],
+    "contre": [
+      {
+        "id": "sanofi-contre-vaccins",
+        "texte": "Vaccins : −6,6 % au T3",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/sanofi-objectifs-2026-dupixent"
+      },
+      {
+        "id": "sanofi-contre-brevet",
+        "texte": "Dupixent : brevet expirant en 2031",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/marches/sanofi-penalise-en-bourse-par-l-abandon-du-developpement-de-l-amlitelimab-dans-l_700300"
+      },
+      {
+        "id": "sanofi-contre-dependance",
+        "texte": "Dupixent : 40 % des ventes au T1",
+        "source": "Börsen-Zeitung",
+        "url": "https://www.boersen-zeitung.de/unternehmen-branchen/fuer-die-neue-sanofi-chefin-steigt-der-ma-druck"
+      },
+      {
+        "id": "sanofi-contre-amlitelimab",
+        "texte": "Amlitelimab abandonné dans l’eczéma",
+        "source": "pharmaphorum",
+        "url": "https://pharmaphorum.com/news/sanofi-gives-amlitelimab-atopic-dermatitis"
+      },
+      {
+        "id": "sanofi-contre-action",
+        "texte": "Action : près de −23 % en trois ans",
+        "source": "Börsen-Zeitung",
+        "url": "https://www.boersen-zeitung.de/unternehmen-branchen/fuer-die-neue-sanofi-chefin-steigt-der-ma-druck"
+      }
+    ]
   },
   "SCHNEIDER ELECTRIC": {
+    "id": "schneider",
     "nom": "Schneider Electric",
-    "description": "Groupe français, leader mondial de la gestion électrique"
+    "description": "Groupe français, leader mondial de la gestion électrique",
+    "pour": [
+      {
+        "id": "schneider-pour-ca-t3",
+        "texte": "T3 : croissance organique de 16,9 %",
+        "source": "ARC Advisory",
+        "url": "https://www.arcweb.com/node/164524"
+      },
+      {
+        "id": "schneider-pour-attentes",
+        "texte": "T3 : 11,46 Md€, contre 11,13 attendus",
+        "source": "Crypto Briefing",
+        "url": "https://cryptobriefing.com/schneider-electric-fastest-sales-growth-five-years/"
+      },
+      {
+        "id": "schneider-pour-ebita",
+        "texte": "Objectif d’EBITA relevé : +18 à 21 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/schneider-electric-s-e-su-q3-2026_3gmCZHMY"
+      },
+      {
+        "id": "schneider-pour-chine",
+        "texte": "Chine et Asie de l’Est : +26,1 %",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/actions-b/schneider-electric-revenue-up-16-9-organically-in-third-quarter-adjusted-ebita-target-raised/27273.html"
+      },
+      {
+        "id": "schneider-pour-synergies",
+        "texte": "PTC : 250 M€ d’économies annuelles visées",
+        "source": "Business News Today",
+        "url": "https://business-news-today.com/schneider-electrics-22-6bn-ptc-deal-adds-up-to-e17bn-of-new-debt/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "schneider-contre-ptc-action",
+        "texte": "Rachat de PTC : −9,97 % en une séance",
+        "source": "FinanceFeeds",
+        "url": "https://financefeeds.com/schneider-electric-ptc-acquisition/"
+      },
+      {
+        "id": "schneider-contre-ptc-dette",
+        "texte": "PTC : 16 à 17 Md€ empruntés",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/8776-schneider-electric-sendette-pour-un-pari-record/"
+      },
+      {
+        "id": "schneider-contre-rachats",
+        "texte": "Rachats d’actions suspendus deux ans",
+        "source": "CTOL Digital",
+        "url": "https://ctol.digital/news/schneider-electric-ptc-acquisition-valuation-buyback-pause/"
+      },
+      {
+        "id": "schneider-contre-barclays",
+        "texte": "Barclays : objectif de 326 à 256 €",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/schneider-electric-shares-down-18-7-over-three-months-legrand-also-lower/31697.html"
+      },
+      {
+        "id": "schneider-contre-prix",
+        "texte": "Moyenne tension : pression sur les prix redoutée",
+        "source": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/schneider-electric-downgraded-equal-weight-155008545.html"
+      }
+    ]
   },
   "SPDR MSCI W C STAP": {
+    "id": "consumer-staples",
     "nom": "SPDR World Consumer Staples",
-    "description": "ETF irlandais : produits de consommation courante mondiaux"
+    "description": "ETF irlandais : produits de consommation courante mondiaux",
+    "pour": [
+      {
+        "id": "consumer-staples-pour-perf",
+        "texte": "+21,1 % sur un an (fin octobre)",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYTRR756"
+      },
+      {
+        "id": "consumer-staples-pour-defensif",
+        "texte": "Secteur américain : +11 % en trois mois, S&P −5 %",
+        "source": "XTB",
+        "url": "https://www.xtb.com/int/market-analysis/news-and-research/are-defensive-stocks-a-has-the-capital-rotation-gone-too-far"
+      },
+      {
+        "id": "consumer-staples-pour-walmart",
+        "texte": "Walmart : ventes T3 +5,2 %",
+        "source": "Supermarket News",
+        "url": "https://www.supermarketnews.com/finance/walmart-raises-full-year-outlook-after-strong-third-quarter-sales-ecommerce-growth"
+      },
+      {
+        "id": "consumer-staples-pour-nestle",
+        "texte": "Nestlé : +4 % au T3, contre 3,4 attendus",
+        "source": "ESM Magazine",
+        "url": "https://www.esmmagazine.com/a-brands/nestle-beats-sales-forecasts-as-ceos-turnaround-gains-pace-324293"
+      },
+      {
+        "id": "consumer-staples-pour-baisse",
+        "texte": "Pire baisse en cinq ans : −12,3 % seulement",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYTRR756"
+      }
+    ],
+    "contre": [
+      {
+        "id": "consumer-staples-contre-cher",
+        "texte": "Secteur : 24,7 fois les bénéfices, proche du record",
+        "source": "XTB",
+        "url": "https://www.xtb.com/int/market-analysis/news-and-research/are-defensive-stocks-a-has-the-capital-rotation-gone-too-far"
+      },
+      {
+        "id": "consumer-staples-contre-costco",
+        "texte": "Costco : 47,4 fois les bénéfices attendus",
+        "source": "XTB",
+        "url": "https://www.xtb.com/int/market-analysis/news-and-research/are-defensive-stocks-a-has-the-capital-rotation-gone-too-far"
+      },
+      {
+        "id": "consumer-staples-contre-pg",
+        "texte": "Procter & Gamble : bénéfice par action +0,5 % seulement",
+        "source": "Finviz",
+        "url": "https://finviz.com/news/406765/pg-beats-on-a-volume-led-sales-rebound-but-a-swelling-cost-bill-keeps-guidance-pinned-in-place"
+      },
+      {
+        "id": "consumer-staples-contre-concentration",
+        "texte": "Dix titres pèsent 60 % du fonds",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYTRR756"
+      },
+      {
+        "id": "consumer-staples-contre-frais",
+        "texte": "Frais : 0,30 %, contre 0,25 % chez Xtrackers",
+        "source": "justETF",
+        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYTRR756"
+      }
+    ]
   },
   "SPIE": {
+    "id": "spie",
     "nom": "SPIE",
-    "description": "Groupe français, leader européen indépendant des services multitechniques"
+    "description": "Groupe français, leader européen indépendant des services multitechniques",
+    "pour": [
+      {
+        "id": "spie-pour-organique",
+        "texte": "T3 : croissance organique de 4,7 %",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/spie-la-croissance-organique-grimpe-a-4-7-au-troisieme-trimestre-2894438"
+      },
+      {
+        "id": "spie-pour-production",
+        "texte": "T3 : activité +13,7 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/spie-sa-spie-q3-2026_oC22CjM7"
+      },
+      {
+        "id": "spie-pour-marge",
+        "texte": "Marge 2025 record : 7,6 %",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/spie-FR0012757854/actualites/spie-spie-ameliore-sa-marge-releve-son-objectif-2028-et-change-de-tete-1157942.html"
+      },
+      {
+        "id": "spie-pour-objectif",
+        "texte": "Marge visée : 8 % d’ici 2028",
+        "source": "SPIE",
+        "url": "https://www.spie.com/sites/www.spie.com/files/2026-03/SPIE%20-%20Communiqu%C3%A9%20de%20presse%20R%C3%A9sultats%20FY%202025.pdf"
+      },
+      {
+        "id": "spie-pour-dividende",
+        "texte": "Dividende 2025 : 1,08 €, +8 %",
+        "source": "SPIE",
+        "url": "https://www.spie.com/sites/www.spie.com/files/2026-03/SPIE%20-%20Communiqu%C3%A9%20de%20presse%20R%C3%A9sultats%20FY%202025.pdf"
+      }
+    ],
+    "contre": [
+      {
+        "id": "spie-contre-france",
+        "texte": "France : −1,9 % au T2",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/spie-FR0012757854/actualites/spie-la-croissance-en-france-reste-decevante-pour-spie-selon-jefferies-le-titre-est-en-repli-de-5-1167819.html"
+      },
+      {
+        "id": "spie-contre-dette",
+        "texte": "Dette nette : 1,97 Md€, contre 1,61",
+        "source": "Rapport semestriel SPIE",
+        "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/8888/01/FCMKW135093_20260730.pdf"
+      },
+      {
+        "id": "spie-contre-t1",
+        "texte": "T1 : croissance organique de −0,9 %",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/spie-la-croissance-organique-grimpe-a-4-7-au-troisieme-trimestre-2894438"
+      },
+      {
+        "id": "spie-contre-resultats",
+        "texte": "Résultats 2025 mal reçus : −4,6 % en séance",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/spie-FR0012757854/actualites/spie-spie-candidat-au-cac-40-le-specialiste-du-genie-mecanique-spie-livre-une-copie-trop-juste-aux-yeux-de-la-bourse-et-tourne-la-longue-page-gauthier-louette-1157975.html"
+      },
+      {
+        "id": "spie-contre-acquisitions",
+        "texte": "T3 : 9 points de croissance achetés",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/spie-sa-spie-q3-2026_oC22CjM7"
+      }
+    ]
   },
   "TECHNIP ENERGIES": {
+    "id": "technip-energies",
     "nom": "Technip Energies",
-    "description": "Ingénieriste français, leader mondial des usines de GNL"
+    "description": "Ingénieriste français, leader mondial des usines de GNL",
+    "pour": [
+      {
+        "id": "technip-energies-pour-carnet",
+        "texte": "Carnet : 24,5 Md€, +54 %",
+        "source": "Business News Today",
+        "url": "https://business-news-today.com/technip-energies-backlog-hits-e24-5bn-as-earnings-pressure-tests-its-2028-growth-ambitions/"
+      },
+      {
+        "id": "technip-energies-pour-commandes",
+        "texte": "Commandes : 14,1 Md€, contre 3,4",
+        "source": "Inspenet",
+        "url": "https://inspenet.com/en/news/technip-energies-recorded-revenues-e5596m/"
+      },
+      {
+        "id": "technip-energies-pour-t3",
+        "texte": "EBITDA T3 : 172 M€, contre 148 attendus",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/technip-energies-objectifs-annuels-confirmes-2632950"
+      },
+      {
+        "id": "technip-energies-pour-objectif-2028",
+        "texte": "EBITDA 2028 visé : plus de 800 M€",
+        "source": "RTTNews",
+        "url": "https://www.rttnews.com/3705013/technip-energies-9-mnth-net-profit-down-revenue-up-backs-annual-outlook.aspx"
+      },
+      {
+        "id": "technip-energies-pour-rachat",
+        "texte": "Rachat d’actions de 150 M€ achevé",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/technip-energies-shares-among-the-biggest-decliners-in-the-sbf-120-drop-7-5-in-one-week/30074.html"
+      }
+    ],
+    "contre": [
+      {
+        "id": "technip-energies-contre-marge",
+        "texte": "Marge d’EBITDA : 6,9 %, contre 8,8 %",
+        "source": "MENAFN",
+        "url": "https://menafn.com/1111882759/Technip-Energies-9M-2026-Financial-Results"
+      },
+      {
+        "id": "technip-energies-contre-benefice",
+        "texte": "Bénéfice net : 185 M€, contre 282",
+        "source": "RTTNews",
+        "url": "https://www.rttnews.com/3705013/technip-energies-9-mnth-net-profit-down-revenue-up-backs-annual-outlook.aspx"
+      },
+      {
+        "id": "technip-energies-contre-moyen-orient",
+        "texte": "Moyen-Orient : 500 à 600 M€ reportés après 2026",
+        "source": "Boursorama",
+        "url": "https://www.boursorama.com/bourse/actualites-amp/technip-energies-tempere-ses-perspectives-2026-de099b09018b35fe2a06ec0b36687403"
+      },
+      {
+        "id": "technip-energies-contre-goldman",
+        "texte": "Goldman Sachs passe d’« achat » à « conserver »",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/technip-energies-shares-under-pressure-goldman-sachs-downgrades-rbc-raises-target/18734.html"
+      },
+      {
+        "id": "technip-energies-contre-action",
+        "texte": "Action : −7,6 % en une semaine de novembre",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/technip-energies-shares-among-the-biggest-decliners-in-the-sbf-120-drop-7-5-in-one-week/30074.html"
+      }
+    ]
   },
   "THALES": {
+    "id": "thales",
     "nom": "Thales",
-    "description": "Groupe français, leader européen de l’électronique de défense"
+    "description": "Groupe français, leader européen de l’électronique de défense",
+    "pour": [
+      {
+        "id": "thales-pour-commandes",
+        "texte": "Commandes sur neuf mois : +15 % organique",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9471-thales-champion-de-la-defense-rattrape-par-sa-cybersecurite/"
+      },
+      {
+        "id": "thales-pour-defense",
+        "texte": "Défense : ventes +13 %",
+        "source": "Renseignement Économique",
+        "url": "https://www.renseignementeconomique.fr/thales-enregistre-16-42-md-sur-neuf-mois-et-confirme-ses-objectifs-porte-par-la-defense"
+      },
+      {
+        "id": "thales-pour-aerospatial",
+        "texte": "Aérospatial : commandes +29 %",
+        "source": "Webdisclosure",
+        "url": "https://www.webdisclosure.com/press-release/thales-epa-ho-thales-publie-ses-prises-de-commandes-et-son-chiffre-daffaires-au-30-septembre-2026-communique-de-presse-22-octobre-2026-HwdzTVfg0YK"
+      },
+      {
+        "id": "thales-pour-carnet",
+        "texte": "Carnet de commandes : 53 Md€",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/2026/03/thales-objectifs-deception"
+      },
+      {
+        "id": "thales-pour-france",
+        "texte": "Commandes en France : +47 %",
+        "source": "Financeero",
+        "url": "https://financeero.com/thales-commandes-chiffre-affaires-2026/"
+      }
+    ],
+    "contre": [
+      {
+        "id": "thales-contre-cyber",
+        "texte": "Cyber et digital : ventes +0,2 % seulement",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9471-thales-champion-de-la-defense-rattrape-par-sa-cybersecurite/"
+      },
+      {
+        "id": "thales-contre-jpmorgan",
+        "texte": "JPMorgan passe à « neutre »",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/thales-FR0000121329/actualites/thales-malgre-l-une-des-plus-belles-activites-de-defense-en-europe-jpmorgan-ne-conseille-plus-d-acheter-l-action-thales-refroidie-par-les-contre-performances-dans-la-cybersecurite-1157819.html"
+      },
+      {
+        "id": "thales-contre-retard",
+        "texte": "Action : +9 % en un an, Rheinmetall +44 %",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/thales-FR0000121329/actualites/thales-malgre-l-une-des-plus-belles-activites-de-defense-en-europe-jpmorgan-ne-conseille-plus-d-acheter-l-action-thales-refroidie-par-les-contre-performances-dans-la-cybersecurite-1157819.html"
+      },
+      {
+        "id": "thales-contre-berenberg",
+        "texte": "Berenberg : objectif de 270 à 265 €",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/thales-la-mauvaise-serie-se-poursuit-4845538"
+      },
+      {
+        "id": "thales-contre-ventes-france",
+        "texte": "Ventes en France : −3 %",
+        "source": "Financeero",
+        "url": "https://financeero.com/thales-commandes-chiffre-affaires-2026/"
+      }
+    ]
   },
   "TotalEnergies": {
+    "id": "totalenergies",
     "nom": "TotalEnergies",
-    "description": "Major française du pétrole, n°3 mondial du GNL"
+    "description": "Major française du pétrole, n°3 mondial du GNL",
+    "pour": [
+      {
+        "id": "totalenergies-pour-benefice",
+        "texte": "Bénéfice T3 plus que doublé : 9,1 Md$",
+        "source": "Fortuneo",
+        "url": "https://bourse.fortuneo.fr/actualites/totalenergies-les-benefices-s-envolent-6173808"
+      },
+      {
+        "id": "totalenergies-pour-dividende",
+        "texte": "Dividende : +5 % par an jusqu’en 2030",
+        "source": "Euronews",
+        "url": "https://fr.euronews.com/2026/09/28/totalenergies-augmente-ses-rachats-dactions-et-promet-des-dividendes-plus-eleves"
+      },
+      {
+        "id": "totalenergies-pour-dette",
+        "texte": "Taux d’endettement : 9,1 %, contre 13,1 %",
+        "source": "TotalEnergies",
+        "url": "https://pdf.dfcfw.com/pdf/H22_AN202610290006843437_1.pdf"
+      },
+      {
+        "id": "totalenergies-pour-cash",
+        "texte": "Trésorerie dégagée en neuf mois : +48 %",
+        "source": "L’Essentiel de l’Éco",
+        "url": "https://lessentieldeleco.fr/9438-totalenergies-va-reverser-plus-dargent-a-ses-actionnaires/"
+      },
+      {
+        "id": "totalenergies-pour-redburn",
+        "texte": "Rothschild Redburn : achat, objectif 97 €",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/laction-totalenergies-enfonce-brievement-les-7369-repli-de-65-en-une-semaine/26235.html"
+      }
+    ],
+    "contre": [
+      {
+        "id": "totalenergies-contre-petrole",
+        "texte": "Baril −8,6 % : action −5,11 % en séance",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/laction-totalenergies-perd-511-a-7525-sur-fond-de-detente-entre-washington-et-teheran/18792.html"
+      },
+      {
+        "id": "totalenergies-contre-production",
+        "texte": "Production sur neuf mois : −2 %",
+        "source": "Finviz",
+        "url": "https://finviz.com/news/411109/totalenergies-se-third-quarter-2026-results"
+      },
+      {
+        "id": "totalenergies-contre-alphavalue",
+        "texte": "AlphaValue : « alléger », objectif 74,60 €",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/actions-b/totalenergies-share-falls-below-eur81-05-amid-conflicting-analyst-views/25992.html"
+      },
+      {
+        "id": "totalenergies-contre-jpmorgan",
+        "texte": "JPMorgan : dégradé à « neutre » fin 2025",
+        "source": "TradingSat",
+        "url": "https://www.tradingsat.com/totalenergies-FR0000120271/actualites/totalenergies-pourquoi-plutot-que-totalenergies-qu-elle-degrade-a-neutre-jpmorgan-recommande-de-miser-sur-son-rival-britannique-shell-1152046.html"
+      },
+      {
+        "id": "totalenergies-contre-rachats",
+        "texte": "Rachats d’actions : réduits de 50 % début 2026",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/2026/02/totalenergies-rachats-actions"
+      }
+    ]
   },
   "UCB": {
+    "id": "ucb",
     "nom": "UCB",
-    "description": "Biopharma belge, spécialiste de l’épilepsie et du psoriasis"
+    "description": "Biopharma belge, spécialiste de l’épilepsie et du psoriasis",
+    "pour": [
+      {
+        "id": "ucb-pour-ca",
+        "texte": "S1 : ventes nettes +23 %",
+        "source": "UCB",
+        "url": "https://www.ucb.com/newsroom/press-releases/article/ucb-delivers-strong-results-raises-2026-guidance-and-positions-for-next-growth-phase"
+      },
+      {
+        "id": "ucb-pour-bimzelx",
+        "texte": "Bimzelx : pic de ventes visé à 7 Md€",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/ucb-sa-ucb-h1-2026_F3T2krBp"
+      },
+      {
+        "id": "ucb-pour-marge",
+        "texte": "Marge d’EBITDA : 40,7 %, contre 29,6 %",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/ucb-sa-ucb-h1-2026_F3T2krBp"
+      },
+      {
+        "id": "ucb-pour-benefice",
+        "texte": "Bénéfice S1 : 1,1 Md€, plus que doublé",
+        "source": "Rapport semestriel UCB",
+        "url": "https://www.ucb.com/sites/default/files/2026-07/260729_HY%20Management%20Report_2026-EN.pdf"
+      },
+      {
+        "id": "ucb-pour-valeur",
+        "texte": "Valeur estimée 288 €, contre 223 € en Bourse",
+        "source": "Webull",
+        "url": "https://www.webull.com/news/15335072836101120"
+      }
+    ],
+    "contre": [
+      {
+        "id": "ucb-contre-action",
+        "texte": "Action : −8,5 % après les résultats du S1",
+        "source": "Reuters / WHBL",
+        "url": "https://whbl.com/2026/07/30/ucb-shares-fall-despite-guidance-upgrade-as-investors-question-earnings-quality/"
+      },
+      {
+        "id": "ucb-contre-bimzelx-attentes",
+        "texte": "Bimzelx S1 : légèrement sous les attentes",
+        "source": "Reuters / WHBL",
+        "url": "https://whbl.com/2026/07/30/ucb-shares-fall-despite-guidance-upgrade-as-investors-question-earnings-quality/"
+      },
+      {
+        "id": "ucb-contre-briviact",
+        "texte": "Briviact : 327 M€, ventes −13 %",
+        "source": "UCB",
+        "url": "https://www.ucb.com/sites/default/files/press_files/bef28ba9e84f2bb5.pdf"
+      },
+      {
+        "id": "ucb-contre-dette",
+        "texte": "Dette nette : 2,82 Md€",
+        "source": "Quartr",
+        "url": "https://quartr.com/events/ucb-sa-ucb-h1-2026_F3T2krBp"
+      },
+      {
+        "id": "ucb-contre-mois",
+        "texte": "Action : −13,57 % en un mois",
+        "source": "Webull",
+        "url": "https://www.webull.com/news/15335072836101120"
+      }
+    ]
   },
   "VEOLIA ENVIRON.": {
+    "id": "veolia",
     "nom": "Veolia",
-    "description": "Groupe français, n°1 mondial de l’eau et des déchets"
+    "description": "Groupe français, n°1 mondial de l’eau et des déchets",
+    "pour": [
+      {
+        "id": "veolia-pour-ebitda",
+        "texte": "EBITDA sur neuf mois : +5,1 %",
+        "source": "Securities.io",
+        "url": "https://www.securities.io/veolia-ebitda-rises-as-third-quarter-revenue-growth-accelerates/"
+      },
+      {
+        "id": "veolia-pour-t3",
+        "texte": "T3 : croissance accélérée à 5 %",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/en/stock-news/veolia-5-growth-in-the-third-quarter-2026-targets-confirmed/28732.html"
+      },
+      {
+        "id": "veolia-pour-resultat",
+        "texte": "Résultat net courant S1 : +10,4 %",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/analyses/veolia_apres_20_de_baisse_le_bout_du_tunnel_est_il_proche_-7144"
+      },
+      {
+        "id": "veolia-pour-clean-earth",
+        "texte": "Clean Earth : 120 M€ de synergies visées",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/2025/11/veolia-acquisition-clean-earth"
+      },
+      {
+        "id": "veolia-pour-economies",
+        "texte": "Économies de coûts conservées à 65 %",
+        "source": "Morningstar",
+        "url": "https://global.morningstar.com/fr/actions/rsultats-de-veolia-environnement-confirme-les-prvisions-pour-lensemble-de-lexercice"
+      }
+    ],
+    "contre": [
+      {
+        "id": "veolia-contre-dette",
+        "texte": "Dette nette : 25,4 Md€",
+        "source": "Idéal Investisseur",
+        "url": "https://www.ideal-investisseur.fr/actions-b/laction-veolia-recule-de-pres-de-2-a-rebours-dun-cac-40-en-hausse/32250.html"
+      },
+      {
+        "id": "veolia-contre-action",
+        "texte": "Action : près de −20 % depuis juillet",
+        "source": "ABC Bourse",
+        "url": "https://www.abcbourse.com/analyses/veolia_apres_20_de_baisse_le_bout_du_tunnel_est_il_proche_-7144"
+      },
+      {
+        "id": "veolia-contre-dechets",
+        "texte": "Volumes de déchets : −0,8 % au T1",
+        "source": "Morningstar",
+        "url": "https://global.morningstar.com/fr/actions/rsultats-de-veolia-environnement-confirme-les-prvisions-pour-lensemble-de-lexercice"
+      },
+      {
+        "id": "veolia-contre-attentes",
+        "texte": "T1 : 11,43 Md€, contre 11,48 attendus",
+        "source": "Boursorama",
+        "url": "https://www.boursorama.com/bourse/actualites/veolia-porte-par-une-croissance-robuste-de-son-ebitda-7a0964b9f73af90bef0cc1591ba50033"
+      },
+      {
+        "id": "veolia-contre-prix",
+        "texte": "Clean Earth payé 3 Md$, 9,8 fois l’EBITDA",
+        "source": "Testachats",
+        "url": "https://www.test-achats.be/invest/investir/actions/articles/2025/11/veolia-acquisition-clean-earth"
+      }
+    ]
   },
   "WT 3 L USD S EUR": {
+    "id": "dollar-euro-3x",
     "nom": "WisdomTree Dollar/Euro 3x",
-    "description": "ETP de Jersey : dollar contre euro, levier trois"
+    "description": "ETP de Jersey : dollar contre euro, levier trois",
+    "pour": [
+      {
+        "id": "dollar-euro-3x-pour-dollar",
+        "texte": "Dollar : +8 % en 2026",
+        "source": "ActionForex",
+        "url": "https://actionforex.com/contributors/fundamental-analysis/665113-no-eurusd-trend-reversal-before-the-second-half-of-2027"
+      },
+      {
+        "id": "dollar-euro-3x-pour-fed",
+        "texte": "Taux américain relevé à 4 – 4,25 %",
+        "source": "Coinpaper",
+        "url": "https://coinpaper.com/40551/us-dollar-vs-euro-could-eur-usd-fall-to-parity-in-2027"
+      },
+      {
+        "id": "dollar-euro-3x-pour-jpmorgan",
+        "texte": "JPMorgan : euro à 1,05 $",
+        "source": "Pound Sterling Live",
+        "url": "https://www.poundsterlinglive.com/eurusd/23940-euro-to-dollar-forecast-2027-jp-morgan-yield-supremacy"
+      },
+      {
+        "id": "dollar-euro-3x-pour-abn",
+        "texte": "ABN AMRO : euro faible en 2027",
+        "source": "ABN AMRO",
+        "url": "https://www.abnamro.com/research/en/our-research/fx-outlook-2027-a-weak-euro-in-2027"
+      }
+    ],
+    "contre": [
+      {
+        "id": "dollar-euro-3x-contre-ubs",
+        "texte": "UBS : euro à 1,16 $ en septembre 2027",
+        "source": "PrimeXBT",
+        "url": "https://primexbt.com/news/ubs-cuts-2027-eur-usd-forecasts-sees-further-near-term-euro-weakness/"
+      },
+      {
+        "id": "dollar-euro-3x-contre-levier",
+        "texte": "Levier quotidien 3x : jusqu’à −53 %, indice +8 %",
+        "source": "SEC",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec"
+      },
+      {
+        "id": "dollar-euro-3x-contre-quotidien",
+        "texte": "Levier garanti sur un jour seulement",
+        "source": "FINRA",
+        "url": "https://www.finra.org/investors/insights/lowdown-leveraged-and-inverse-exchange-traded-products"
+      },
+      {
+        "id": "dollar-euro-3x-contre-rebond",
+        "texte": "Euro au-dessus de 1,15 $ si l’inflation américaine ralentit",
+        "source": "Coinpaper",
+        "url": "https://coinpaper.com/40551/us-dollar-vs-euro-could-eur-usd-fall-to-parity-in-2027"
+      }
+    ]
   }
 }
