@@ -36,6 +36,21 @@
 .source svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .votants{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px;padding-left:14px}
 .initiales{flex:none;display:inline-grid;place-items:center;min-width:22px;height:18px;padding:0 4px;border-radius:9px;background:var(--purple);color:#fff;font-size:10px;font-weight:700}
+.points .membre{margin-top:6px;padding:4px 2px 4px 4px;border:1px dashed var(--purple);border-radius:6px;background:#f0eaf6}
+.membre .point{overflow-wrap:anywhere}
+.membre .point:hover{background:#e3d9ee}
+.auteur{grid-column:1/-1;margin:0;padding:0 4px;color:var(--purple);font-size:10px;font-weight:700;line-height:1.4}
+.auteur button{padding:2px 0;border:0;background:none;color:inherit;font-size:10px;text-decoration:underline}
+.ajout{margin-top:6px}
+.ajout [hidden]{display:none}
+.ajout .ajouter{padding:4px;border:0;background:none;color:var(--purple);font-size:12px;font-weight:700;text-align:left}
+.ajout .ajouter:hover{text-decoration:underline}
+.ajout form{display:grid;gap:6px}
+.ajout textarea,.ajout input{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:6px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--ink);font:inherit;font-size:12px;resize:vertical}
+.ajout form div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.ajout form button{min-height:30px;padding:0 8px;border:0;border-radius:4px;background:none;color:var(--ink);font-size:12px}
+.ajout form .envoyer{background:var(--purple);color:#fff}
+.ajout button:disabled{opacity:.6}
 .commentaires{margin-top:auto;padding-top:10px}
 .commentaires ul{max-height:150px;margin:0;padding:0;overflow-y:auto;list-style:none;border-top:1px solid var(--border)}
 .commentaires li{display:flex;gap:7px;padding:6px 0 0}
@@ -52,6 +67,6 @@
 #avis-identite input{height:36px;font-size:14px}
 #avis-identite form div{display:flex;justify-content:flex-end;gap:8px}
 #avis-identite #avis-annuler{background:none;color:var(--ink)}
-@media(max-width:700px){.commentaires input,#avis-identite input{font-size:16px}}
+@media(max-width:700px){.ajout textarea,.ajout input,.commentaires input,#avis-identite input{font-size:16px}}
 .commentaires .message:not(:empty){margin-top:6px;color:#8b2c2c}
 #avis-nom{text-transform:uppercase}

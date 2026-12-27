@@ -9,7 +9,8 @@
   const LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
   const pointNodes = new Map();
   const commentNodes = new Map();
-  let state = { votes: {}, commentaires: {} };
+  const memberLists = [];
+  let state = { votes: {}, commentaires: {}, arguments: {} };
   let request = 0;
 
   const el = (tag, className, text) => {
@@ -68,7 +69,20 @@
     }
   };
 
+  function renderMembers() {
+    for (const group of memberLists) {
+      const points = (state.arguments?.[group.id] || []).filter(point => point.camp === group.kind);
+      const signature = points.map(point => point.id).join();
+      if (group.signature === signature) continue;
+      group.signature = signature;
+      for (const id of group.ids) pointNodes.delete(id);
+      group.ids = points.map(point => point.id);
+      group.list.replaceChildren(...points.map(point => memberItem(point, group.message)));
+    }
+  }
+
   function renderState() {
+    renderMembers();
     for (const [id, { button, voters }] of pointNodes) {
       const votes = state.votes[id] || [];
       button.setAttribute('aria-pressed', String(votes.some(vote => vote.moi)));
@@ -103,24 +117,88 @@
       await attempt({ action: 'vote', point: point.id, actif: button.getAttribute('aria-pressed') !== 'true' }, message);
       button.disabled = false;
     });
-    link.href = point.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.title = 'Source : ' + point.source;
-    link.setAttribute('aria-label', 'Source : ' + point.source);
-    link.innerHTML = LINK;
-    item.append(button, link, voters);
+    item.append(button);
+    if (point.url) {
+      const source = 'Source : ' + (point.source || new URL(point.url).hostname);
+      link.href = point.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = source;
+      link.setAttribute('aria-label', source);
+      link.innerHTML = LINK;
+      item.append(link);
+    }
+    item.append(voters);
     pointNodes.set(point.id, { button, voters });
     return item;
   }
 
-  function column(title, kind, points, message) {
+  function memberItem(point, message) {
+    const item = pointItem(point, message);
+    const author = el('p', 'auteur', 'Ajouté par ' + point.initiales);
+    item.className = 'membre';
+    if (point.moi) {
+      const remove = el('button', '', 'Supprimer');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Supprimer mon argument : ' + point.texte);
+      remove.addEventListener('click', async () => {
+        if (!confirm('Supprimer cet argument ?') || !await askName('Supprimer')) return;
+        remove.disabled = true;
+        await attempt({ action: 'supprimer-argument', point: point.id }, message);
+        remove.disabled = false;
+      });
+      author.append(' · ', remove);
+    }
+    item.prepend(author);
+    return item;
+  }
+
+  function argumentForm(id, label, kind, message) {
+    const area = el('div', 'ajout');
+    const open = el('button', 'ajouter', '+ Ajouter un argument');
+    const form = el('form');
+    const text = el('textarea');
+    const url = el('input');
+    const send = el('button', 'envoyer', 'Publier');
+    const cancel = el('button', '', 'Annuler');
+    const actions = el('div');
+    const toggle = shown => { form.hidden = !shown; open.hidden = shown; open.setAttribute('aria-expanded', String(shown)); };
+    open.type = cancel.type = 'button';
+    open.setAttribute('aria-label', `Ajouter un argument ${kind} ${label}`);
+    text.maxLength = 140;
+    text.rows = 3;
+    text.required = true;
+    text.placeholder = `Votre argument ${kind}`;
+    text.setAttribute('aria-label', `Votre argument ${kind} ${label}`);
+    url.type = 'url';
+    url.maxLength = 1000;
+    url.placeholder = 'Lien source (facultatif)';
+    url.setAttribute('aria-label', 'Lien de la source (facultatif)');
+    toggle(false);
+    open.addEventListener('click', () => { toggle(true); text.focus(); });
+    cancel.addEventListener('click', () => { form.reset(); toggle(false); open.focus(); });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!text.value.trim() || !await askName('Publier')) return;
+      send.disabled = true;
+      if (await attempt({ action: 'argument', carte: id, camp: kind, texte: text.value, url: url.value }, message)) { form.reset(); toggle(false); }
+      send.disabled = false;
+    });
+    actions.append(cancel, send);
+    form.append(text, url, actions);
+    area.append(open, form);
+    return area;
+  }
+
+  function column(title, kind, info, message) {
     const section = el('div', kind);
     const heading = el('h3');
     const list = el('ul', 'points');
     heading.append(el('mark', '', title));
-    list.append(...points.map(point => pointItem(point, message)));
-    section.append(heading, list);
+    const members = el('ul', 'points membres');
+    list.append(...info[kind].map(point => pointItem(point, message)));
+    memberLists.push({ id: info.id, kind, list: members, ids: [], signature: '', message });
+    section.append(heading, list, members, argumentForm(info.id, info.nom, kind, message));
     return section;
   }
 
@@ -165,7 +243,7 @@
       const columns = el('div', 'colonnes');
       const message = el('p', 'message');
       message.setAttribute('role', 'alert');
-      columns.append(column('Pour', 'pour', info.pour, message), column('Contre', 'contre', info.contre, message));
+      columns.append(column('Pour', 'pour', info, message), column('Contre', 'contre', info, message));
       article.append(columns, commentArea(info.id, info.nom, message));
     }
     return article;
@@ -185,8 +263,8 @@
     return;
   }
   // positions.js fait foi : une ligne achetée ou vendue apparaît ou disparaît ici aussi.
-  const held = positions.map(([key]) => [key, infos[key] || { nom: key, description: '' }]);
-  held.sort((a, b) => a[1].nom.localeCompare(b[1].nom, 'fr'));
+  // Les cartes suivent la valeur de chaque ligne (6e colonne), de la plus grosse à la plus petite.
+  const held = [...positions].sort((a, b) => b[5] - a[5]).map(([key]) => [key, infos[key] || { nom: key, description: '' }]);
   for (const [key, info] of held) (info.id ? argued : others).append(card(key, info));
 
   await attempt();

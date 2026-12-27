@@ -4,9 +4,10 @@ L’accueil présente les actifs du portefeuille en cartes, avec des arguments s
 
 ## Avis sur les actifs
 
-- `positions.js` détermine les cartes affichées ; `data/avis.json` contient noms, descriptions et arguments.
+- `positions.js` détermine les cartes affichées et leur ordre, de la plus grosse position à la plus petite (tri automatique) ; `data/avis.json` contient noms, descriptions et arguments.
 - Pour ajouter des arguments à un actif, lui donner un `id` et autant de points `pour` que `contre`. Ne pas réutiliser l’`id` d’un point pour un autre argument : les votes y sont rattachés.
-- `/api/avis` enregistre votes et commentaires dans Redis. Dans Vercel : Storage → Upstash for Redis → connecter au projet, puis redéployer. Les variables `KV_REST_API_URL` et `KV_REST_API_TOKEN` sont alors créées automatiquement.
+- Les membres ajoutent leurs propres arguments depuis les cartes (encadré violet « Ajouté par … ») ; seul le navigateur de l’auteur peut les supprimer.
+- `/api/avis` enregistre votes, commentaires et arguments des membres dans Redis. Dans Vercel : Storage → Upstash for Redis → connecter au projet, puis redéployer. Les variables `KV_REST_API_URL` et `KV_REST_API_TOKEN` sont alors créées automatiquement.
 - Les initiales sont déclaratives : il n’y a pas de compte ni de mot de passe.
 
 ## Site local
