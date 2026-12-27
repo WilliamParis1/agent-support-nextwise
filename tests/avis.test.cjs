@@ -45,9 +45,9 @@ test('missing database produces an explicit unavailable state', async () => {
 test('votes and comments are shared between visitors', async t => {
   const server = fakeRedis();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  process.env.KV_REST_API_URL = `http://127.0.0.1:${server.address().port}`;
-  process.env.KV_REST_API_TOKEN = 'test';
-  t.after(() => { server.close(); delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN; });
+  process.env.STORAGE_KV_REST_API_URL = `http://127.0.0.1:${server.address().port}`;
+  process.env.STORAGE_KV_REST_API_TOKEN = 'test';
+  t.after(() => { server.close(); delete process.env.STORAGE_KV_REST_API_URL; delete process.env.STORAGE_KV_REST_API_TOKEN; });
   const point = actifs.DANONE.pour[0].id;
   await call(ALICE, { action: 'vote', point, actif: true, initiales: 'AM' });
   await call(ALICE, { action: 'vote', point, actif: true, initiales: 'AM' });

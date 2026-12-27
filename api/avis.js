@@ -9,9 +9,20 @@ const cardIds = new Set(cards.map(card => card.id));
 const pointIds = new Set(cards.flatMap(card => [...card.pour, ...card.contre].map(point => point.id)));
 const buckets = new Map();
 
+// Vercel peut ajouter un préfixe choisi à la connexion, par exemple STORAGE_KV_REST_API_URL.
+function database() {
+  for (const suffix of ['KV_REST_API_', 'REDIS_REST_']) {
+    for (const key of Object.keys(process.env)) {
+      if (!key.endsWith(suffix + 'URL')) continue;
+      const url = process.env[key], token = process.env[key.slice(0, -3) + 'TOKEN'];
+      if (url && token) return { url, token };
+    }
+  }
+  return null;
+}
+
 async function redis(commands) {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  const { url, token } = database();
   const response = await fetch(url.replace(/\/$/, '') + '/pipeline', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -62,9 +73,10 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ error: 'Méthode non autorisée.' });
   }
-  if (!(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL) ||
-      !(process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN)) {
-    return res.status(503).json({ error: 'Les votes et commentaires ne sont pas encore activés : la base de données du site reste à connecter.' });
+  if (!database()) {
+    // Une REDIS_URL seule signale une base Redis sans l’accès REST d’Upstash.
+    const cause = Object.keys(process.env).some(key => key.endsWith('REDIS_URL')) ? 'redis_sans_rest' : 'aucune_variable';
+    return res.status(503).json({ cause, error: 'Les votes et commentaires ne sont pas encore activés : la base de données du site reste à connecter.' });
   }
   const voter = voterId(req.headers['x-avis-jeton']);
   try {
