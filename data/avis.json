@@ -328,16 +328,16 @@
         "url": "https://assets.bbhub.io/professional/sites/27/Water-Risk__Gated-Link.pdf"
       },
       {
-        "id": "world-water-contre-xylem",
-        "texte": "Xylem, géant américain des pompes, a abaissé ses objectifs 2026",
-        "source": "StockStory",
-        "url": "https://stockstory.org/us/stocks/nyse/xyl/news/earnings/xylem-nysexyl-misses-q3-2026-revenue-estimates-stock-drops"
+        "id": "world-water-contre-pfas",
+        "texte": "Polluants éternels : des règles plus strictes pèsent sur les distributeurs d’eau",
+        "source": "MoneyWeek",
+        "url": "https://moneyweek.com/investments/how-to-invest-in-water"
       },
       {
-        "id": "world-water-contre-usa",
-        "texte": "Pari surtout américain : les États-Unis pèsent 62 % du fonds",
-        "source": "justETF",
-        "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010527275"
+        "id": "world-water-contre-croissance",
+        "texte": "Un marché qui avance lentement : 3 à 5 % par an",
+        "source": "Paperjam",
+        "url": "https://en.paperjam.lu/article/the-quiet-equity-rally-hiding-in-the-tap"
       }
     ]
   },
@@ -632,8 +632,8 @@
     "description": "ETF irlandais : santé et bien-être dans le monde",
     "pour": [
       {
-        "id": "health-wellness-pour-politique",
-        "texte": "Prix des médicaments : l’accord Pfizer-Trump lève une grosse incertitude",
+        "id": "health-wellness-pour-accord-prix",
+        "texte": "Prix des médicaments : un premier accord avec Washington lève une grosse incertitude",
         "source": "JPMorgan",
         "url": "https://privatebank.jpmorgan.com/latam/en/insights/markets-and-investing/tmt/3-reasons-we-now-favor-the-healthcare-sector"
       },
@@ -650,10 +650,10 @@
         "url": "https://www.lombardodier.com/insights/2026/october/healthcare-s-recovery-gathers-pace.html"
       },
       {
-        "id": "health-wellness-pour-diversifie",
-        "texte": "Très réparti : la première ligne ne pèse que 4 % du fonds",
-        "source": "justETF",
-        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003WEWAX4"
+        "id": "health-wellness-pour-vieillissement",
+        "texte": "Vieillissement, sédentarité, prévention : la demande de soins augmente",
+        "source": "Lombard Odier",
+        "url": "https://www.lombardodier.com/insights/2026/october/healthcare-s-recovery-gathers-pace.html"
       }
     ],
     "contre": [
@@ -676,10 +676,10 @@
         "url": "https://fr.euronews.com/2026/04/03/trump-annonce-des-droits-de-douane-jusqua-100-sur-les-medicaments-brevetes"
       },
       {
-        "id": "health-wellness-contre-taille",
-        "texte": "Fonds minuscule : 3 M€",
-        "source": "justETF",
-        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003WEWAX4"
+        "id": "health-wellness-contre-fda",
+        "texte": "Autorisations de médicaments moins prévisibles : l’agence américaine manque de personnel",
+        "source": "IQVIA",
+        "url": "https://www.iqvia.com/locations/emea/blogs/2026/01/biopharma-m-and-a-outlook-for-2026"
       }
     ]
   },
@@ -746,8 +746,8 @@
     "description": "ETF irlandais : engrais, semences et machines agricoles",
     "pour": [
       {
-        "id": "agribusiness-pour-cycle",
-        "texte": "Deere, n°1 des tracteurs, pense que 2026 est le creux du cycle",
+        "id": "agribusiness-pour-creux",
+        "texte": "Machines agricoles : 2026 serait le point bas du cycle, avant la reprise",
         "source": "Farm Progress",
         "url": "https://www.farmprogress.com/farm-business/deere-jumps-as-tractor-maker-sees-upturn-in-farm-economy"
       },
@@ -764,8 +764,8 @@
         "url": "https://www.fool.com/investing/2026/08/31/why-deere-stock-is-up-today/"
       },
       {
-        "id": "agribusiness-pour-semences",
-        "texte": "Semences : Corteva relève ses prévisions grâce à une forte demande",
+        "id": "agribusiness-pour-grandes-cultures",
+        "texte": "Semences : forte demande sur les principales cultures",
         "source": "Farm Policy News",
         "url": "https://farmpolicynews.illinois.edu/2026/08/adm-corteva-raise-2026-profit-forecasts-on-strong-processing-and-seed-demand-outlooks/"
       }
@@ -847,10 +847,10 @@
         "url": "https://www.rbccm.com/en/insights/2026/09/whats-driving-biotechs-latest-rally"
       },
       {
-        "id": "nasdaq-biotech-contre-concentration",
-        "texte": "Dix titres pèsent 48 % du fonds",
-        "source": "justETF",
-        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BQ70R696"
+        "id": "nasdaq-biotech-contre-medicare",
+        "texte": "Medicare négociera aussi les médicaments administrés par un médecin, dès 2028",
+        "source": "Pharmaceutical Executive",
+        "url": "https://www.pharmexec.com/view/pharma-outlook-2027-issues-shape-industry"
       }
     ]
   },
@@ -949,10 +949,10 @@
         "url": "https://paasa.com/blog/cybersecurity-in-2026-consolidation-ai-agents-platform-war"
       },
       {
-        "id": "cyber-security-contre-valorisation",
-        "texte": "Prix très élevés : Fortinet se paie 60 fois ses bénéfices, Okta 114",
-        "source": "Stocktwits",
-        "url": "https://stocktwits.com/news-articles/markets/equity/cybersecurity-stocks-pare-early-week-gains-analysts-see-ai-security-demand-building-but-valuations-raise-the-bar/cZMOWeyRBOf"
+        "id": "cyber-security-contre-prix-eleves",
+        "texte": "Secteur de nouveau cher : les bonnes nouvelles sont déjà dans les prix",
+        "source": "Paasa",
+        "url": "https://paasa.com/blog/cybersecurity-in-2026-consolidation-ai-agents-platform-war"
       },
       {
         "id": "cyber-security-contre-encombre",
@@ -1106,10 +1106,10 @@
         "url": "https://www.lombardodier.com/insights/2026/october/healthcare-s-recovery-gathers-pace.html"
       },
       {
-        "id": "world-health-pour-frais",
-        "texte": "Frais réduits : 0,18 % par an",
-        "source": "justETF",
-        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009QS7W62"
+        "id": "world-health-pour-ia-recherche",
+        "texte": "L’IA pourrait réduire de 16 % le coût de développement des médicaments",
+        "source": "Lombard Odier",
+        "url": "https://www.lombardodier.com/insights/2026/october/healthcare-s-recovery-gathers-pace.html"
       }
     ],
     "contre": [
@@ -1132,10 +1132,10 @@
         "url": "https://www.xtb.com/int/market-analysis/news-and-research/are-defensive-stocks-a-has-the-capital-rotation-gone-too-far"
       },
       {
-        "id": "world-health-contre-concentration",
-        "texte": "Très dépendant d’Eli Lilly : 11,9 % du fonds",
-        "source": "justETF",
-        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009QS7W62"
+        "id": "world-health-contre-prix-etranger",
+        "texte": "Washington teste un calcul des prix qui tient compte de ceux de l’étranger",
+        "source": "Pharmaceutical Executive",
+        "url": "https://www.pharmexec.com/view/pharma-outlook-2027-issues-shape-industry"
       }
     ]
   },
@@ -1391,10 +1391,10 @@
         "url": "https://www.foodnavigator.com/Article/2026/07/15/the-next-grocery-battle-isnt-price-its-relevance/"
       },
       {
-        "id": "consumer-staples-pour-baisse",
-        "texte": "Résiste bien : pire baisse en cinq ans limitée à −12,3 %",
-        "source": "justETF",
-        "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYTRR756"
+        "id": "consumer-staples-pour-recession",
+        "texte": "Produits du quotidien : des ventes qui résistent aux récessions",
+        "source": "XTB",
+        "url": "https://www.xtb.com/int/market-analysis/news-and-research/are-defensive-stocks-a-has-the-capital-rotation-gone-too-far"
       }
     ],
     "contre": [
@@ -1417,10 +1417,10 @@
         "url": "https://www.foodnavigator.com/Article/2026/07/15/the-next-grocery-battle-isnt-price-its-relevance/"
       },
       {
-        "id": "consumer-staples-contre-costco",
-        "texte": "Costco, poids lourd du secteur, se paie 47 fois ses bénéfices attendus",
-        "source": "XTB",
-        "url": "https://www.xtb.com/int/market-analysis/news-and-research/are-defensive-stocks-a-has-the-capital-rotation-gone-too-far"
+        "id": "consumer-staples-contre-volumes",
+        "texte": "Alimentation aux États-Unis : les volumes stagnent, seuls les prix font monter les ventes",
+        "source": "FoodNavigator",
+        "url": "https://www.foodnavigator.com/Article/2026/07/15/the-next-grocery-battle-isnt-price-its-relevance/"
       }
     ]
   },
