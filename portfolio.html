@@ -6,11 +6,11 @@
 <title>Portfolio Dashboard · Synapse Capital</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="portfolio.css">
-<script defer src="performance.js?v=2"></script>
-<script defer src="positions.js?v=3"></script>
+<script defer src="performance.js?v=20261229"></script>
+<script defer src="positions.js?v=20261229"></script>
 <script defer src="volatilite.js?v=2"></script>
 <script defer src="logos.js"></script>
-<script defer src="portfolio.js?v=13"></script>
+<script defer src="portfolio.js?v=20261229"></script>
 <link rel="stylesheet" href="menu.css?v=8">
 
 <link rel="stylesheet" href="compact.css?v=2">
@@ -67,13 +67,13 @@
 </header>
 <main class="workspace-layout">
 <h1>Portefeuille de Synapse Capital</h1>
-<p class="updated">Date de dernière mise à jour : <time id="portfolio-date" datetime="2026-12-21">21 décembre 2026</time> <span id="portfolio-age"></span> · deuxième observation</p>
+<p class="updated">Date de dernière mise à jour : <time id="portfolio-date" datetime="2026-12-29">29 décembre 2026</time> <span id="portfolio-age"></span> · <a href="portfolio-2026-12-21.html">Consulter le portefeuille du 21 décembre (32 positions)</a></p>
 <section class="overview" aria-label="Valorisation">
-<div><span>Valeur totale</span><strong>204 301,48 €</strong><b>Performance · <span class="gain">+4 301,48 € · +2,15 %</span></b></div>
+<div><span>Valeur totale</span><strong>207 678,19 €</strong><b>Performance · <span class="gain">+7 678,19 € · +3,84 %</span></b></div>
 <div class="allocation">
-<div class="ring" style="background:conic-gradient(#dfc5ff 74.20%,#ffdc99 0)" aria-hidden="true"></div>
-<div><span>Titres · 74,20 %</span><strong>151 584,33 €</strong>
-<span>Liquidités · 25,80 %</span><strong>52 717,15 €</strong></div>
+<div class="ring" style="background:conic-gradient(#dfc5ff 75.82%,#ffdc99 0)" aria-hidden="true"></div>
+<div><span>Titres · 75,82 %</span><strong>157 465,90 €</strong>
+<span>Liquidités · 24,18 %</span><strong>50 212,29 €</strong></div>
 </div>
 </section>
 <p>Apport initial : 200 000,00 € · Dividendes indiqués dans le relevé : 90,90 € (non ajoutés une seconde fois au total).</p>
@@ -89,7 +89,7 @@
 <h2>Notre performance par rapport au CAC40</h2>
 <div id="performance-chart"></div>
 <div class="chart-legend"><span><i class="portfolio-key"></i>Portefeuille Synapse · depuis l’apport initial</span><span><i class="cac-key"></i>CAC 40 · investi le 27 oct. 2026</span></div>
-<p class="chart-note">Le dernier point Synapse utilise la deuxième observation du 21 décembre. La valeur de comparaison du CAC 40 reste celle de la première observation.</p>
+<p class="chart-note">Le relevé du 29 décembre indique une performance de +3,84 % pour Synapse. Le dernier point disponible pour le CAC 40 date du 21 décembre.</p>
 </section>
 <section class="edition" id="volatilite">
 <div class="toolbar">
@@ -103,7 +103,7 @@
 </select>
 </div>
 <details class="position-pie edition" open>
-<summary>Répartition des 32 positions</summary>
+<summary>Répartition des 34 positions</summary>
 <div class="pie-controls" role="group" aria-label="Type de répartition">
   <button type="button" class="pie-mode" data-mode="title" aria-pressed="true">Par titre</button>
   <button type="button" class="pie-mode" data-mode="sector" aria-pressed="false">Par secteur</button>
@@ -112,7 +112,7 @@
 <p class="pie-explanation" id="position-pie-explanation">Survolez ou cliquez sur une part pour afficher son poids dans le portefeuille total (liquidités comprises). Les surfaces représentent les titres investis.</p>
 <div id="position-pie-groups" class="pie-groups" role="group" aria-label="Groupes de positions" hidden></div>
 <div class="pie-layout">
-  <figure><div id="position-pie-graphic" role="group" aria-label="Camembert interactif de répartition des 32 positions"></div><figcaption id="position-pie-caption" aria-live="polite">Total des titres investis : 151 584,33 €</figcaption></figure>
+  <figure><div id="position-pie-graphic" role="group" aria-label="Camembert interactif de répartition des 34 positions"></div><figcaption id="position-pie-caption" aria-live="polite">Total des titres investis : 157 465,90 €</figcaption></figure>
 </div>
 </details>
 <p class="swipe">Faites défiler vers la droite pour voir les autres chiffres →</p>
