@@ -7,7 +7,7 @@ const performancePoints=[
  {date:'2026-12-15',portfolio:0.47,cac:3.00},
  {date:'2026-12-18',portfolio:1.77,cac:3.39},
  {date:'2026-12-21',portfolio:2.15,cac:4.05},
- {date:'2026-12-29',portfolio:3.84,cac:null}
+ {date:'2026-12-29',portfolio:3.84,cac:6.45}
 ];
 const startDate='2026-10-27';
 function renderPerformance(){
@@ -24,7 +24,7 @@ function renderPerformance(){
  const dots=key=>performancePoints.filter(p=>Number.isFinite(p[key])).map(p=>`<circle cx="${x(p.date)}" cy="${y(p[key])}" r="4" fill="${key==='portfolio'?'#3a648c':'#d18a37'}"><title>${p.date} · ${key==='portfolio'?'Synapse':'CAC 40'} · ${p[key].toFixed(2)}%</title></circle>`).join('');
  root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="performance-title performance-desc">
  <title id="performance-title">Performance cumulée de Synapse Capital et du CAC 40</title>
- <desc id="performance-desc">Synapse est représenté depuis l’apport initial. Le CAC 40 est simulé comme un investissement réalisé le 27 octobre 2026. Synapse atteint +3,84 % le 29 décembre. Le dernier point du CAC 40 est de +4,05 % le 21 décembre.</desc>
+ <desc id="performance-desc">Synapse est représenté depuis l’apport initial. Le CAC 40 est simulé comme un investissement réalisé le 27 octobre 2026. Synapse atteint +3,84 % le 29 décembre. Le CAC 40 atteint +6,45 % à la même date.</desc>
  ${grid}${dates}<path d="${path('cac')}" fill="none" stroke="#d18a37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${path('portfolio')}" fill="none" stroke="#3a648c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${dots('cac')}${dots('portfolio')}
  </svg>`;
 }
